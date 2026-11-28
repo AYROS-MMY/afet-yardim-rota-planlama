@@ -1,0 +1,141 @@
+"""8. hafta yerel arayüzü: python -m ayros.arayuz
+
+Yalnız standart kütüphane kullanır. Sunucu 127.0.0.1 üzerinde çalışır; tarayıcı
+sayfası hiçbir rota veya teslimat hesabı yapmaz, her düğmede motorun döndürdüğü
+durumu çizer. Uç noktalar:
+
+  GET  /                 arayüz sayfası
+  GET  /api/presets      hazır senaryolar
+  GET  /api/map          düğüm/yol geometrisi
+  GET  /api/state        güncel durum (motor snapshot'ı)
+  POST /api/reset        {"preset": "...", "partial": bool, "protect_ratio": 0.5}
+  POST /api/step         bir varış adımı
+  POST /api/run          sona kadar ilerlet
+  POST /api/roads        {"changes": {"R178": "closed"}}
+"""
+
+import argparse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import sys
+import threading
+import webbrowser
+
+from .console import safe_console
+from .model import ValidationError
+from .oturum import SimulationSession, presets_payload
+
+PAGE = Path(__file__).with_name('arayuz.html')
+MAX_BODY = 64 * 1024
+
+
+class App:
+    """Tek kullanıcılı oturum; istekler bir kilitle sırayla işlenir."""
+
+    def __init__(self, preset: str = 'normal'):
+        self.lock = threading.Lock()
+        self.session = SimulationSession(preset)
+
+    def handle(self, method: str, path: str, body: dict) -> tuple[int, dict]:
+        with self.lock:
+            try:
+                if method == 'GET' and path == '/api/presets':
+                    return 200, {'presets': presets_payload(), 'current': self.session.preset_key}
+                if method == 'GET' and path == '/api/map':
+                    return 200, self.session.map_data()
+                if method == 'GET' and path == '/api/state':
+                    return 200, self.session.state()
+                if method == 'POST' and path == '/api/reset':
+                    preset = body.get('preset', self.session.preset_key)
+                    partial = body.get('partial')
+                    ratio = body.get('protect_ratio')
+                    if partial is not None and type(partial) is not bool:
+                        raise ValidationError('partial true/false olmalıdır.')
+                    self.session = SimulationSession(preset, partial=partial, protect_ratio=ratio)
+                    return 200, self.session.state()
+                if method == 'POST' and path == '/api/step':
+                    self.session.step()
+                    return 200, self.session.state()
+                if method == 'POST' and path == '/api/run':
+                    self.session.run_to_end()
+                    return 200, self.session.state()
+                if method == 'POST' and path == '/api/roads':
+                    changes = body.get('changes')
+                    if not isinstance(changes, dict) or not changes:
+                        raise ValidationError('changes boş olmayan bir nesne olmalıdır.')
+                    self.session.change_roads(changes)
+                    return 200, self.session.state()
+                return 404, {'error': 'Bulunamadı'}
+            except ValidationError as error:
+                return 400, {'error': str(error)}
+
+
+def make_handler(app: App):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, *args):  # Konsolu sessiz tut.
+            pass
+
+        def _send(self, status, payload, content_type='application/json; charset=utf-8'):
+            data = payload if isinstance(payload, bytes) else json.dumps(payload, ensure_ascii=False).encode('utf-8')
+            self.send_response(status)
+            self.send_header('Content-Type', content_type)
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            self.wfile.write(data)
+
+        def do_GET(self):
+            path = self.path.split('?', 1)[0]
+            if path in ('/', '/index.html'):
+                return self._send(200, PAGE.read_bytes(), 'text/html; charset=utf-8')
+            status, payload = app.handle('GET', path, {})
+            self._send(status, payload)
+
+        def do_POST(self):
+            length = int(self.headers.get('Content-Length') or 0)
+            if length > MAX_BODY:
+                return self._send(413, {'error': 'İstek çok büyük.'})
+            try:
+                body = json.loads(self.rfile.read(length) or b'{}')
+                if not isinstance(body, dict):
+                    raise ValueError
+            except ValueError:
+                return self._send(400, {'error': 'Geçersiz JSON.'})
+            status, payload = app.handle('POST', self.path.split('?', 1)[0], body)
+            self._send(status, payload)
+
+    return Handler
+
+
+def create_server(port: int = 8765, preset: str = 'normal') -> ThreadingHTTPServer:
+    return ThreadingHTTPServer(('127.0.0.1', port), make_handler(App(preset)))
+
+
+def main(argv=None):
+    safe_console()
+    parser = argparse.ArgumentParser(description='AYROS | Yerel simülasyon arayüzü')
+    parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--preset', default='normal')
+    parser.add_argument('--no-browser', action='store_true', help='Tarayıcıyı otomatik açma')
+    args = parser.parse_args(argv)
+    try:
+        server = create_server(args.port, args.preset)
+    except (ValidationError, OSError) as error:
+        print(f'Hata: {error}', file=sys.stderr)
+        return 1
+    url = f'http://127.0.0.1:{server.server_address[1]}/'
+    print(f'AYROS arayüzü: {url}  (durdurmak için Ctrl+C)')
+    if not args.no_browser:
+        webbrowser.open(url)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
