@@ -1,4 +1,9 @@
-"""İhtiyaç sırasını koruyan, tek turluk ve kapasite kısıtlı açgözlü atama."""
+"""İhtiyaç sırasını koruyan, tek turluk ve kapasite kısıtlı açgözlü atama.
+
+8. haftadan itibaren lojistik görevler isteğe bağlı olarak kontrollü kısmi
+teslimatla birden fazla araca bölünebilir (PartialPolicy). Varsayılan kapalıdır;
+kapalıyken 6. haftanın karar kuralları birebir korunur.
+"""
 
 from dataclasses import dataclass
 import json
@@ -10,6 +15,30 @@ from .routing import CostModel, RouteResult, find_shortest_path
 
 
 SERVICES = {'logistics': 'Lojistik', 'medical': 'Sağlık', 'rescue': 'Kurtarma'}
+
+
+@dataclass(frozen=True)
+class PartialPolicy:
+    """Kontrollü kısmi teslimat kuralları.
+
+    enabled: Lojistik talep birden fazla araca bölünebilir (araç başına tek sefer).
+    protect_ratio: Büyük araç koruma eşiği (0 = kapalı). Bir görevin bölünmesinden
+        kalan yük, aracın kapasitesinin bu oranından küçükse o araç kalan yük için
+        kullanılmaz; araç sonraki görevlere saklanır. Eşik bir deney parametresidir,
+        saha standardı değildir.
+    """
+
+    enabled: bool = False
+    protect_ratio: float = 0.0
+
+    def __post_init__(self):
+        if type(self.enabled) is not bool:
+            raise ValidationError('Kısmi teslimat açık/kapalı (true/false) olmalıdır.')
+        if isinstance(self.protect_ratio, bool) or not isinstance(self.protect_ratio, (int, float)) \
+                or not 0 <= self.protect_ratio < 1:
+            raise ValidationError('Koruma oranı 0 ile 1 arasında (1 hariç) olmalıdır.')
+        if self.protect_ratio and not self.enabled:
+            raise ValidationError('Büyük araç koruması yalnız kısmi teslimat açıkken kullanılabilir.')
 
 
 @dataclass(frozen=True)
@@ -137,6 +166,9 @@ REASONS = {
     'no_available_vehicle': 'Boş ve uygun araç yok',
     'insufficient_capacity': 'Boş araçların kapasitesi yetersiz',
     'no_reachable_vehicle': 'Kapasitesi yeterli boş araçtan rota yok',
+    'protected_large_vehicle': 'Kalan küçük yük için büyük araç korundu',
+    'fleet_exhausted': 'Kalan yük için boş araç kalmadı',
+    'remaining_unreachable': 'Kalan yük için erişebilen boş araç yok',
 }
 
 
@@ -149,6 +181,7 @@ class Assignment:
     vehicle: Vehicle | None = None
     route: RouteResult | None = None
     task: Task | None = None
+    part: int = 1
 
     @property
     def service(self):
@@ -163,14 +196,22 @@ class Assignment:
 def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
                     policy: PriorityPolicy | None = None,
                     cost_model: CostModel | None = None,
-                    algorithm: str = 'astar') -> tuple[Assignment, ...]:
+                    algorithm: str = 'astar',
+                    partial: PartialPolicy | None = None) -> tuple[Assignment, ...]:
     """Görev aciliyeti, bölge puanı ve uygun türden en kısa süreli araç.
 
     Eski şemada bölge sırası korunur; yeni şemada son görev eşitliği
     hedef/görev kimliğiyle, araç süresi eşitliği araç kimliğiyle çözülür.
 
-    Talep bölünmez. Araç ilk görevinden sonra bu turda kullanılamaz.
-    Global filo optimumu, stok takibi veya çok duraklı tur çözümü değildir.
+    Kısmi teslimat kapalıyken talep bölünmez. Araç ilk görevinden sonra bu
+    turda kullanılamaz. Global filo optimumu, stok takibi veya çok duraklı tur
+    çözümü değildir.
+
+    Kısmi teslimat açıkken (yalnız lojistik): erişebilen boş araçlar arasından
+    en kısa süreli olan, taşıyabildiği kadar yük alır; kalan yük için sıradaki
+    en yakın araç değerlendirilir. Aynı görevin parçaları aynı sıra numarasını
+    ve artan parça numarasını taşır. Karşılanamayan kalan yük ayrı, araçsız bir
+    kayıt olarak nedeniyle döner.
     """
     dispatch.validate(graph)
     if algorithm not in ('astar', 'dijkstra'):
@@ -189,6 +230,9 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
     else:
         tasks = sorted(tasks,key=lambda t:(-t.urgency,-lookup[t.target].score,t.target,t.id))
         work = [(t,lookup[t.target],t.quantity) for t in tasks]
+    partial = partial or PartialPolicy()
+    if not isinstance(partial, PartialPolicy):
+        raise ValidationError('partial bir PartialPolicy olmalıdır.')
     cache = {}
     for rank, (task,need,demand) in enumerate(work, 1):
         if need.node.id not in cache:
@@ -196,6 +240,9 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
         routes = cache[need.node.id]
         matching = [v for v in dispatch.vehicles if v.service == (task.service if task else 'logistics')]
         free = [v for v in matching if v.available and v.id not in used]
+        if partial.enabled and (task is None or task.service == 'logistics'):
+            entries.extend(_split_task(rank, need, demand, task, matching, free, routes, used, partial))
+            continue
         capable = [v for v in free if v.capacity >= demand]
         candidates = [v for v in capable if routes[v.center].found]
         if candidates:
@@ -215,3 +262,41 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
             status = 'no_reachable_vehicle'
         entries.append(Assignment(rank, need, demand, status, task=task))
     return tuple(entries)
+
+
+def _split_task(rank, need, demand, task, matching, free, routes, used, partial):
+    """Bir lojistik görevi en yakın araçtan başlayarak araçlara böl."""
+    parts = []
+    remaining = demand
+    protected = False
+    reachable = sorted((v for v in free if routes[v.center].found),
+                       key=lambda v: (routes[v.center].cost_min, v.id))
+    for vehicle in reachable:
+        if remaining == 0:
+            break
+        if parts and partial.protect_ratio and remaining < partial.protect_ratio * vehicle.capacity:
+            protected = True
+            continue
+        load = min(remaining, vehicle.capacity)
+        used.add(vehicle.id)
+        parts.append(Assignment(rank, need, load, 'assigned', vehicle, routes[vehicle.center], task,
+                                part=len(parts) + 1))
+        remaining -= load
+    if remaining:
+        if not parts:
+            if not any(r.found for r in routes.values()):
+                status = 'unreachable'
+            elif task is not None and not matching:
+                status = 'no_matching_vehicle'
+            elif not free:
+                status = 'no_available_vehicle'
+            else:
+                status = 'no_reachable_vehicle'
+        elif protected:
+            status = 'protected_large_vehicle'
+        elif len(reachable) == len(parts) and len(free) > len(parts):
+            status = 'remaining_unreachable'
+        else:
+            status = 'fleet_exhausted'
+        parts.append(Assignment(rank, need, remaining, status, task=task, part=len(parts) + 1))
+    return parts

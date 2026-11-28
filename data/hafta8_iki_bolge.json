@@ -1,0 +1,35 @@
+{
+  "schema_version": 2,
+  "vehicles": [
+    {
+      "id": "V-YAKIN",
+      "center": "H0",
+      "capacity": 80,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V-UZAK",
+      "center": "H1",
+      "capacity": 120,
+      "available": true,
+      "service": "logistics"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A-L",
+      "target": "A",
+      "service": "logistics",
+      "quantity": 100,
+      "urgency": 5
+    },
+    {
+      "id": "B-L",
+      "target": "B",
+      "service": "logistics",
+      "quantity": 110,
+      "urgency": 4
+    }
+  ]
+}

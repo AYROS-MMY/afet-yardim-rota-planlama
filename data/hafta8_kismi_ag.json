@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "directed": false,
+  "coordinate_system": "cartesian_km",
+  "name": "8. hafta kısmi teslimat ağı",
+  "description": "Yakın küçük (H0) ve uzak büyük (H1) araç karşılaştırması. H1'den A'ya R2-R3 (10 dk), R3 kapanırsa R4-R5 alternatifi (12 dk). Sentetik deney ağıdır.",
+  "nodes": [
+    {
+      "id": "H0",
+      "name": "Yakın merkez",
+      "node_type": "aid_center",
+      "x_km": 0,
+      "y_km": 0
+    },
+    {
+      "id": "H1",
+      "name": "Uzak merkez",
+      "node_type": "aid_center",
+      "x_km": 7,
+      "y_km": 0
+    },
+    {
+      "id": "A",
+      "name": "Afet noktası A",
+      "node_type": "disaster_area",
+      "x_km": 1,
+      "y_km": 0,
+      "affected_count": 200,
+      "injured_count": 20,
+      "urgency_level": 5
+    },
+    {
+      "id": "B",
+      "name": "Afet noktası B",
+      "node_type": "disaster_area",
+      "x_km": 6,
+      "y_km": 1.5,
+      "affected_count": 150,
+      "injured_count": 10,
+      "urgency_level": 4
+    },
+    {
+      "id": "K",
+      "name": "Kavşak K",
+      "node_type": "intersection",
+      "x_km": 4,
+      "y_km": 0
+    },
+    {
+      "id": "J",
+      "name": "Kavşak J",
+      "node_type": "intersection",
+      "x_km": 2.5,
+      "y_km": 1.5
+    }
+  ],
+  "roads": [
+    {
+      "id": "R1",
+      "source": "H0",
+      "target": "A",
+      "distance_km": 1,
+      "travel_time_min": 2,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R2",
+      "source": "H1",
+      "target": "K",
+      "distance_km": 3,
+      "travel_time_min": 4,
+      "status": "open",
+      "road_type": "main"
+    },
+    {
+      "id": "R3",
+      "source": "K",
+      "target": "A",
+      "distance_km": 3,
+      "travel_time_min": 6,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R4",
+      "source": "K",
+      "target": "J",
+      "distance_km": 2.2,
+      "travel_time_min": 4,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R5",
+      "source": "J",
+      "target": "A",
+      "distance_km": 2.2,
+      "travel_time_min": 4,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R6",
+      "source": "H1",
+      "target": "B",
+      "distance_km": 1.9,
+      "travel_time_min": 3,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R7",
+      "source": "B",
+      "target": "K",
+      "distance_km": 2.6,
+      "travel_time_min": 3,
+      "status": "open",
+      "road_type": "local"
+    }
+  ]
+}

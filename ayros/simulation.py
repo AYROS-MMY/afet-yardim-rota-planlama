@@ -3,12 +3,14 @@
 Her step tüm filoyu en yakın düğüme varış zamanına ilerletir. Yol değişimi
 iki adım arasında uygulanır. Üzerinde araç bulunan yol değiştirilemez.
 Atama bir kez yapılır; rota değişimi araç/görev eşleşmesini değiştirmez.
+8. haftada kısmi teslimat açıksa bir lojistik görev birden fazla araçla
+karşılanabilir; her araç kendi yükünü (load) hedefe vardığında bir kez teslim eder.
 """
 
 from copy import deepcopy
 from dataclasses import dataclass, replace
 
-from .assignment import DispatchInput, assign_vehicles
+from .assignment import DispatchInput, PartialPolicy, assign_vehicles
 from .model import Graph, RoadStatus, ValidationError, require_number
 from .priority import PriorityPolicy
 from .routing import CostModel, find_shortest_path
@@ -30,6 +32,7 @@ class _VehicleState:
     reroutes: int = 0
     distance_km: float = 0.0
     reroute_pending: bool = False
+    load: int = 0
 
 
 class Simulation:
@@ -37,12 +40,15 @@ class Simulation:
 
     def __init__(self, graph: Graph, fleet: DispatchInput, *,
                  algorithm: str = "astar", cost_model: CostModel | None = None,
-                 policy: PriorityPolicy | None = None):
+                 policy: PriorityPolicy | None = None,
+                 partial: PartialPolicy | None = None):
         self._graph = Graph(list(graph.nodes.values()), list(graph.roads.values()))
         self._cost_model = cost_model or CostModel()
         self._algorithm = algorithm
+        self._partial = partial or PartialPolicy()
         entries = assign_vehicles(self._graph, fleet, algorithm=algorithm,
-                                  cost_model=self._cost_model, policy=policy)
+                                  cost_model=self._cost_model, policy=policy,
+                                  partial=self._partial)
         self._time = 0.0
         self._step = 0
         self._events: list[dict] = []
@@ -52,22 +58,32 @@ class Simulation:
         for entry in entries:
             task_id = entry.task.id if entry.task else entry.need.node.id
             vehicle_id = entry.vehicle.id if entry.vehicle else None
-            self._tasks[task_id] = {
-                "id": task_id, "target": entry.need.node.id,
-                "service": entry.service, "unit": entry.unit,
-                "requested": entry.demand, "reserved": entry.demand if vehicle_id else 0,
-                "delivered": 0, "team_arrived": False,
-                "vehicle_id": vehicle_id,
-                "status": "assigned" if vehicle_id else "unassigned",
-                "reason": None if vehicle_id else entry.status,
-            }
+            task = self._tasks.get(task_id)
+            if task is None:
+                task = self._tasks[task_id] = {
+                    "id": task_id, "target": entry.need.node.id,
+                    "service": entry.service, "unit": entry.unit,
+                    "requested": 0, "reserved": 0,
+                    "delivered": 0, "team_arrived": False,
+                    "vehicle_id": None, "vehicle_ids": [],
+                    "status": "unassigned", "reason": None,
+                }
+            task["requested"] += entry.demand
             if vehicle_id:
-                assigned[vehicle_id] = (task_id, entry.route)
+                task["reserved"] += entry.demand
+                task["vehicle_ids"].append(vehicle_id)
+                task["vehicle_id"] = task["vehicle_id"] or vehicle_id
+                task["status"] = "assigned"
+                assigned[vehicle_id] = (task_id, entry.route, entry.demand)
+            else:
+                # Atanamayan görev veya kısmi teslimatta karşılanamayan kalan yük.
+                task["reason"] = entry.status
+        self._open_reasons = {key: task["reason"] for key, task in self._tasks.items()}
         for vehicle in sorted(fleet.vehicles, key=lambda item: item.id):
             state = _VehicleState(vehicle.id, vehicle.center, vehicle.center, None,
                                   "idle" if vehicle.available else "unavailable")
             if vehicle.id in assigned:
-                state.task_id, route = assigned[vehicle.id]
+                state.task_id, route, state.load = assigned[vehicle.id]
                 state.path, state.roads = route.path, route.road_ids
                 state.status = "ready"
             self._vehicles[vehicle.id] = state
@@ -90,12 +106,32 @@ class Simulation:
         state.reroute_pending = False
         state.reroutes += 1
         state.status = "ready" if route.found else "blocked"
-        task["status"] = "assigned" if route.found else "blocked"
-        task["reason"] = None if route.found else "no_route_from_current_node"
+        if len(task["vehicle_ids"]) == 1:
+            task["status"] = "assigned" if route.found else "blocked"
+            task["reason"] = self._open_reasons.get(task["id"]) if route.found else "no_route_from_current_node"
+        else:
+            self._refresh_shared_task(task)
         self._record("route_changed" if route.found else "route_blocked",
                      vehicle_id=state.id, task_id=state.task_id, node=state.node,
                      old_path=list(old_path), new_path=list(route.path),
                      remaining_time_min=route.cost_min)
+
+    def _refresh_shared_task(self, task: dict) -> None:
+        """Birden fazla aracın taşıdığı görevin durumunu araçlardan türet."""
+        states = [self._vehicles[v] for v in task["vehicle_ids"] if v in self._vehicles]
+        moving = [v for v in states if v.status in ("ready", "en_route")]
+        blocked = [v for v in states if v.status == "blocked"]
+        if task["delivered"] >= task["requested"]:
+            task["status"] = "delivered"
+        elif task["delivered"]:
+            task["status"] = "partially_delivered"
+        elif blocked and not moving:
+            task["status"] = "blocked"
+        elif any(v.status == "en_route" for v in moving):
+            task["status"] = "en_route"
+        else:
+            task["status"] = "assigned"
+        task["reason"] = "no_route_from_current_node" if blocked else self._open_reasons.get(task["id"])
 
     def change_roads(self, changes: dict[str, str]) -> dict:
         """Bir grup yol değişimini doğruladıktan sonra birlikte uygula.
@@ -171,7 +207,11 @@ class Simulation:
             state.edge_arrival_at = self._time + duration
             require_number(state.edge_arrival_at, "Simülasyon varış zamanı")
             state.status = "en_route"
-            self._tasks[state.task_id]["status"] = "en_route"
+            task = self._tasks[state.task_id]
+            if len(task["vehicle_ids"]) == 1:
+                task["status"] = "en_route"
+            else:
+                self._refresh_shared_task(task)
             self._record("departed", vehicle_id=state.id, road_id=road_id,
                          source=state.node, target=state.path[1])
         arrivals = [state.edge_arrival_at for state in self._vehicles.values() if state.edge_id]
@@ -191,15 +231,18 @@ class Simulation:
             if state.node == task["target"]:
                 state.status = "arrived"
                 state.arrival_at = self._time
-                task["reserved"] = 0
+                task["reserved"] -= state.load
                 if task["service"] == "logistics":
-                    task["delivered"] = task["requested"]
-                    task["status"] = "delivered"
+                    task["delivered"] += state.load
+                    task["status"] = "delivered" if task["delivered"] == task["requested"] else "partially_delivered"
+                    if len(task["vehicle_ids"]) > 1:
+                        self._refresh_shared_task(task)
+                    kind = "delivered" if task["delivered"] == task["requested"] else "partially_delivered"
                 else:
                     task["team_arrived"] = True
-                    task["status"] = "team_arrived"
-                self._record(task["status"], vehicle_id=state.id, task_id=state.task_id,
-                             quantity=task["requested"], unit=task["unit"])
+                    task["status"] = kind = "team_arrived"
+                self._record(kind, vehicle_id=state.id, task_id=state.task_id,
+                             quantity=state.load, unit=task["unit"])
             elif state.reroute_pending:
                 self._replan(state)
             else:
@@ -232,6 +275,7 @@ class Simulation:
                 "arrival_at": state.arrival_at, "eta_min": eta,
                 "reroute_pending": state.reroute_pending, "reroutes": state.reroutes,
                 "completed_distance_km": state.distance_km,
+                "load": state.load,
             })
         logistics = [task for task in tasks if task["service"] == "logistics"]
         return {"schema_version": 1, "time_min": self._time, "step": self._step,

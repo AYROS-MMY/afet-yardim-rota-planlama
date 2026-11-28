@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 import sys
 
-from .assignment import load_dispatch
+from .assignment import PartialPolicy, load_dispatch
 from .model import RoadStatus, ValidationError
 from .routing import CostModel
 from .scenario import load_scenario
@@ -69,6 +69,10 @@ def main(argv=None):
     parser.add_argument("--algorithm", choices=("astar", "dijkstra"), default="astar")
     parser.add_argument("--damage-factor", type=float, default=2)
     parser.add_argument("--steps", type=int, help="Belirtilen varış adımında dur")
+    parser.add_argument("--partial", action="store_true",
+                        help="Lojistikte kontrollü kısmi teslimat (talep birden fazla araca bölünebilir)")
+    parser.add_argument("--protect-ratio", type=float, default=0.0,
+                        help="Büyük araç koruma eşiği, 0-1 (yalnız --partial ile; 0 = kapalı)")
     parser.add_argument("--json", type=Path, help="Durum, olay günlüğü ve kontrol noktaları")
     args = parser.parse_args(argv)
     if args.steps is not None and args.steps < 0:
@@ -81,8 +85,9 @@ def main(argv=None):
         scenario = load_scenario(args.scenario)
         fleet = load_dispatch(args.fleet, scenario.graph)
         events = load_events(args.events, scenario.graph) if args.events else {}
+        partial = PartialPolicy(args.partial, args.protect_ratio)
         simulation = Simulation(scenario.graph, fleet, algorithm=args.algorithm,
-                                cost_model=CostModel(args.damage_factor))
+                                cost_model=CostModel(args.damage_factor), partial=partial)
         checkpoints = [{"label": "initial", "state": simulation.snapshot()}]
         limit = args.steps if args.steps is not None else 10000
         while True:
@@ -100,7 +105,8 @@ def main(argv=None):
             if events:
                 raise ValidationError("Bekleyen yol olayının adımına ulaşılamıyor.")
         checkpoints.append({"label": "final", "state": state})
-        print(f'AYROS | 7. hafta | {state["step"]} varış adımı | {state["time_min"]:.3f} dakika')
+        mode = ' | kısmi teslimat' + (f' + koruma {args.protect_ratio:g}' if args.protect_ratio else '') if args.partial else ''
+        print(f'AYROS | düğüm adımlı simülasyon{mode} | {state["step"]} varış adımı | {state["time_min"]:.3f} dakika')
         for event in state['events']:
             if event['kind'] == 'roads_changed':
                 changes = ', '.join(f'{key}={value}' for key, value in event['changes'].items())
@@ -113,8 +119,9 @@ def main(argv=None):
             if vehicle["edge_id"]:
                 location += f' -> {vehicle["next_node"]} ({vehicle["edge_id"]})'
             arrival = f' | Varış {vehicle["arrival_at"]:.3f} dk' if vehicle['arrival_at'] is not None else ''
+            load = f' | yük {vehicle["load"]}' if vehicle['task_id'] and args.partial else ''
             print(f'{vehicle["id"]}: {STATUS_LABELS[vehicle["status"]]} | '
-                  f'Başlangıç {vehicle["origin"]} | Konum {location} | görev {vehicle["task_id"] or "-"}{arrival}')
+                  f'Başlangıç {vehicle["origin"]} | Konum {location} | görev {vehicle["task_id"] or "-"}{load}{arrival}')
         totals = state["logistics"]
         print(f'İhtiyaç {totals["requested"]} | Teslim {totals["delivered"]} | '
               f'Araçlara ayrılmış {totals["reserved"]} | Atanmamış {totals["unassigned"]} koli')
@@ -122,6 +129,7 @@ def main(argv=None):
         if args.json:
             payload = {"schema_version": 1, "algorithm": args.algorithm,
                        "damage_factor": args.damage_factor,
+                       **({"partial": {"enabled": True, "protect_ratio": args.protect_ratio}} if args.partial else {}),
                        # Anahtar dosya adı değil girdinin rolüdür: farklı klasörlerde aynı adlı
                        # dosyalar kullanılsa da hiçbir girdinin özeti kaybolmaz.
                        "input_sha256": {role: {"file": path.name, "sha256": _content_hash(path)}
