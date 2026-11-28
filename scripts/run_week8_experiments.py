@@ -41,9 +41,9 @@ EXPERIMENTS = [
      ['kapali', 'acik', 'koruma']),
     ('D2', 'İki bölge aynı büyük aracı ister (100 + 110 koli)', MICRO, 'data/hafta8_iki_bolge.json', None,
      ['kapali', 'acik', 'koruma']),
-    ('D3a', 'Kısmi teslimattan sonra R3 kapanır', MICRO, 'data/hafta8_tek_bolge.json',
+    ('D3a', 'İlk varış adımından sonra R3 kapanır', MICRO, 'data/hafta8_tek_bolge.json',
      'data/hafta8_kismi_sonra_kapanma.json', ['kapali', 'acik']),
-    ('D3b', 'Kısmi teslimattan sonra R3 ve R5 kapanır (hedef yalıtılır)', MICRO, 'data/hafta8_tek_bolge.json',
+    ('D3b', 'İlk varış adımından sonra R3 ve R5 kapanır (uzak araç A’ya ulaşamaz)', MICRO, 'data/hafta8_tek_bolge.json',
      'data/hafta8_kismi_sonra_izolasyon.json', ['kapali', 'acik']),
     ('D4', 'Bölgesel ağ, 12 araç, yol olayı yok', REGIONAL, FLEET_12, None, ['kapali', 'acik', 'koruma']),
     ('D5', 'Bölgesel ağ, üç köprü kapalı (1. adımdan sonra)', REGIONAL, FLEET_12,
@@ -163,7 +163,7 @@ def draw(result):
     exps = {e['id']: e for e in result['experiments']}
     blocks = [('D1', 'D1 · Tek bölge: A noktasına 100 koli (yakında 80, uzakta 120 kapasite)'),
               ('D2', 'D2 · İki bölge aynı büyük aracı ister: A 100 koli, B 110 koli'),
-              ('D3b', 'D3b · İlk teslimattan sonra A noktasının girişleri kapanır')]
+              ('D3b', 'D3b · İlk varış adımından sonra uzak aracın A’ya erişimi kesilir')]
     W, x0, x1, tmax, lane = 1100, 380, 1000, 12, 30
     sx = (x1 - x0) / tmax
     height = 40

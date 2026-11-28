@@ -65,15 +65,17 @@ Aynı senaryo, görev sırası, A* rota ve hasar katsayısı 2 kullanılır; yal
 | D2 · İki bölge, aynı büyük araç | Kapalı | 100/210 | 1/2 | 10 dk | B için kapasite yetersiz |
 | | Açık | 100/210 | 1/2 | 2 dk | Büyük araç 20 koli için harcanır |
 | | Açık + koruma 0,5 | 190/210 | 2/2 | 2,5 dk | Büyük araç B'ye 110 koli götürür |
-| D3a · Teslimattan sonra R3 kapanır | Kapalı / Açık | 100 / 100 | 1/1 | 12 / 2 dk | Uzak araç K'den J üzerinden 12. dk'da varır |
-| D3b · Teslimattan sonra hedef yalıtılır | Kapalı | 0/100 | 0/1 | – | 100 koli araçta kalır |
+| D3a · İlk varış adımından sonra R3 kapanır | Kapalı / Açık | 100 / 100 | 1/1 | 12 / 2 dk | Uzak araç K'den J üzerinden 12. dk'da varır |
+| D3b · İlk varış adımından sonra uzak aracın A’ya erişimi kesilir | Kapalı | 0/100 | 0/1 | – | 100 koli araçta kalır |
 | | Açık | 80/100 | 1/1 | 2 dk | 20 koli araçta kalır |
 | D4 · Bölgesel, 12 araç | Kapalı | 455/930 | 7/12 | 32,6 dk | 7 görev tam karşılanır |
-| | Açık | 440/930 | 4/12 | 20,0 dk | A11 (200 koli) üç araçla karşılanır, dört görev araçsız kalır |
+| | Açık | 440/930 | 4/12 | 20,0 dk | A11 (200 koli) üç araçla karşılanır, kapalı koşulda yardım alan dört görev bu kez araçsız kalır |
 | | Açık + koruma 0,5 | 520/930 | 6/12 | 20,1 dk | A11 iki araçla 9,1. dk'da tamamlanır; A08'de 20 koli açık |
 | D5 · Bölgesel, üç köprü kapalı | Kapalı | 405/930 | 6/12 | 29,3 dk | V04 50 koliyle bekler |
 | | Açık | 400/930 | 4/12 | 20,0 dk | V02 40 koliyle bekler |
 | | Açık + koruma 0,5 | 520/930 | 6/12 | 20,1 dk | Lojistik araç beklemez; yalnız S02 bekler |
+
+D3a ve D3b’de yol olayı ilk varış adımının ardından uygulanır. Bu adım kısmi teslimat açıkken 2. dakikada (yakın aracın teslimatı), kapalıyken 4. dakikada (uzak aracın K kavşağına varışı) gerçekleşir. D3b’de R3 ve R5 kapanırken yakın merkezin A’ya bağlantısı açık kalır.
 
 Ortalama ilk yardım süresi yalnız yardım alan görevler üzerinden hesaplanır; koşullar arasında görev kümesi farklı olduğundan tek başına üstünlük göstergesi değildir.
 

@@ -1,6 +1,7 @@
 """8. hafta: kontrollü kısmi teslimat ve büyük araç koruma kuralı."""
 
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -179,14 +180,15 @@ class RegionalPartialTests(unittest.TestCase):
     def test_cli_partial_flags(self):
         with tempfile.TemporaryDirectory() as directory:
             out = Path(directory) / 'kismi.json'
+            env = dict(os.environ, PYTHONIOENCODING='utf-8')
             result = subprocess.run([sys.executable, '-m', 'ayros.simulate', '--partial', '--protect-ratio', '0.5',
-                                     '--json', str(out)], cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+                                     '--json', str(out)], cwd=ROOT, capture_output=True, text=True, encoding='utf-8', env=env)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn('kısmi teslimat + koruma 0.5', result.stdout)
             payload = json.loads(out.read_text(encoding='utf-8'))
             self.assertEqual(payload['partial'], {'enabled': True, 'protect_ratio': 0.5})
             bad = subprocess.run([sys.executable, '-m', 'ayros.simulate', '--protect-ratio', '0.5'],
-                                 cwd=ROOT, capture_output=True, text=True, encoding='utf-8')
+                                 cwd=ROOT, capture_output=True, text=True, encoding='utf-8', env=env)
             self.assertEqual(bad.returncode, 1)
             self.assertIn('Büyük araç koruması', bad.stderr)
 

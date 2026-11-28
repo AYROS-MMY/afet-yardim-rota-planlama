@@ -339,7 +339,7 @@
     },
     {
       "id": "D3a",
-      "title": "Kısmi teslimattan sonra R3 kapanır",
+      "title": "İlk varış adımından sonra R3 kapanır",
       "scenario": "data/hafta8_kismi_ag.json",
       "fleet": "data/hafta8_tek_bolge.json",
       "events": "data/hafta8_kismi_sonra_kapanma.json",
@@ -440,7 +440,7 @@
     },
     {
       "id": "D3b",
-      "title": "Kısmi teslimattan sonra R3 ve R5 kapanır (hedef yalıtılır)",
+      "title": "İlk varış adımından sonra R3 ve R5 kapanır (uzak araç A’ya ulaşamaz)",
       "scenario": "data/hafta8_kismi_ag.json",
       "fleet": "data/hafta8_tek_bolge.json",
       "events": "data/hafta8_kismi_sonra_izolasyon.json",

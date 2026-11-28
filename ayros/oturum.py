@@ -62,8 +62,8 @@ PRESETS = {
         'A (100 koli) ve B (110 koli). Koruma açıkken büyük araç B için saklanır.',
         MICRO, 'data/hafta8_iki_bolge.json', partial=True, protect_ratio=0.5),
     'mikro_kismi_izolasyon': Preset(
-        'Mikro: kısmi teslimattan sonra hedef yalıtılır',
-        'İlk teslimattan sonra R3 ve R5 kapanır. Uzak araç K’de bekler; 20 koli araçta kalır.',
+        'Mikro: kısmi teslimattan sonra uzak aracın yolu kesilir',
+        'İlk varış adımından sonra R3 ve R5 kapanır. Kısmi teslimat açıkken 80 koli teslim edilir, uzak araç 20 koliyle K’de bekler.',
         MICRO, 'data/hafta8_tek_bolge.json', 'data/hafta8_kismi_sonra_izolasyon.json', partial=True),
 }
 
