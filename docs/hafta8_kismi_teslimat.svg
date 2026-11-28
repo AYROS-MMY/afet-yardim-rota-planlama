@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="768" viewBox="0 0 1100 768" role="img" aria-labelledby="t d">
+<title id="t">Kısmi teslimat açık/kapalı ve büyük araç koruması</title>
+<desc id="d">Mikro deneylerde hangi aracın hangi dakikada kaç koli teslim ettiği. Değerler simülasyon motoru çıktısıdır.</desc>
+<rect width="1100" height="768" fill="#fff"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:19px;font-weight:700}.s{font-size:13.5px;fill:#475569}.b{font-size:14.5px}.c{font-size:14.5px;font-weight:700}.w{font-size:12.5px;fill:#fff;font-weight:700}</style>
+<text x="20" y="34" class="h" text-anchor="start">D1 · Tek bölge: A noktasına 100 koli (yakında 80, uzakta 120 kapasite)</text>
+<rect x="20" y="48" width="1060" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="32" y="70" class="c" text-anchor="start">Kısmi teslimat kapalı (6.–7. hafta kuralı)</text>
+<text x="32" y="90" class="s" text-anchor="start">Teslim 100/100 koli · araçta 0 · atanmamış 0</text>
+<text x="368" y="74" class="c" text-anchor="end">A</text>
+<line x1="380" y1="70" x2="1000" y2="70" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="862.6666666666666" y="59" width="68" height="22" rx="11" fill="#15803d"/>
+<text x="896.6666666666666" y="74.5" class="w" text-anchor="middle">+100 koli</text>
+<rect x="20" y="104" width="1060" height="50" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<text x="32" y="126" class="c" text-anchor="start">Kısmi teslimat açık</text>
+<text x="32" y="146" class="s" text-anchor="start">Teslim 100/100 koli · araçta 0 · atanmamış 0</text>
+<text x="368" y="130" class="c" text-anchor="end">A</text>
+<line x1="380" y1="126" x2="1000" y2="126" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="449.3333333333333" y="115" width="68" height="22" rx="11" fill="#2563eb"/>
+<text x="483.3333333333333" y="130.5" class="w" text-anchor="middle">+80 koli</text>
+<rect x="862.6666666666666" y="115" width="68" height="22" rx="11" fill="#15803d"/>
+<text x="896.6666666666666" y="130.5" class="w" text-anchor="middle">+20 koli</text>
+<rect x="20" y="160" width="1060" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="32" y="182" class="c" text-anchor="start">Kısmi teslimat + büyük araç koruması (0,5)</text>
+<text x="32" y="202" class="s" text-anchor="start">Teslim 80/100 koli · araçta 0 · atanmamış 20</text>
+<text x="368" y="186" class="c" text-anchor="end">A</text>
+<line x1="380" y1="182" x2="1000" y2="182" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="449.3333333333333" y="171" width="68" height="22" rx="11" fill="#2563eb"/>
+<text x="483.3333333333333" y="186.5" class="w" text-anchor="middle">+80 koli</text>
+<text x="527.3333333333333" y="186.5" class="s" text-anchor="start">Kalan 20 koli (atanmamış)</text>
+<text x="380.0" y="230" class="s" text-anchor="middle">0 dk</text>
+<text x="483.3333333333333" y="230" class="s" text-anchor="middle">2 dk</text>
+<text x="586.6666666666666" y="230" class="s" text-anchor="middle">4 dk</text>
+<text x="690.0" y="230" class="s" text-anchor="middle">6 dk</text>
+<text x="793.3333333333333" y="230" class="s" text-anchor="middle">8 dk</text>
+<text x="896.6666666666666" y="230" class="s" text-anchor="middle">10 dk</text>
+<text x="1000.0" y="230" class="s" text-anchor="middle">12 dk</text>
+<text x="20" y="266" class="h" text-anchor="start">D2 · İki bölge aynı büyük aracı ister: A 100 koli, B 110 koli</text>
+<rect x="20" y="280" width="1060" height="80" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="32" y="302" class="c" text-anchor="start">Kısmi teslimat kapalı (6.–7. hafta kuralı)</text>
+<text x="32" y="322" class="s" text-anchor="start">Teslim 100/210 koli · araçta 0 · atanmamış 110</text>
+<text x="368" y="306" class="c" text-anchor="end">A</text>
+<line x1="380" y1="302" x2="1000" y2="302" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="862.6666666666666" y="291" width="68" height="22" rx="11" fill="#15803d"/>
+<text x="896.6666666666666" y="306.5" class="w" text-anchor="middle">+100 koli</text>
+<text x="368" y="336" class="c" text-anchor="end">B</text>
+<line x1="380" y1="332" x2="1000" y2="332" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<text x="386" y="336.5" class="s" text-anchor="start">Araç yok: 110 koli bekliyor</text>
+<rect x="20" y="366" width="1060" height="80" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<text x="32" y="388" class="c" text-anchor="start">Kısmi teslimat açık</text>
+<text x="32" y="408" class="s" text-anchor="start">Teslim 100/210 koli · araçta 0 · atanmamış 110</text>
+<text x="368" y="392" class="c" text-anchor="end">A</text>
+<line x1="380" y1="388" x2="1000" y2="388" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="449.3333333333333" y="377" width="68" height="22" rx="11" fill="#2563eb"/>
+<text x="483.3333333333333" y="392.5" class="w" text-anchor="middle">+80 koli</text>
+<rect x="862.6666666666666" y="377" width="68" height="22" rx="11" fill="#15803d"/>
+<text x="896.6666666666666" y="392.5" class="w" text-anchor="middle">+20 koli</text>
+<text x="368" y="422" class="c" text-anchor="end">B</text>
+<line x1="380" y1="418" x2="1000" y2="418" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<text x="386" y="422.5" class="s" text-anchor="start">Araç yok: 110 koli bekliyor</text>
+<rect x="20" y="452" width="1060" height="80" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="32" y="474" class="c" text-anchor="start">Kısmi teslimat + büyük araç koruması (0,5)</text>
+<text x="32" y="494" class="s" text-anchor="start">Teslim 190/210 koli · araçta 0 · atanmamış 20</text>
+<text x="368" y="478" class="c" text-anchor="end">A</text>
+<line x1="380" y1="474" x2="1000" y2="474" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="449.3333333333333" y="463" width="68" height="22" rx="11" fill="#2563eb"/>
+<text x="483.3333333333333" y="478.5" class="w" text-anchor="middle">+80 koli</text>
+<text x="527.3333333333333" y="478.5" class="s" text-anchor="start">Kalan 20 koli (atanmamış)</text>
+<text x="368" y="508" class="c" text-anchor="end">B</text>
+<line x1="380" y1="504" x2="1000" y2="504" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="501.0" y="493" width="68" height="22" rx="11" fill="#15803d"/>
+<text x="535.0" y="508.5" class="w" text-anchor="middle">+110 koli</text>
+<text x="380.0" y="552" class="s" text-anchor="middle">0 dk</text>
+<text x="483.3333333333333" y="552" class="s" text-anchor="middle">2 dk</text>
+<text x="586.6666666666666" y="552" class="s" text-anchor="middle">4 dk</text>
+<text x="690.0" y="552" class="s" text-anchor="middle">6 dk</text>
+<text x="793.3333333333333" y="552" class="s" text-anchor="middle">8 dk</text>
+<text x="896.6666666666666" y="552" class="s" text-anchor="middle">10 dk</text>
+<text x="1000.0" y="552" class="s" text-anchor="middle">12 dk</text>
+<text x="20" y="588" class="h" text-anchor="start">D3b · İlk teslimattan sonra A noktasının girişleri kapanır</text>
+<rect x="20" y="602" width="1060" height="50" rx="6" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="32" y="624" class="c" text-anchor="start">Kısmi teslimat kapalı (6.–7. hafta kuralı)</text>
+<text x="32" y="644" class="s" text-anchor="start">Teslim 0/100 koli · araçta 100 · atanmamış 0</text>
+<text x="368" y="628" class="c" text-anchor="end">A</text>
+<line x1="380" y1="624" x2="1000" y2="624" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<text x="386" y="628.5" class="s" text-anchor="start">V-UZAK hedefe ulaşamadı: 100 koli araçta</text>
+<rect x="20" y="658" width="1060" height="50" rx="6" fill="#fff" stroke="#e2e8f0"/>
+<text x="32" y="680" class="c" text-anchor="start">Kısmi teslimat açık</text>
+<text x="32" y="700" class="s" text-anchor="start">Teslim 80/100 koli · araçta 20 · atanmamış 0</text>
+<text x="368" y="684" class="c" text-anchor="end">A</text>
+<line x1="380" y1="680" x2="1000" y2="680" stroke="#cbd5e1" stroke-dasharray="3 4"/>
+<rect x="449.3333333333333" y="669" width="68" height="22" rx="11" fill="#2563eb"/>
+<text x="483.3333333333333" y="684.5" class="w" text-anchor="middle">+80 koli</text>
+<text x="527.3333333333333" y="684.5" class="s" text-anchor="start">Kalan 20 koli (araçta)</text>
+<text x="380.0" y="728" class="s" text-anchor="middle">0 dk</text>
+<text x="483.3333333333333" y="728" class="s" text-anchor="middle">2 dk</text>
+<text x="586.6666666666666" y="728" class="s" text-anchor="middle">4 dk</text>
+<text x="690.0" y="728" class="s" text-anchor="middle">6 dk</text>
+<text x="793.3333333333333" y="728" class="s" text-anchor="middle">8 dk</text>
+<text x="896.6666666666666" y="728" class="s" text-anchor="middle">10 dk</text>
+<text x="1000.0" y="728" class="s" text-anchor="middle">12 dk</text>
+<text x="20" y="754" class="s" text-anchor="start">Mavi: kısmi teslimat · Yeşil: bu teslimatla talep tamamlandı · Yatay eksen: simülasyon dakikası.</text>
+</svg>

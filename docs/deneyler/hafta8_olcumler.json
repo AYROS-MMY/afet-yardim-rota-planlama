@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "scenario": "data/bolgesel_ag.json",
+  "repeats": 15,
+  "note": "Süreler makineye ve yüke göre değişir; düğüm sayıları deterministiktir.",
+  "summary": {
+    "queries": 36,
+    "reachable": 33,
+    "dijkstra_nodes_mean": 93.5,
+    "astar_nodes_mean": 62.3,
+    "node_reduction_pct": 33.3,
+    "dijkstra_ms_median": 0.4101,
+    "astar_ms_median": 0.4958,
+    "equal_costs": true
+  },
+  "rows": [
+    {
+      "start": "H0",
+      "target": "A01",
+      "found": true,
+      "cost_min": 18.98,
+      "dijkstra_nodes": 33,
+      "astar_nodes": 16,
+      "dijkstra_median_ms": 0.2553,
+      "astar_median_ms": 0.3909
+    },
+    {
+      "start": "H0",
+      "target": "A02",
+      "found": true,
+      "cost_min": 19.865,
+      "dijkstra_nodes": 36,
+      "astar_nodes": 22,
+      "dijkstra_median_ms": 0.2565,
+      "astar_median_ms": 0.3999
+    },
+    {
+      "start": "H0",
+      "target": "A03",
+      "found": true,
+      "cost_min": 36.395,
+      "dijkstra_nodes": 88,
+      "astar_nodes": 55,
+      "dijkstra_median_ms": 0.3932,
+      "astar_median_ms": 0.5228
+    },
+    {
+      "start": "H0",
+      "target": "A04",
+      "found": true,
+      "cost_min": 9.34,
+      "dijkstra_nodes": 9,
+      "astar_nodes": 7,
+      "dijkstra_median_ms": 0.1849,
+      "astar_median_ms": 0.361
+    },
+    {
+      "start": "H0",
+      "target": "A05",
+      "found": true,
+      "cost_min": 29.67,
+      "dijkstra_nodes": 74,
+      "astar_nodes": 41,
+      "dijkstra_median_ms": 0.3506,
+      "astar_median_ms": 0.4589
+    },
+    {
+      "start": "H0",
+      "target": "A06",
+      "found": true,
+      "cost_min": 22.58,
+      "dijkstra_nodes": 48,
+      "astar_nodes": 22,
+      "dijkstra_median_ms": 0.2845,
+      "astar_median_ms": 0.4108
+    },
+    {
+      "start": "H0",
+      "target": "A07",
+      "found": true,
+      "cost_min": 48.625,
+      "dijkstra_nodes": 109,
+      "astar_nodes": 84,
+      "dijkstra_median_ms": 0.477,
+      "astar_median_ms": 0.5954
+    },
+    {
+      "start": "H0",
+      "target": "A08",
+      "found": true,
+      "cost_min": 59.745,
+      "dijkstra_nodes": 146,
+      "astar_nodes": 120,
+      "dijkstra_median_ms": 0.5429,
+      "astar_median_ms": 0.6838
+    },
+    {
+      "start": "H0",
+      "target": "A09",
+      "found": true,
+      "cost_min": 69.865,
+      "dijkstra_nodes": 177,
+      "astar_nodes": 157,
+      "dijkstra_median_ms": 0.6444,
+      "astar_median_ms": 0.7971
+    },
+    {
+      "start": "H0",
+      "target": "A10",
+      "found": true,
+      "cost_min": 50.98,
+      "dijkstra_nodes": 118,
+      "astar_nodes": 99,
+      "dijkstra_median_ms": 0.5048,
+      "astar_median_ms": 0.6339
+    },
+    {
+      "start": "H0",
+      "target": "A11",
+      "found": true,
+      "cost_min": 53.575,
+      "dijkstra_nodes": 129,
+      "astar_nodes": 89,
+      "dijkstra_median_ms": 0.5045,
+      "astar_median_ms": 0.5847
+    },
+    {
+      "start": "H0",
+      "target": "A12",
+      "found": false,
+      "cost_min": null,
+      "dijkstra_nodes": 179,
+      "astar_nodes": 179,
+      "dijkstra_median_ms": 0.6143,
+      "astar_median_ms": 0.832
+    },
+    {
+      "start": "H1",
+      "target": "A01",
+      "found": true,
+      "cost_min": 69.795,
+      "dijkstra_nodes": 178,
+      "astar_nodes": 157,
+      "dijkstra_median_ms": 0.6397,
+      "astar_median_ms": 0.8212
+    },
+    {
+      "start": "H1",
+      "target": "A02",
+      "found": true,
+      "cost_min": 54.305,
+      "dijkstra_nodes": 142,
+      "astar_nodes": 84,
+      "dijkstra_median_ms": 0.5435,
+      "astar_median_ms": 0.6153
+    },
+    {
+      "start": "H1",
+      "target": "A03",
+      "found": true,
+      "cost_min": 58.305,
+      "dijkstra_nodes": 160,
+      "astar_nodes": 115,
+      "dijkstra_median_ms": 0.6117,
+      "astar_median_ms": 0.6896
+    },
+    {
+      "start": "H1",
+      "target": "A04",
+      "found": true,
+      "cost_min": 56.025,
+      "dijkstra_nodes": 149,
+      "astar_nodes": 91,
+      "dijkstra_median_ms": 0.5595,
+      "astar_median_ms": 0.617
+    },
+    {
+      "start": "H1",
+      "target": "A05",
+      "found": true,
+      "cost_min": 36.5,
+      "dijkstra_nodes": 72,
+      "astar_nodes": 34,
+      "dijkstra_median_ms": 0.3593,
+      "astar_median_ms": 0.4415
+    },
+    {
+      "start": "H1",
+      "target": "A06",
+      "found": true,
+      "cost_min": 47.75,
+      "dijkstra_nodes": 120,
+      "astar_nodes": 57,
+      "dijkstra_median_ms": 0.465,
+      "astar_median_ms": 0.4979
+    },
+    {
+      "start": "H1",
+      "target": "A07",
+      "found": true,
+      "cost_min": 45.335,
+      "dijkstra_nodes": 113,
+      "astar_nodes": 71,
+      "dijkstra_median_ms": 0.4486,
+      "astar_median_ms": 0.5355
+    },
+    {
+      "start": "H1",
+      "target": "A08",
+      "found": true,
+      "cost_min": 30.585,
+      "dijkstra_nodes": 53,
+      "astar_nodes": 36,
+      "dijkstra_median_ms": 0.3139,
+      "astar_median_ms": 0.4603
+    },
+    {
+      "start": "H1",
+      "target": "A09",
+      "found": true,
+      "cost_min": 21.69,
+      "dijkstra_nodes": 34,
+      "astar_nodes": 21,
+      "dijkstra_median_ms": 0.2676,
+      "astar_median_ms": 0.406
+    },
+    {
+      "start": "H1",
+      "target": "A10",
+      "found": true,
+      "cost_min": 25.615,
+      "dijkstra_nodes": 41,
+      "astar_nodes": 30,
+      "dijkstra_median_ms": 0.2717,
+      "astar_median_ms": 0.4244
+    },
+    {
+      "start": "H1",
+      "target": "A11",
+      "found": true,
+      "cost_min": 9.075,
+      "dijkstra_nodes": 11,
+      "astar_nodes": 6,
+      "dijkstra_median_ms": 0.2001,
+      "astar_median_ms": 0.3792
+    },
+    {
+      "start": "H1",
+      "target": "A12",
+      "found": false,
+      "cost_min": null,
+      "dijkstra_nodes": 179,
+      "astar_nodes": 179,
+      "dijkstra_median_ms": 0.6172,
+      "astar_median_ms": 0.8367
+    },
+    {
+      "start": "H2",
+      "target": "A01",
+      "found": true,
+      "cost_min": 59.515,
+      "dijkstra_nodes": 165,
+      "astar_nodes": 97,
+      "dijkstra_median_ms": 0.628,
+      "astar_median_ms": 0.643
+    },
+    {
+      "start": "H2",
+      "target": "A02",
+      "found": true,
+      "cost_min": 44.025,
+      "dijkstra_nodes": 115,
+      "astar_nodes": 52,
+      "dijkstra_median_ms": 0.4673,
+      "astar_median_ms": 0.4958
+    },
+    {
+      "start": "H2",
+      "target": "A03",
+      "found": true,
+      "cost_min": 36.44,
+      "dijkstra_nodes": 83,
+      "astar_nodes": 42,
+      "dijkstra_median_ms": 0.4101,
+      "astar_median_ms": 0.4685
+    },
+    {
+      "start": "H2",
+      "target": "A04",
+      "found": true,
+      "cost_min": 52.835,
+      "dijkstra_nodes": 142,
+      "astar_nodes": 84,
+      "dijkstra_median_ms": 0.531,
+      "astar_median_ms": 0.5971
+    },
+    {
+      "start": "H2",
+      "target": "A05",
+      "found": true,
+      "cost_min": 48.23,
+      "dijkstra_nodes": 127,
+      "astar_nodes": 77,
+      "dijkstra_median_ms": 0.5005,
+      "astar_median_ms": 0.5771
+    },
+    {
+      "start": "H2",
+      "target": "A06",
+      "found": true,
+      "cost_min": 61.54,
+      "dijkstra_nodes": 171,
+      "astar_nodes": 133,
+      "dijkstra_median_ms": 0.7032,
+      "astar_median_ms": 0.759
+    },
+    {
+      "start": "H2",
+      "target": "A07",
+      "found": true,
+      "cost_min": 16.92,
+      "dijkstra_nodes": 30,
+      "astar_nodes": 18,
+      "dijkstra_median_ms": 0.1891,
+      "astar_median_ms": 0.2853
+    },
+    {
+      "start": "H2",
+      "target": "A08",
+      "found": true,
+      "cost_min": 12.14,
+      "dijkstra_nodes": 20,
+      "astar_nodes": 13,
+      "dijkstra_median_ms": 0.179,
+      "astar_median_ms": 0.3689
+    },
+    {
+      "start": "H2",
+      "target": "A09",
+      "found": true,
+      "cost_min": 22.715,
+      "dijkstra_nodes": 42,
+      "astar_nodes": 23,
+      "dijkstra_median_ms": 0.2397,
+      "astar_median_ms": 0.3651
+    },
+    {
+      "start": "H2",
+      "target": "A10",
+      "found": true,
+      "cost_min": 34.0,
+      "dijkstra_nodes": 71,
+      "astar_nodes": 54,
+      "dijkstra_median_ms": 0.2391,
+      "astar_median_ms": 0.3305
+    },
+    {
+      "start": "H2",
+      "target": "A11",
+      "found": true,
+      "cost_min": 36.055,
+      "dijkstra_nodes": 80,
+      "astar_nodes": 50,
+      "dijkstra_median_ms": 0.2378,
+      "astar_median_ms": 0.3178
+    },
+    {
+      "start": "H2",
+      "target": "A12",
+      "found": false,
+      "cost_min": null,
+      "dijkstra_nodes": 179,
+      "astar_nodes": 179,
+      "dijkstra_median_ms": 0.4216,
+      "astar_median_ms": 0.5336
+    }
+  ]
+}

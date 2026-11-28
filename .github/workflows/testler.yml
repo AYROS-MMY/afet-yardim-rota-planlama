@@ -24,3 +24,5 @@ jobs:
         run: python scripts/run_simulation_examples.py --output output/ci
       - name: Yol kritikliği analizi
         run: python scripts/analyze_road_criticality.py --output output/ci
+      - name: 8. hafta deneyleri
+        run: python scripts/run_week8_experiments.py --output output/ci --skip-timing

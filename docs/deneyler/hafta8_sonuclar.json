@@ -1,0 +1,1973 @@
+{
+  "schema_version": 1,
+  "rules": "Aynı senaryo, görev sırası (aciliyet → bölge puanı → kimlik), A* rota ve hasar katsayısı 2. Yalnız kısmi teslimat politikası değişir. Araç başına tek sefer.",
+  "experiments": [
+    {
+      "id": "D1",
+      "title": "Yakın 80 / uzak 120 kapasite, tek bölge (100 koli)",
+      "scenario": "data/hafta8_kismi_ag.json",
+      "fleet": "data/hafta8_tek_bolge.json",
+      "events": null,
+      "results": {
+        "kapali": {
+          "label": "Kısmi teslimat kapalı (6.–7. hafta kuralı)",
+          "logistics": {
+            "requested": 100,
+            "delivered": 100,
+            "reserved": 0,
+            "unassigned": 0,
+            "remaining": 0
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 1,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 10.0,
+          "last_delivery_min": 10.0,
+          "total_vehicle_minutes": 10.0,
+          "total_distance_km": 6.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 10.0,
+              "full_min": 10.0,
+              "deliveries": [
+                {
+                  "time_min": 10.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 100
+                }
+              ]
+            }
+          ]
+        },
+        "acik": {
+          "label": "Kısmi teslimat açık",
+          "logistics": {
+            "requested": 100,
+            "delivered": 100,
+            "reserved": 0,
+            "unassigned": 0,
+            "remaining": 0
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 2,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 2.0,
+          "last_delivery_min": 10.0,
+          "total_vehicle_minutes": 12.0,
+          "total_distance_km": 7.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-YAKIN",
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 2.0,
+              "full_min": 10.0,
+              "deliveries": [
+                {
+                  "time_min": 2.0,
+                  "vehicle": "V-YAKIN",
+                  "quantity": 80
+                },
+                {
+                  "time_min": 10.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 20
+                }
+              ]
+            }
+          ]
+        },
+        "koruma": {
+          "label": "Kısmi teslimat + büyük araç koruması (0,5)",
+          "logistics": {
+            "requested": 100,
+            "delivered": 80,
+            "reserved": 0,
+            "unassigned": 20,
+            "remaining": 20
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 0,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 1,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 2.0,
+          "last_delivery_min": 2.0,
+          "total_vehicle_minutes": 2.0,
+          "total_distance_km": 1.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 20,
+              "status": "partially_delivered",
+              "vehicles": [
+                "V-YAKIN"
+              ],
+              "reason": "protected_large_vehicle",
+              "first_aid_min": 2.0,
+              "full_min": null,
+              "deliveries": [
+                {
+                  "time_min": 2.0,
+                  "vehicle": "V-YAKIN",
+                  "quantity": 80
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "D2",
+      "title": "İki bölge aynı büyük aracı ister (100 + 110 koli)",
+      "scenario": "data/hafta8_kismi_ag.json",
+      "fleet": "data/hafta8_iki_bolge.json",
+      "events": null,
+      "results": {
+        "kapali": {
+          "label": "Kısmi teslimat kapalı (6.–7. hafta kuralı)",
+          "logistics": {
+            "requested": 210,
+            "delivered": 100,
+            "reserved": 0,
+            "unassigned": 110,
+            "remaining": 110
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 2,
+          "team_arrivals": 0,
+          "vehicles_used": 1,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 10.0,
+          "last_delivery_min": 10.0,
+          "total_vehicle_minutes": 10.0,
+          "total_distance_km": 6.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 10.0,
+              "full_min": 10.0,
+              "deliveries": [
+                {
+                  "time_min": 10.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 100
+                }
+              ]
+            },
+            {
+              "task": "B-L",
+              "requested": 110,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 110,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "insufficient_capacity",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "acik": {
+          "label": "Kısmi teslimat açık",
+          "logistics": {
+            "requested": 210,
+            "delivered": 100,
+            "reserved": 0,
+            "unassigned": 110,
+            "remaining": 110
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 2,
+          "team_arrivals": 0,
+          "vehicles_used": 2,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 2.0,
+          "last_delivery_min": 10.0,
+          "total_vehicle_minutes": 12.0,
+          "total_distance_km": 7.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-YAKIN",
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 2.0,
+              "full_min": 10.0,
+              "deliveries": [
+                {
+                  "time_min": 2.0,
+                  "vehicle": "V-YAKIN",
+                  "quantity": 80
+                },
+                {
+                  "time_min": 10.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 20
+                }
+              ]
+            },
+            {
+              "task": "B-L",
+              "requested": 110,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 110,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "koruma": {
+          "label": "Kısmi teslimat + büyük araç koruması (0,5)",
+          "logistics": {
+            "requested": 210,
+            "delivered": 190,
+            "reserved": 0,
+            "unassigned": 20,
+            "remaining": 20
+          },
+          "logistics_tasks_with_aid": 2,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 2,
+          "team_arrivals": 0,
+          "vehicles_used": 2,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 2.5,
+          "last_delivery_min": 3.0,
+          "total_vehicle_minutes": 5.0,
+          "total_distance_km": 2.9,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 20,
+              "status": "partially_delivered",
+              "vehicles": [
+                "V-YAKIN"
+              ],
+              "reason": "protected_large_vehicle",
+              "first_aid_min": 2.0,
+              "full_min": null,
+              "deliveries": [
+                {
+                  "time_min": 2.0,
+                  "vehicle": "V-YAKIN",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "B-L",
+              "requested": 110,
+              "delivered": 110,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 3.0,
+              "full_min": 3.0,
+              "deliveries": [
+                {
+                  "time_min": 3.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 110
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "D3a",
+      "title": "Kısmi teslimattan sonra R3 kapanır",
+      "scenario": "data/hafta8_kismi_ag.json",
+      "fleet": "data/hafta8_tek_bolge.json",
+      "events": "data/hafta8_kismi_sonra_kapanma.json",
+      "results": {
+        "kapali": {
+          "label": "Kısmi teslimat kapalı (6.–7. hafta kuralı)",
+          "logistics": {
+            "requested": 100,
+            "delivered": 100,
+            "reserved": 0,
+            "unassigned": 0,
+            "remaining": 0
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 1,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 12.0,
+          "last_delivery_min": 12.0,
+          "total_vehicle_minutes": 12.0,
+          "total_distance_km": 7.4,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 12.0,
+              "full_min": 12.0,
+              "deliveries": [
+                {
+                  "time_min": 12.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 100
+                }
+              ]
+            }
+          ]
+        },
+        "acik": {
+          "label": "Kısmi teslimat açık",
+          "logistics": {
+            "requested": 100,
+            "delivered": 100,
+            "reserved": 0,
+            "unassigned": 0,
+            "remaining": 0
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 1,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 2,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 2.0,
+          "last_delivery_min": 12.0,
+          "total_vehicle_minutes": 14.0,
+          "total_distance_km": 8.4,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V-YAKIN",
+                "V-UZAK"
+              ],
+              "reason": null,
+              "first_aid_min": 2.0,
+              "full_min": 12.0,
+              "deliveries": [
+                {
+                  "time_min": 2.0,
+                  "vehicle": "V-YAKIN",
+                  "quantity": 80
+                },
+                {
+                  "time_min": 12.0,
+                  "vehicle": "V-UZAK",
+                  "quantity": 20
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "D3b",
+      "title": "Kısmi teslimattan sonra R3 ve R5 kapanır (hedef yalıtılır)",
+      "scenario": "data/hafta8_kismi_ag.json",
+      "fleet": "data/hafta8_tek_bolge.json",
+      "events": "data/hafta8_kismi_sonra_izolasyon.json",
+      "results": {
+        "kapali": {
+          "label": "Kısmi teslimat kapalı (6.–7. hafta kuralı)",
+          "logistics": {
+            "requested": 100,
+            "delivered": 0,
+            "reserved": 100,
+            "unassigned": 0,
+            "remaining": 100
+          },
+          "logistics_tasks_with_aid": 0,
+          "logistics_tasks_full": 0,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 1,
+          "vehicles_blocked": [
+            "V-UZAK"
+          ],
+          "mean_first_aid_min": null,
+          "last_delivery_min": null,
+          "total_vehicle_minutes": 0,
+          "total_distance_km": 3.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 0,
+              "on_vehicle": 100,
+              "unassigned": 0,
+              "status": "blocked",
+              "vehicles": [
+                "V-UZAK"
+              ],
+              "reason": "no_route_from_current_node",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "acik": {
+          "label": "Kısmi teslimat açık",
+          "logistics": {
+            "requested": 100,
+            "delivered": 80,
+            "reserved": 20,
+            "unassigned": 0,
+            "remaining": 20
+          },
+          "logistics_tasks_with_aid": 1,
+          "logistics_tasks_full": 0,
+          "logistics_tasks_total": 1,
+          "team_arrivals": 0,
+          "vehicles_used": 2,
+          "vehicles_blocked": [
+            "V-UZAK"
+          ],
+          "mean_first_aid_min": 2.0,
+          "last_delivery_min": 2.0,
+          "total_vehicle_minutes": 2.0,
+          "total_distance_km": 4.0,
+          "tasks": [
+            {
+              "task": "A-L",
+              "requested": 100,
+              "delivered": 80,
+              "on_vehicle": 20,
+              "unassigned": 0,
+              "status": "partially_delivered",
+              "vehicles": [
+                "V-YAKIN",
+                "V-UZAK"
+              ],
+              "reason": "no_route_from_current_node",
+              "first_aid_min": 2.0,
+              "full_min": null,
+              "deliveries": [
+                {
+                  "time_min": 2.0,
+                  "vehicle": "V-YAKIN",
+                  "quantity": 80
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "D4",
+      "title": "Bölgesel ağ, 12 araç, yol olayı yok",
+      "scenario": "data/bolgesel_ag.json",
+      "fleet": "data/gorev_senaryosu_12_arac.json",
+      "events": null,
+      "results": {
+        "kapali": {
+          "label": "Kısmi teslimat kapalı (6.–7. hafta kuralı)",
+          "logistics": {
+            "requested": 930,
+            "delivered": 455,
+            "reserved": 0,
+            "unassigned": 475,
+            "remaining": 475
+          },
+          "logistics_tasks_with_aid": 7,
+          "logistics_tasks_full": 7,
+          "logistics_tasks_total": 12,
+          "team_arrivals": 4,
+          "vehicles_used": 11,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 32.629,
+          "last_delivery_min": 52.835,
+          "total_vehicle_minutes": 342.65,
+          "total_distance_km": 154.45,
+          "tasks": [
+            {
+              "task": "A01-L",
+              "requested": 45,
+              "delivered": 45,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V08"
+              ],
+              "reason": null,
+              "first_aid_min": 18.98,
+              "full_min": 18.98,
+              "deliveries": [
+                {
+                  "time_min": 18.98,
+                  "vehicle": "V08",
+                  "quantity": 45
+                }
+              ]
+            },
+            {
+              "task": "A02-L",
+              "requested": 90,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 90,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A03-L",
+              "requested": 80,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V01"
+              ],
+              "reason": null,
+              "first_aid_min": 36.395,
+              "full_min": 36.395,
+              "deliveries": [
+                {
+                  "time_min": 36.395,
+                  "vehicle": "V01",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "A04-L",
+              "requested": 50,
+              "delivered": 50,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V04"
+              ],
+              "reason": null,
+              "first_aid_min": 52.835,
+              "full_min": 52.835,
+              "deliveries": [
+                {
+                  "time_min": 52.835,
+                  "vehicle": "V04",
+                  "quantity": 50
+                }
+              ]
+            },
+            {
+              "task": "A05-L",
+              "requested": 70,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 70,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A06-L",
+              "requested": 40,
+              "delivered": 40,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V02"
+              ],
+              "reason": null,
+              "first_aid_min": 22.58,
+              "full_min": 22.58,
+              "deliveries": [
+                {
+                  "time_min": 22.58,
+                  "vehicle": "V02",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A07-L",
+              "requested": 65,
+              "delivered": 65,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V07"
+              ],
+              "reason": null,
+              "first_aid_min": 45.335,
+              "full_min": 45.335,
+              "deliveries": [
+                {
+                  "time_min": 45.335,
+                  "vehicle": "V07",
+                  "quantity": 65
+                }
+              ]
+            },
+            {
+              "task": "A08-L",
+              "requested": 120,
+              "delivered": 120,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V03"
+              ],
+              "reason": null,
+              "first_aid_min": 30.585,
+              "full_min": 30.585,
+              "deliveries": [
+                {
+                  "time_min": 30.585,
+                  "vehicle": "V03",
+                  "quantity": 120
+                }
+              ]
+            },
+            {
+              "task": "A09-L",
+              "requested": 55,
+              "delivered": 55,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V06"
+              ],
+              "reason": null,
+              "first_aid_min": 21.69,
+              "full_min": 21.69,
+              "deliveries": [
+                {
+                  "time_min": 21.69,
+                  "vehicle": "V06",
+                  "quantity": 55
+                }
+              ]
+            },
+            {
+              "task": "A10-L",
+              "requested": 85,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 85,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A11-L",
+              "requested": 200,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 200,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "insufficient_capacity",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A12-L",
+              "requested": 30,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 30,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "unreachable",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "acik": {
+          "label": "Kısmi teslimat açık",
+          "logistics": {
+            "requested": 930,
+            "delivered": 440,
+            "reserved": 0,
+            "unassigned": 490,
+            "remaining": 490
+          },
+          "logistics_tasks_with_aid": 4,
+          "logistics_tasks_full": 4,
+          "logistics_tasks_total": 12,
+          "team_arrivals": 4,
+          "vehicles_used": 11,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 20.047,
+          "last_delivery_min": 53.575,
+          "total_vehicle_minutes": 287.675,
+          "total_distance_km": 136.6,
+          "tasks": [
+            {
+              "task": "A01-L",
+              "requested": 45,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 45,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A02-L",
+              "requested": 90,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 90,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A03-L",
+              "requested": 80,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V01"
+              ],
+              "reason": null,
+              "first_aid_min": 36.395,
+              "full_min": 36.395,
+              "deliveries": [
+                {
+                  "time_min": 36.395,
+                  "vehicle": "V01",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "A04-L",
+              "requested": 50,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 50,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A05-L",
+              "requested": 70,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 70,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A06-L",
+              "requested": 40,
+              "delivered": 40,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V08"
+              ],
+              "reason": null,
+              "first_aid_min": 22.58,
+              "full_min": 22.58,
+              "deliveries": [
+                {
+                  "time_min": 22.58,
+                  "vehicle": "V08",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A07-L",
+              "requested": 65,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 65,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A08-L",
+              "requested": 120,
+              "delivered": 120,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V04",
+                "V03"
+              ],
+              "reason": null,
+              "first_aid_min": 12.14,
+              "full_min": 30.585,
+              "deliveries": [
+                {
+                  "time_min": 12.14,
+                  "vehicle": "V04",
+                  "quantity": 100
+                },
+                {
+                  "time_min": 30.585,
+                  "vehicle": "V03",
+                  "quantity": 20
+                }
+              ]
+            },
+            {
+              "task": "A09-L",
+              "requested": 55,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 55,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A10-L",
+              "requested": 85,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 85,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A11-L",
+              "requested": 200,
+              "delivered": 200,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V06",
+                "V07",
+                "V02"
+              ],
+              "reason": null,
+              "first_aid_min": 9.075,
+              "full_min": 53.575,
+              "deliveries": [
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V06",
+                  "quantity": 60
+                },
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V07",
+                  "quantity": 100
+                },
+                {
+                  "time_min": 53.575,
+                  "vehicle": "V02",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A12-L",
+              "requested": 30,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 30,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "unreachable",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "koruma": {
+          "label": "Kısmi teslimat + büyük araç koruması (0,5)",
+          "logistics": {
+            "requested": 930,
+            "delivered": 520,
+            "reserved": 0,
+            "unassigned": 410,
+            "remaining": 410
+          },
+          "logistics_tasks_with_aid": 6,
+          "logistics_tasks_full": 5,
+          "logistics_tasks_total": 12,
+          "team_arrivals": 4,
+          "vehicles_used": 11,
+          "vehicles_blocked": [],
+          "mean_first_aid_min": 20.143,
+          "last_delivery_min": 36.395,
+          "total_vehicle_minutes": 244.185,
+          "total_distance_km": 113.71,
+          "tasks": [
+            {
+              "task": "A01-L",
+              "requested": 45,
+              "delivered": 45,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V08"
+              ],
+              "reason": null,
+              "first_aid_min": 18.98,
+              "full_min": 18.98,
+              "deliveries": [
+                {
+                  "time_min": 18.98,
+                  "vehicle": "V08",
+                  "quantity": 45
+                }
+              ]
+            },
+            {
+              "task": "A02-L",
+              "requested": 90,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 90,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A03-L",
+              "requested": 80,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V01"
+              ],
+              "reason": null,
+              "first_aid_min": 36.395,
+              "full_min": 36.395,
+              "deliveries": [
+                {
+                  "time_min": 36.395,
+                  "vehicle": "V01",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "A04-L",
+              "requested": 50,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 50,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A05-L",
+              "requested": 70,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 70,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A06-L",
+              "requested": 40,
+              "delivered": 40,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V02"
+              ],
+              "reason": null,
+              "first_aid_min": 22.58,
+              "full_min": 22.58,
+              "deliveries": [
+                {
+                  "time_min": 22.58,
+                  "vehicle": "V02",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A07-L",
+              "requested": 65,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 65,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A08-L",
+              "requested": 120,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 20,
+              "status": "partially_delivered",
+              "vehicles": [
+                "V04"
+              ],
+              "reason": "protected_large_vehicle",
+              "first_aid_min": 12.14,
+              "full_min": null,
+              "deliveries": [
+                {
+                  "time_min": 12.14,
+                  "vehicle": "V04",
+                  "quantity": 100
+                }
+              ]
+            },
+            {
+              "task": "A09-L",
+              "requested": 55,
+              "delivered": 55,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V07"
+              ],
+              "reason": null,
+              "first_aid_min": 21.69,
+              "full_min": 21.69,
+              "deliveries": [
+                {
+                  "time_min": 21.69,
+                  "vehicle": "V07",
+                  "quantity": 55
+                }
+              ]
+            },
+            {
+              "task": "A10-L",
+              "requested": 85,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 85,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A11-L",
+              "requested": 200,
+              "delivered": 200,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V03",
+                "V06"
+              ],
+              "reason": null,
+              "first_aid_min": 9.075,
+              "full_min": 9.075,
+              "deliveries": [
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V03",
+                  "quantity": 150
+                },
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V06",
+                  "quantity": 50
+                }
+              ]
+            },
+            {
+              "task": "A12-L",
+              "requested": 30,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 30,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "unreachable",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "D5",
+      "title": "Bölgesel ağ, üç köprü kapalı (1. adımdan sonra)",
+      "scenario": "data/bolgesel_ag.json",
+      "fleet": "data/gorev_senaryosu_12_arac.json",
+      "events": "data/hafta7_bolgesel_tum_kopruler_kapali.json",
+      "results": {
+        "kapali": {
+          "label": "Kısmi teslimat kapalı (6.–7. hafta kuralı)",
+          "logistics": {
+            "requested": 930,
+            "delivered": 405,
+            "reserved": 50,
+            "unassigned": 475,
+            "remaining": 525
+          },
+          "logistics_tasks_with_aid": 6,
+          "logistics_tasks_full": 6,
+          "logistics_tasks_total": 12,
+          "team_arrivals": 3,
+          "vehicles_used": 11,
+          "vehicles_blocked": [
+            "S02",
+            "V04"
+          ],
+          "mean_first_aid_min": 29.261,
+          "last_delivery_min": 45.335,
+          "total_vehicle_minutes": 236.24,
+          "total_distance_km": 107.15,
+          "tasks": [
+            {
+              "task": "A01-L",
+              "requested": 45,
+              "delivered": 45,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V08"
+              ],
+              "reason": null,
+              "first_aid_min": 18.98,
+              "full_min": 18.98,
+              "deliveries": [
+                {
+                  "time_min": 18.98,
+                  "vehicle": "V08",
+                  "quantity": 45
+                }
+              ]
+            },
+            {
+              "task": "A02-L",
+              "requested": 90,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 90,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A03-L",
+              "requested": 80,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V01"
+              ],
+              "reason": null,
+              "first_aid_min": 36.395,
+              "full_min": 36.395,
+              "deliveries": [
+                {
+                  "time_min": 36.395,
+                  "vehicle": "V01",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "A04-L",
+              "requested": 50,
+              "delivered": 0,
+              "on_vehicle": 50,
+              "unassigned": 0,
+              "status": "blocked",
+              "vehicles": [
+                "V04"
+              ],
+              "reason": "no_route_from_current_node",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A05-L",
+              "requested": 70,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 70,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A06-L",
+              "requested": 40,
+              "delivered": 40,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V02"
+              ],
+              "reason": null,
+              "first_aid_min": 22.58,
+              "full_min": 22.58,
+              "deliveries": [
+                {
+                  "time_min": 22.58,
+                  "vehicle": "V02",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A07-L",
+              "requested": 65,
+              "delivered": 65,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V07"
+              ],
+              "reason": null,
+              "first_aid_min": 45.335,
+              "full_min": 45.335,
+              "deliveries": [
+                {
+                  "time_min": 45.335,
+                  "vehicle": "V07",
+                  "quantity": 65
+                }
+              ]
+            },
+            {
+              "task": "A08-L",
+              "requested": 120,
+              "delivered": 120,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V03"
+              ],
+              "reason": null,
+              "first_aid_min": 30.585,
+              "full_min": 30.585,
+              "deliveries": [
+                {
+                  "time_min": 30.585,
+                  "vehicle": "V03",
+                  "quantity": 120
+                }
+              ]
+            },
+            {
+              "task": "A09-L",
+              "requested": 55,
+              "delivered": 55,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V06"
+              ],
+              "reason": null,
+              "first_aid_min": 21.69,
+              "full_min": 21.69,
+              "deliveries": [
+                {
+                  "time_min": 21.69,
+                  "vehicle": "V06",
+                  "quantity": 55
+                }
+              ]
+            },
+            {
+              "task": "A10-L",
+              "requested": 85,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 85,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A11-L",
+              "requested": 200,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 200,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "insufficient_capacity",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A12-L",
+              "requested": 30,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 30,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "unreachable",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "acik": {
+          "label": "Kısmi teslimat açık",
+          "logistics": {
+            "requested": 930,
+            "delivered": 400,
+            "reserved": 40,
+            "unassigned": 490,
+            "remaining": 530
+          },
+          "logistics_tasks_with_aid": 4,
+          "logistics_tasks_full": 3,
+          "logistics_tasks_total": 12,
+          "team_arrivals": 3,
+          "vehicles_used": 11,
+          "vehicles_blocked": [
+            "S02",
+            "V02"
+          ],
+          "mean_first_aid_min": 20.047,
+          "last_delivery_min": 36.395,
+          "total_vehicle_minutes": 180.525,
+          "total_distance_km": 88.12,
+          "tasks": [
+            {
+              "task": "A01-L",
+              "requested": 45,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 45,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A02-L",
+              "requested": 90,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 90,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A03-L",
+              "requested": 80,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V01"
+              ],
+              "reason": null,
+              "first_aid_min": 36.395,
+              "full_min": 36.395,
+              "deliveries": [
+                {
+                  "time_min": 36.395,
+                  "vehicle": "V01",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "A04-L",
+              "requested": 50,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 50,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A05-L",
+              "requested": 70,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 70,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A06-L",
+              "requested": 40,
+              "delivered": 40,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V08"
+              ],
+              "reason": null,
+              "first_aid_min": 22.58,
+              "full_min": 22.58,
+              "deliveries": [
+                {
+                  "time_min": 22.58,
+                  "vehicle": "V08",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A07-L",
+              "requested": 65,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 65,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A08-L",
+              "requested": 120,
+              "delivered": 120,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V04",
+                "V03"
+              ],
+              "reason": null,
+              "first_aid_min": 12.14,
+              "full_min": 30.585,
+              "deliveries": [
+                {
+                  "time_min": 12.14,
+                  "vehicle": "V04",
+                  "quantity": 100
+                },
+                {
+                  "time_min": 30.585,
+                  "vehicle": "V03",
+                  "quantity": 20
+                }
+              ]
+            },
+            {
+              "task": "A09-L",
+              "requested": 55,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 55,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A10-L",
+              "requested": 85,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 85,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A11-L",
+              "requested": 200,
+              "delivered": 160,
+              "on_vehicle": 40,
+              "unassigned": 0,
+              "status": "partially_delivered",
+              "vehicles": [
+                "V06",
+                "V07",
+                "V02"
+              ],
+              "reason": "no_route_from_current_node",
+              "first_aid_min": 9.075,
+              "full_min": null,
+              "deliveries": [
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V06",
+                  "quantity": 60
+                },
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V07",
+                  "quantity": 100
+                }
+              ]
+            },
+            {
+              "task": "A12-L",
+              "requested": 30,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 30,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "unreachable",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        },
+        "koruma": {
+          "label": "Kısmi teslimat + büyük araç koruması (0,5)",
+          "logistics": {
+            "requested": 930,
+            "delivered": 520,
+            "reserved": 0,
+            "unassigned": 410,
+            "remaining": 410
+          },
+          "logistics_tasks_with_aid": 6,
+          "logistics_tasks_full": 5,
+          "logistics_tasks_total": 12,
+          "team_arrivals": 3,
+          "vehicles_used": 11,
+          "vehicles_blocked": [
+            "S02"
+          ],
+          "mean_first_aid_min": 20.143,
+          "last_delivery_min": 36.395,
+          "total_vehicle_minutes": 190.61,
+          "total_distance_km": 89.47,
+          "tasks": [
+            {
+              "task": "A01-L",
+              "requested": 45,
+              "delivered": 45,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V08"
+              ],
+              "reason": null,
+              "first_aid_min": 18.98,
+              "full_min": 18.98,
+              "deliveries": [
+                {
+                  "time_min": 18.98,
+                  "vehicle": "V08",
+                  "quantity": 45
+                }
+              ]
+            },
+            {
+              "task": "A02-L",
+              "requested": 90,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 90,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A03-L",
+              "requested": 80,
+              "delivered": 80,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V01"
+              ],
+              "reason": null,
+              "first_aid_min": 36.395,
+              "full_min": 36.395,
+              "deliveries": [
+                {
+                  "time_min": 36.395,
+                  "vehicle": "V01",
+                  "quantity": 80
+                }
+              ]
+            },
+            {
+              "task": "A04-L",
+              "requested": 50,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 50,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A05-L",
+              "requested": 70,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 70,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A06-L",
+              "requested": 40,
+              "delivered": 40,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V02"
+              ],
+              "reason": null,
+              "first_aid_min": 22.58,
+              "full_min": 22.58,
+              "deliveries": [
+                {
+                  "time_min": 22.58,
+                  "vehicle": "V02",
+                  "quantity": 40
+                }
+              ]
+            },
+            {
+              "task": "A07-L",
+              "requested": 65,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 65,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A08-L",
+              "requested": 120,
+              "delivered": 100,
+              "on_vehicle": 0,
+              "unassigned": 20,
+              "status": "partially_delivered",
+              "vehicles": [
+                "V04"
+              ],
+              "reason": "protected_large_vehicle",
+              "first_aid_min": 12.14,
+              "full_min": null,
+              "deliveries": [
+                {
+                  "time_min": 12.14,
+                  "vehicle": "V04",
+                  "quantity": 100
+                }
+              ]
+            },
+            {
+              "task": "A09-L",
+              "requested": 55,
+              "delivered": 55,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V07"
+              ],
+              "reason": null,
+              "first_aid_min": 21.69,
+              "full_min": 21.69,
+              "deliveries": [
+                {
+                  "time_min": 21.69,
+                  "vehicle": "V07",
+                  "quantity": 55
+                }
+              ]
+            },
+            {
+              "task": "A10-L",
+              "requested": 85,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 85,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "no_available_vehicle",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            },
+            {
+              "task": "A11-L",
+              "requested": 200,
+              "delivered": 200,
+              "on_vehicle": 0,
+              "unassigned": 0,
+              "status": "delivered",
+              "vehicles": [
+                "V03",
+                "V06"
+              ],
+              "reason": null,
+              "first_aid_min": 9.075,
+              "full_min": 9.075,
+              "deliveries": [
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V03",
+                  "quantity": 150
+                },
+                {
+                  "time_min": 9.075,
+                  "vehicle": "V06",
+                  "quantity": 50
+                }
+              ]
+            },
+            {
+              "task": "A12-L",
+              "requested": 30,
+              "delivered": 0,
+              "on_vehicle": 0,
+              "unassigned": 30,
+              "status": "unassigned",
+              "vehicles": [],
+              "reason": "unreachable",
+              "first_aid_min": null,
+              "full_min": null,
+              "deliveries": []
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "protect_ratio_sweep": [
+    {
+      "protect_ratio": 0.0,
+      "delivered": 440,
+      "logistics_tasks_with_aid": 4,
+      "logistics_tasks_full": 4,
+      "mean_first_aid_min": 20.047,
+      "total_distance_km": 136.6
+    },
+    {
+      "protect_ratio": 0.25,
+      "delivered": 485,
+      "logistics_tasks_with_aid": 5,
+      "logistics_tasks_full": 5,
+      "mean_first_aid_min": 19.834,
+      "total_distance_km": 118.07
+    },
+    {
+      "protect_ratio": 0.5,
+      "delivered": 520,
+      "logistics_tasks_with_aid": 6,
+      "logistics_tasks_full": 5,
+      "mean_first_aid_min": 20.143,
+      "total_distance_km": 113.71
+    },
+    {
+      "protect_ratio": 0.75,
+      "delivered": 520,
+      "logistics_tasks_with_aid": 6,
+      "logistics_tasks_full": 5,
+      "mean_first_aid_min": 20.143,
+      "total_distance_km": 113.71
+    }
+  ]
+}

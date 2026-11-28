@@ -7,13 +7,13 @@ AYROS MMY, simüle edilmiş bir afet bölgesinde yardım merkezlerinden afet nok
 
 Afet noktaları ayrıca aciliyet, yaralı ve etkilenen kişi sayısına göre açıklanabilir bir ihtiyaç puanıyla sıralanır. Merkezden erişilebilirlik ve rota süresi bu puandan ayrı gösterilir.
 
-6. haftanın kapasite ve hizmet türü kısıtlı araç ataması, 7. haftada zaman içinde yürütülür. Araçların konumu ve görev durumu izlenir; yol kapanınca mevcut düğümden alternatif rota hesaplanır. Teslim edilen, araçta ayrılmış ve henüz atanmamış yardım miktarları ayrı tutulur. `main`, 7. hafta sonundaki çalıştırılabilir projeyi içerir. Haftalık sürümlere ayrı dallardan erişilebilir.
+6. haftanın kapasite ve hizmet türü kısıtlı araç ataması, 7. haftada zaman içinde yürütülür. Araçların konumu ve görev durumu izlenir; yol kapanınca mevcut düğümden alternatif rota hesaplanır. Teslim edilen, araçta ayrılmış ve henüz atanmamış yardım miktarları ayrı tutulur. 8. haftada simülasyon yerel bir tarayıcı arayüzüne bağlandı; lojistikte kontrollü kısmi teslimat ve büyük araç koruma kuralı eklendi. Haftalık sürümlere ayrı dallardan erişilebilir.
 
-**Mevcut sürüm:** Komut satırı uygulaması · Python 3.11+ · Yalnızca standart kütüphane
+**Mevcut sürüm:** Komut satırı ve yerel tarayıcı arayüzü · Python 3.11+ · Yalnızca standart kütüphane
 
 [Hızlı başlangıç](#hızlı-başlangıç) · [Kullanım](#kullanım) · [Algoritmalar](#algoritmalar-ve-karşılaştırma) · [Yol modeli](#yol-modeli) · [Testler](#testler) · [Yol haritası](#yol-haritası)
 
-Güncel simülasyon sürümü: [7. hafta](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-7-dinamik-simulasyon) · [Simülasyon ve deney kılavuzu](docs/simulasyon.md) · [6. hafta araç atama sürümü](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-6-arac-atama).
+Güncel sürüm: [8. hafta](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-8-kismi-teslimat) · [8. hafta belgesi](docs/hafta8.md) · [7. hafta](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-7-dinamik-simulasyon) · [Simülasyon ve deney kılavuzu](docs/simulasyon.md) · [6. hafta araç atama sürümü](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-6-arac-atama).
 
 ## Projenin amacı ve işleyişi
 
@@ -50,6 +50,8 @@ Mavi çerçeve seçilen rotayı gösterir. Yeşil yollar açık, turuncu kesikli
 - **Hizmet türüne uygun araç atama:** Lojistik, sağlık ve kurtarma için bağımsız görevler; kapasite, müsaitlik ve erişim kontrolleri.
 - **Düğüm adımlı simülasyon:** Yol sürelerine göre araç hareketi, mevcut düğümden yeniden rota, bekleme ve tek seferlik varış kaydı.
 - **Teslimat hesabı ve olay günlüğü:** Koli/ekip ayrımı, girdi özetleriyle tekrarlanabilir JSON ve açıklayıcı durum görselleri.
+- **Yerel simülasyon arayüzü:** Adım adım ilerletme, yola tıklayarak kapatma, araç konumu, eski/yeni rota, olay kaydı ve görev tablosu.
+- **Kontrollü kısmi teslimat:** Lojistik talebin birden fazla araca bölünmesi, büyük araç koruma eşiği ve açık/kapalı karşılaştırma deneyleri.
 
 ## Hızlı başlangıç
 
@@ -96,6 +98,27 @@ Toplam mesafe: 17.60 km
 
 ## Kullanım
 
+### Simülasyon arayüzü (8. hafta)
+
+```powershell
+py -3.11 -m ayros.arayuz
+```
+
+Tarayıcıda `http://127.0.0.1:8765/` açılır. Senaryo seçin, **Adım ilerlet** veya **Oynat** ile araçları izleyin; bir yola tıklayıp kapatarak araçların bulundukları düğümden yeniden rota hesaplamasını görün. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısmi teslimat ve koruma eşiği üst menüden açılır.
+
+![Köprü kapanmasında S02 aracının eski ve yeni rotası](docs/arayuz_kopru.png)
+
+Kısmi teslimatı komut satırında denemek ve 8. hafta deneylerini üretmek için:
+
+```powershell
+py -3.11 -m ayros.simulate --partial --protect-ratio 0.5
+py -3.11 scripts/run_week8_experiments.py
+```
+
+Bölgesel ağda teslim edilen koli kısmi teslimat kapalı/açık/korumalı koşullarda **455 / 440 / 520** olur; kısmi teslimat ilk yardımı hızlandırır ama filoyu öndeki görevlere harcayabilir. Koruma kuralının tek bölgede gereksiz açık yük bıraktığı karşı örnek de raporlanır. [Kurallar, deney tablosu ve sınırlar](docs/hafta8.md).
+
+![Mikro deneylerde teslimat zaman çizelgesi](docs/hafta8_kismi_teslimat.svg)
+
 ### Araç hareketi ve yol kapanması
 
 Proje klasöründen çalıştırın:
@@ -122,7 +145,7 @@ py -3.11 -m ayros.simulate --json output/hafta7_bolgesel.json
 
 Yol olayı olmayan bu koşulda **11 araç hedefine ulaşır**, **455 koli teslim edilir**, **2 sağlık ve 2 kurtarma ekibi ulaşır**; **475 koli** henüz atanmamıştır. Son varış **53,575 dakika** olur. Bunlar simülasyon sonuçlarıdır; gerçek saha teslimatı değildir. Sağlık/kurtarmada yalnız ekip varışı modellenir.
 
-Bir adım sıradaki düğüme varışı işler; sabit bir dakika değildir. Yol olayı kontrol noktalarında uygulanır; üzerinde araç olan yol değişimi reddedilir. Canlı harita kontrolleri ve kısmi teslimat 8. hafta planındadır. [Olay kuralları, durum alanları, örnekler ve sınırlar](docs/simulasyon.md).
+Bir adım sıradaki düğüme varışı işler; sabit bir dakika değildir. Yol olayı kontrol noktalarında uygulanır; üzerinde araç olan yol değişimi reddedilir. Canlı harita kontrolleri ve kısmi teslimat 8. haftada eklendi. [Olay kuralları, durum alanları, örnekler ve sınırlar](docs/simulasyon.md).
 
 ### İhtiyaç türüne göre görev dağıtımı
 
@@ -291,7 +314,7 @@ Sorgu medyanlarının aritmetik ortalaması 40 düğümlü ağda yaklaşık **0,
 ## Proje yapısı
 
 ```text
-ayros/       Çizge, rota, ihtiyaç önceliği, araç atama, simülasyon ve çıktılar
+ayros/       Çizge, rota, ihtiyaç önceliği, araç atama, simülasyon, yerel arayüz ve çıktılar
 data/        Çalıştırılabilir senaryolar ve küçük doğrulama örneği
 docs/        Proje görselleri ve mevcut teknik notlar
 scripts/     Tekrarlanabilir senaryo üretimi ve karşılaştırma deneyi
@@ -304,11 +327,13 @@ tests/       Veri modeli, rota doğruluğu, geometri ve CLI testleri
 py -3.11 -m unittest discover -s tests -v
 ```
 
-**152 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
+**176 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
 
 Araç ataması için 35 yeni test; hizmet türü, görev aciliyeti, bağımsız bölge ihtiyaçları, koli/ekip birimleri, eski şema uyumluluğu, kapasite, müsaitlik, tek görev, eşitlik, erişim gerekçeleri, A*/Dijkstra uyumu, JSON/SVG eşleşmesi, girdi koruması ve açgözlü yöntemin karşı örneğini kapsar.
 
 Simülasyon için 27 yeni test; zamanlı hareket, kapanmada yeniden rota, yol açılamadığında bekleme, yeniden açılma, tek seferlik teslimat, miktar korunumu, veri sırası, hata sonrası durumun korunması, tekrarlanabilir JSON üretimi, bölgesel ağda köprü kapanması/hasarı/izolasyonu ve yayımlanan deney kayıtlarının yeniden üretimle eşleşmesini ve Türkçe karakter desteklemeyen konsollarda (ör. İngilizce Windows) komut satırının çökmemesini ve yol kritikliği sıralamasını kapsar.
+
+8. hafta için 24 yeni test; kısmi teslimat kuralları, büyük araç koruması ve karşı örneği, kısmi teslimattan sonra yol kapanması/izolasyonu, miktar korunumu, araç başına tek sefer, arayüz oturumunun komut satırı motoruyla aynı sonucu vermesi, HTTP uç noktaları ve hata mesajları ile yayımlanan 8. hafta deney kayıtlarının yeniden üretimini kapsar.
 
 Testler her gönderimde [GitHub Actions](.github/workflows/testler.yml) ile Windows ve Linux üzerinde, Python 3.11 ve 3.13 ile otomatik çalışır.
 
@@ -323,8 +348,8 @@ Hesaplama süresi maliyet hazırlama, arama ve rota kurmayı içerir; dosya okum
 - [x] Afet noktalarının açıklanabilir ihtiyaç puanı ve merkezden erişim değerlendirmesi
 - [x] Temel çoklu araç görev dağıtımı (tek tur, kapasite ve müsaitlik)
 - [x] Düğüm adımlı hareket, yol olayından sonra yeniden rota ve teslimat takibi
-- [ ] Simülasyonun mevcut harita arayüzüne bağlanması
-- [ ] Kontrollü kısmi teslimat ve yakın küçük / uzak büyük araç deneyleri
+- [x] Simülasyonun yerel harita arayüzüne bağlanması
+- [x] Kontrollü kısmi teslimat ve yakın küçük / uzak büyük araç deneyleri
 - [ ] Uçtan uca final doğrulaması ve sunum
 
 9. hafta final teslimine yönelik kabul ölçütleri: [Kalan haftaların planı](docs/yol_haritasi.md).

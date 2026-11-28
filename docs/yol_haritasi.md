@@ -10,17 +10,15 @@ Doğrulandı: küçük ağda normal 4 dakika, alternatif rota 8 dakika; iki çı
 
 Kabul koşulları karşılandı: mevcut konumdan yeniden rota, kapalı yola girmeme, etkilenmeyen görevin korunması, alternatif yokken açık bekleme durumu ve çift sayılmayan teslimat. Simülasyon komut satırında çalışır; canlı harita bağlantısı 8. haftadır. Başlangıçta atanmayan görevler otomatik yeniden atanmaz. Bütün araçlar durduğunda zaman ilerlemez; bekleyen araca yol açılması aynı kontrol noktasında API üzerinden uygulanabilir. Süreye bağlı olay kuyruğu bu aşamanın kapsamına alınmadı.
 
-## 8. hafta — Kısmi teslimat, karar karşılaştırması ve arayüz
+## 8. hafta — Tamamlanan kısmi teslimat, karar karşılaştırması ve arayüz
 
-7. haftanın durumu mevcut haritaya bağlanacak. Başlat, adım ilerlet ve sıfırla kontrolleri; yol kapatma seçimi; mevcut araç konumu; eski/yeni rota ve olay kaydı gösterilecek. Yeni bir teknoloji yığınına geçilmeyecek. Hesap motoru Python'da kalacak; arayüz hesapları tekrar uygulamayacak. İnce bir yerel arayüz bağlantısı kurulacak.
+7. haftanın motoru `python -m ayros.arayuz` ile yerel bir tarayıcı arayüzüne bağlandı. Başlat/sıfırla, adım ilerlet, oynat ve sona kadar kontrolleri; yola tıklayarak açma, hasarlandırma veya kapatma; araç konumu, kalan ve eski rota, olay kaydı ve görev tablosu gösterilir. Hesap motoru Python'da kaldı; sayfa hesap yapmaz. Normal teslimat, köprü kapanması, girişleri kapanan hedef ve müsait olmayan araç senaryoları ekrandan açıklanabilir; ekran ile `ayros.simulate` son durumlarının eşleştiği testlerle doğrulandı.
 
-Kabul koşulları: normal teslimat, köprü kapanmasıyla alternatif rota, tüm girişleri kapanan hedef ve müsait olmayan araç senaryoları ekrandan açıklanabilmeli. Ekran ile hesap motorunun araç ve görev durumları eşleşmeli. Bu hafta sonunda özellik kapsamı dondurulacak.
+Lojistikte kontrollü kısmi teslimat (`--partial`) ve büyük araç koruması (`--protect-ratio`) eklendi. Ana ihtiyaç kaydı korunur; teslim edilen, araçta ayrılmış ve atanmamış miktarlar ayrı izlenir. Araç başına tek sefer kuralı korundu. Varsayılan kapalıdır; kapalıyken önceki haftaların sonuçları değişmez.
 
-Lojistikte kontrollü kısmi teslimat eklenecek. Ana ihtiyaç kaydı korunacak; teslim edilmiş, araca ayrılmış ve henüz atanmamış miktarlar ayrı izlenecek. Kapasite ile planlanan yük ayrılacak. Yakın küçük ve uzak büyük araç birlikte değerlendirilecek; büyük araçları koruma kuralı karşı örneklerle sınanacak. İlk sürüm araç başına tek sefer olacak; boş araç afet noktasında kendiliğinden yeniden yüklenmeyecek.
+Deneyler (aynı kurallar, yalnız politika değişir): 100 koli ihtiyaca yakın 80/uzak 120 kapasitede kısmi teslimat ilk yardımı 10 dakikadan 2 dakikaya indirir; koruma kuralı bu tek bölgeli karşı örnekte 20 koliyi gereksiz yere açık bırakır. İki bölge aynı büyük aracı istediğinde koruma teslimi 100'den 190 koliye çıkarır. Kısmi teslimattan sonra hedef yalıtılırsa 80 koli teslim edilmiş, 20 koli araçta kalmış olur (kapalı koşulda 0 teslim). Bölgesel ağda teslim kapalı/açık/koruma için 455/440/520 koli; yardım alan lojistik görev 7/4/6. A*, Dijkstra'ya göre %33,3 daha az düğüm kesinleştirdi. Üstünlük varsayılmadı. 24 yeni testle toplam 176 test. Ayrıntılar: [8. hafta belgesi](hafta8.md).
 
-Deneyler: 100 koli ihtiyaca yakın 80/uzak 120 kapasite; iki bölgenin aynı büyük aracı istemesi; kısmi teslimattan sonra kapanan yol. İlk yardım ve tam karşılama zamanı, kalan ihtiyaç ve toplam yolculuk ayrı raporlanacak. Eski/yeni algoritmalar aynı kurallarla; kısmi teslimat açık/kapalı koşulları ayrı deneylerde karşılaştırılacak. Üstünlük varsayılmayacak.
-
-İkinci eşleştirme algoritması ve basit ekipman uygunluğu yalnız temel simülasyon güvenilir biçimde tamamlanırsa eklenecek. Optimum iddiası ancak açıkça tanımlanan model ve doğrulanan küçük örneklerle sınırlı olacak. Sabit teslimat eşikleri deney parametresidir, saha standardı değildir.
+Özellik kapsamı bu hafta sonunda donduruldu. İkinci eşleştirme algoritması ve ekipman uygunluğu eklenmedi.
 
 ## 9. hafta — Doğrulama ve final teslimi
 
@@ -32,4 +30,4 @@ Kabul koşulları: tek belgelenmiş başlangıç akışı; tekrarlanabilir senar
 
 Global filo optimumu, gerçek şehir/OSM verisi, canlı saha entegrasyonu, stok, çok duraklı tur final kapsamı dışında kalacak. Mevcut açgözlü yöntemin büyük aracı erken tüketebilmesi testli bir sınırlamadır. Bazı görevlere ilk turda atama yapılamaması veri/kaynak kısıtlarının sonucudur; başarılı teslimat oranı veya gerçek afet performansı değildir.
 
-7. haftanın durum ve olay motoru tamamlandı. Kalan başlıca takvim riski 8. haftadaki kısmi teslimat ile harita bağlantısının birlikte geliştirilmesidir. Sıkışma halinde animasyon ve görsel efektler azaltılacak; doğrulanmış adımlı simülasyon ve yeniden planlama korunacak. 9. haftaya temel algoritma geliştirmesi bırakılmayacak. Hoca ayrıca zorunlu özellik belirtirse bu kapsam yeniden değerlendirilmeli.
+7. haftanın durum ve olay motoru tamamlandı. 8. haftanın kısmi teslimat ve harita bağlantısı tamamlandı; kalan risk 9. haftadaki uçtan uca doğrulama ve sunum hazırlığıdır. Sıkışma halinde animasyon ve görsel efektler azaltılacak; doğrulanmış adımlı simülasyon ve yeniden planlama korunacak. 9. haftaya temel algoritma geliştirmesi bırakılmayacak. Hoca ayrıca zorunlu özellik belirtirse bu kapsam yeniden değerlendirilmeli.
