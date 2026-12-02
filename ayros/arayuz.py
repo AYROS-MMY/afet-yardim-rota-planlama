@@ -8,7 +8,7 @@ durumu çizer. Uç noktalar:
   GET  /api/presets      hazır senaryolar
   GET  /api/map          düğüm/yol geometrisi
   GET  /api/state        güncel durum (motor snapshot'ı)
-  POST /api/reset        {"preset": "...", "partial": bool, "protect_ratio": 0.5}
+  POST /api/reset        {"preset": "...", "method": "greedy|optimal", "partial": bool, "protect_ratio": 0.5}
   POST /api/step         bir varış adımı
   POST /api/run          sona kadar ilerlet
   POST /api/roads        {"changes": {"R178": "closed"}}
@@ -52,9 +52,12 @@ class App:
                     preset = body.get('preset', self.session.preset_key)
                     partial = body.get('partial')
                     ratio = body.get('protect_ratio')
+                    method = body.get('method')
                     if partial is not None and type(partial) is not bool:
                         raise ValidationError('partial true/false olmalıdır.')
-                    self.session = SimulationSession(preset, partial=partial, protect_ratio=ratio)
+                    if method is not None and method not in ('greedy', 'optimal'):
+                        raise ValidationError('method greedy veya optimal olmalıdır.')
+                    self.session = SimulationSession(preset, partial=partial, protect_ratio=ratio, method=method)
                     return 200, self.session.state()
                 if method == 'POST' and path == '/api/step':
                     self.session.step()

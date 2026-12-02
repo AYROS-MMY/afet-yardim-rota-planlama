@@ -65,6 +65,7 @@ svg text{font-family:Arial,Helvetica,sans-serif}
   <p class="sub">Hesaplar Python motorunda yapılır; bu sayfa yalnız motorun döndürdüğü durumu çizer. Bir adım, sıradaki düğüme varıştır (sabit dakika değildir).</p>
   <div class="controls">
     <select id="preset" aria-label="Senaryo"></select>
+    <label class="check">Atama <select id="method" aria-label="Atama yöntemi"><option value="greedy">Açgözlü</option><option value="optimal">Optimal</option></select></label>
     <label class="check"><input type="checkbox" id="partial"> Kısmi teslimat</label>
     <label class="check">Koruma oranı <input type="number" id="ratio" min="0" max="0.95" step="0.05" value="0"></label>
     <button id="reset" class="primary">Başlat / Sıfırla</button>
@@ -126,7 +127,7 @@ const VSTATUS = {idle:'Görevsiz', unavailable:'Müsait değil', ready:'Düğüm
 const TSTATUS = {assigned:'Atandı', en_route:'Yolda', delivered:'Teslim edildi', partially_delivered:'Kısmen teslim', team_arrived:'Ekip ulaştı', unassigned:'Atanmadı', blocked:'Bekliyor'};
 const REASON = {no_matching_vehicle:'Uygun türde araç yok', unreachable:'Hiçbir merkezden ulaşılamıyor', no_available_vehicle:'Boş ve uygun araç yok',
   insufficient_capacity:'Boş araçların kapasitesi yetersiz', no_reachable_vehicle:'Boş araçtan rota yok', protected_large_vehicle:'Kalan küçük yük için büyük araç korundu',
-  fleet_exhausted:'Kalan yük için boş araç kalmadı', remaining_unreachable:'Kalan yük için erişebilen araç yok', no_route_from_current_node:'Araç bulunduğu düğümden rota bulamıyor'};
+  fleet_exhausted:'Kalan yük için boş araç kalmadı', not_selected_by_optimum:'Araç başka göreve verildi (optimal)', remaining_unreachable:'Kalan yük için erişebilen araç yok', no_route_from_current_node:'Araç bulunduğu düğümden rota bulamıyor'};
 const ROAD = {open:'açık', damaged:'hasarlı', closed:'kapalı'};
 let MAP = null, STATE = null, selected = null, selectedRoad = null, timer = null, proj = null;
 const $ = id => document.getElementById(id);
@@ -279,7 +280,7 @@ function render() {
   $('c-team').textContent = `${teams.filter(t => t.team_arrived).length}/${teams.length}`;
   const sched = STATE.scheduled_events.map(e => `${e.after_step}. adımdan sonra ${Object.entries(e.changes).map(([k, v]) => k + ' ' + ROAD[v]).join(', ')}${e.applied ? ' (uygulandı)' : ''}`).join('; ');
   $('desc').innerHTML = `<b>${esc(STATE.title)}</b> — ${esc(STATE.description)}${sched ? ' <br>Zamanlanmış olay: ' + esc(sched) : ''}` +
-    ` <br>Kısmi teslimat: <b>${STATE.partial.enabled ? 'açık' : 'kapalı'}</b>${STATE.partial.protect_ratio ? ` · büyük araç koruması %${Math.round(STATE.partial.protect_ratio * 100)}` : ''}`;
+    ` <br>Atama: <b>${STATE.method === 'optimal' ? 'optimal eşleştirme' : 'açgözlü'}</b> · Kısmi teslimat: <b>${STATE.partial.enabled ? 'açık' : 'kapalı'}</b>${STATE.partial.protect_ratio ? ` · büyük araç koruması %${Math.round(STATE.partial.protect_ratio * 100)}` : ''}`;
   $('mapTitle').textContent = MAP.name;
   $('step').disabled = $('run').disabled = $('play').disabled = !s.can_advance;
   if (!s.can_advance) stopPlay();
@@ -292,13 +293,15 @@ function stopPlay() { if (timer) { clearInterval(timer); timer = null; $('play')
 
 async function reset() {
   const preset = $('preset').value;
-  STATE = await api('POST', '/api/reset', {preset, partial: $('partial').checked, protect_ratio: Number($('ratio').value) || 0});
+  const method = $('method').value, partial = method === 'optimal' ? false : $('partial').checked;
+  if (method === 'optimal' && $('partial').checked) { $('partial').checked = false; message('Optimal eşleştirme kısmi teslimatla birlikte kullanılamaz; kısmi teslimat kapatıldı.'); }
+  STATE = await api('POST', '/api/reset', {preset, method, partial, protect_ratio: Number($('ratio').value) || 0});
   MAP = await api('GET', '/api/map'); buildProjection(); selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; render();
 }
 
 $('preset').addEventListener('change', () => {
   const p = PRESETS.find(x => x.key === $('preset').value);
-  $('partial').checked = p.partial; $('ratio').value = p.protect_ratio; stopPlay(); act(async () => { await reset(); return STATE; });
+  $('partial').checked = p.partial; $('ratio').value = p.protect_ratio; $('method').value = p.method; stopPlay(); act(async () => { await reset(); return STATE; });
 });
 $('reset').onclick = () => { stopPlay(); act(async () => { await reset(); return STATE; }); };
 $('step').onclick = () => act(() => api('POST', '/api/step'));
@@ -348,7 +351,7 @@ let PRESETS = [];
     $('preset').innerHTML = PRESETS.map(x => `<option value="${esc(x.key)}">${esc(x.title)}</option>`).join('');
     $('preset').value = p.current;
     STATE = await api('GET', '/api/state'); MAP = await api('GET', '/api/map');
-    $('partial').checked = STATE.partial.enabled; $('ratio').value = STATE.partial.protect_ratio;
+    $('partial').checked = STATE.partial.enabled; $('ratio').value = STATE.partial.protect_ratio; $('method').value = STATE.method;
     const wanted = new URLSearchParams(location.search).get('arac');
     if (wanted && STATE.snapshot.vehicles.some(v => v.id === wanted)) selected = wanted;
     buildProjection(); render();

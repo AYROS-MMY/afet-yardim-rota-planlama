@@ -30,6 +30,7 @@ class Preset:
     events: str | None = None
     partial: bool = False
     protect_ratio: float = 0.0
+    method: str = 'greedy'
 
 
 PRESETS = {
@@ -45,6 +46,10 @@ PRESETS = {
         'Tüm köprüler kapalı → hedefe giriş yok',
         'İlk adımdan sonra üç köprü de kapanır. S02 ve V04 hedefe yol bulamaz ve bekler; yükleri araçta kalır.',
         REGIONAL, FLEET_12, 'data/hafta7_bolgesel_tum_kopruler_kapali.json'),
+    'optimal': Preset(
+        'Optimal eşleştirme (12 araç)',
+        'Aynı kurallar, araçlar Macar yöntemiyle eşleştirilir: 7 lojistik araçla 455 yerine 565 koli taşınır.',
+        REGIONAL, FLEET_12, method='optimal'),
     'kismi_teslimat': Preset(
         'Kısmi teslimat açık (12 araç)',
         'Lojistik talepler en yakın araçtan başlayarak birden fazla araca bölünebilir.',
@@ -77,7 +82,7 @@ class SimulationSession:
     """Arayüzün tek durum kaynağı. Her yanıt motorun snapshot() çıktısıdır."""
 
     def __init__(self, preset: str = 'normal', *, partial: bool | None = None,
-                 protect_ratio: float | None = None, algorithm: str = 'astar',
+                 protect_ratio: float | None = None, method: str | None = None, algorithm: str = 'astar',
                  root: Path = ROOT):
         if preset not in PRESETS:
             raise ValidationError(f'Bilinmeyen senaryo: {preset}')
@@ -87,12 +92,17 @@ class SimulationSession:
         enabled = self.preset.partial if partial is None else partial
         ratio = (self.preset.protect_ratio if protect_ratio is None else protect_ratio) if enabled else 0.0
         self.partial = PartialPolicy(enabled, ratio)
+        self.method = self.preset.method if method is None else method
+        if self.method == 'optimal' and enabled:
+            if partial:  # Kullanıcı ikisini birlikte istedi.
+                raise ValidationError('Optimal eşleştirme kısmi teslimatla birlikte kullanılamaz.')
+            self.partial = PartialPolicy()
         self.algorithm = algorithm
         self.scenario = load_scenario(self.root / self.preset.scenario)
         fleet = load_dispatch(self.root / self.preset.fleet, self.scenario.graph)
         self.fleet = fleet
         self.simulation = Simulation(self.scenario.graph, fleet, algorithm=algorithm,
-                                     cost_model=CostModel(), partial=self.partial)
+                                     cost_model=CostModel(), partial=self.partial, method=self.method)
         self.pending = load_events(self.root / self.preset.events, self.scenario.graph) if self.preset.events else {}
         self.scheduled = {step: dict(changes) for step, changes in self.pending.items()}
         self._apply_due_events()
@@ -122,6 +132,7 @@ class SimulationSession:
         return {'preset': self.preset_key, 'title': self.preset.title,
                 'description': self.preset.description,
                 'partial': {'enabled': self.partial.enabled, 'protect_ratio': self.partial.protect_ratio},
+                'method': self.method,
                 'scheduled_events': [{'after_step': s, 'changes': c, 'applied': s not in self.pending}
                                      for s, c in sorted(self.scheduled.items())],
                 'snapshot': self.simulation.snapshot()}
@@ -145,4 +156,4 @@ class SimulationSession:
 
 def presets_payload() -> list[dict]:
     return [{'key': key, 'title': p.title, 'description': p.description, 'partial': p.partial,
-             'protect_ratio': p.protect_ratio} for key, p in PRESETS.items()]
+             'protect_ratio': p.protect_ratio, 'method': p.method} for key, p in PRESETS.items()]

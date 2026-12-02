@@ -148,6 +148,11 @@ class HttpTests(unittest.TestCase):
         self.assertEqual(self.json('POST', '/api/reset', {'preset': 'yok'})[0], 400)
         self.assertEqual(self.json('POST', '/api/reset', {'partial': 'evet'})[0], 400)
         self.assertEqual(self.json('POST', '/api/reset', {'partial': True, 'protect_ratio': 2})[0], 400)
+        self.assertEqual(self.json('POST', '/api/reset', {'method': 'rastgele'})[0], 400)
+        status, state = self.json('POST', '/api/reset', {'preset': 'normal', 'method': 'optimal'})
+        self.assertEqual((status, state['method']), (200, 'optimal'))
+        _, final = self.json('POST', '/api/run')
+        self.assertEqual(final['snapshot']['logistics']['delivered'], 565)
         self.assertEqual(self.call('POST', '/api/step', raw=b'{bozuk')[0], 400)
         self.assertEqual(self.call('GET', '/api/yok')[0], 404)
 

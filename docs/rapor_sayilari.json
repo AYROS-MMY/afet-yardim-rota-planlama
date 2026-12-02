@@ -109,6 +109,16 @@
         "toplam_sorgu": 36,
         "azalma_yuzde": 33.3
       }
+    },
+    {
+      "id": "h9_optimal_12_arac",
+      "kaynak": "9. hafta değerlendirmesi",
+      "aciklama": "Aynı kurallarla optimal eşleştirme 455 yerine 565 koli taşır, 11 görev atanır",
+      "beklenen": {
+        "acgozlu_koli": 455,
+        "optimal_koli": 565,
+        "optimal_atanan_gorev": 11
+      }
     }
   ]
 }

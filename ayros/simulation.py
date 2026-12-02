@@ -41,14 +41,15 @@ class Simulation:
     def __init__(self, graph: Graph, fleet: DispatchInput, *,
                  algorithm: str = "astar", cost_model: CostModel | None = None,
                  policy: PriorityPolicy | None = None,
-                 partial: PartialPolicy | None = None):
+                 partial: PartialPolicy | None = None,
+                 method: str = 'greedy'):
         self._graph = Graph(list(graph.nodes.values()), list(graph.roads.values()))
         self._cost_model = cost_model or CostModel()
         self._algorithm = algorithm
         self._partial = partial or PartialPolicy()
         entries = assign_vehicles(self._graph, fleet, algorithm=algorithm,
                                   cost_model=self._cost_model, policy=policy,
-                                  partial=self._partial)
+                                  partial=self._partial, method=method)
         self._time = 0.0
         self._step = 0
         self._events: list[dict] = []

@@ -149,6 +149,11 @@ def actual_values():
     values['h8_d4_teslim_koli'] = {c: by_id['D4'][c]['logistics']['delivered'] for c in ('kapali', 'acik', 'koruma')}
     published = json.loads((ROOT / 'docs/deneyler/hafta8_sonuclar.json').read_text(encoding='utf-8'))
     values['h8_yayimlanan_kayit_ayni'] = result == published
+    optimal = assign_vehicles(graph, load_dispatch(ROOT / 'data/gorev_senaryosu_12_arac.json', graph), method='optimal')
+    values['h9_optimal_12_arac'] = {
+        'acgozlu_koli': values['h6_12_arac']['planlanan_koli'],
+        'optimal_koli': sum(e.demand for e in optimal if e.vehicle and e.service == 'logistics'),
+        'optimal_atanan_gorev': sum(e.vehicle is not None for e in optimal)}
     summary = measurements(1)['summary']
     values['h8_astar_dugum'] = {'erisilebilir_sorgu': summary['reachable'], 'toplam_sorgu': summary['queries'],
                                 'azalma_yuzde': summary['node_reduction_pct']}

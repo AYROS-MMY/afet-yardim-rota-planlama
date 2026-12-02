@@ -11,6 +11,7 @@ from pathlib import Path
 
 from .model import Graph, NodeType, ValidationError, require_text
 from .priority import NeedScore, PriorityPolicy, rank_needs
+from .macar import hungarian_max
 from .routing import CostModel, RouteResult, find_shortest_path
 
 
@@ -169,7 +170,11 @@ REASONS = {
     'protected_large_vehicle': 'Kalan küçük yük için büyük araç korundu',
     'fleet_exhausted': 'Kalan yük için boş araç kalmadı',
     'remaining_unreachable': 'Kalan yük için erişebilen boş araç yok',
+    'not_selected_by_optimum': 'Uygun araç başka göreve verildi (optimal eşleştirme)',
 }
+
+METHODS = {'greedy': 'Açgözlü (aciliyet sırası)', 'optimal': 'Optimal eşleştirme (Macar yöntemi)'}
+_SCALE = 1_000_000.0
 
 
 @dataclass(frozen=True)
@@ -197,7 +202,8 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
                     policy: PriorityPolicy | None = None,
                     cost_model: CostModel | None = None,
                     algorithm: str = 'astar',
-                    partial: PartialPolicy | None = None) -> tuple[Assignment, ...]:
+                    partial: PartialPolicy | None = None,
+                    method: str = 'greedy') -> tuple[Assignment, ...]:
     """Görev aciliyeti, bölge puanı ve uygun türden en kısa süreli araç.
 
     Eski şemada bölge sırası korunur; yeni şemada son görev eşitliği
@@ -212,6 +218,13 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
     en yakın araç değerlendirilir. Aynı görevin parçaları aynı sıra numarasını
     ve artan parça numarasını taşır. Karşılanamayan kalan yük ayrı, araçsız bir
     kayıt olarak nedeniyle döner.
+
+    method='optimal' (9. hafta): Aynı uygunluk kuralları altında (tür, müsaitlik,
+    kapasite, erişim, araç başına tek görev) her hizmet türü için toplam
+    aciliyet × talep değerini en büyüten, eşitlikte toplam varış süresini en
+    küçülten eşleştirme Macar yöntemiyle kesin olarak bulunur. Çıktı sırası
+    açgözlü yöntemle aynıdır; yalnız hangi aracın hangi göreve gittiği değişir.
+    Kısmi teslimatla birlikte kullanılamaz.
     """
     dispatch.validate(graph)
     if algorithm not in ('astar', 'dijkstra'):
@@ -233,7 +246,18 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
     partial = partial or PartialPolicy()
     if not isinstance(partial, PartialPolicy):
         raise ValidationError('partial bir PartialPolicy olmalıdır.')
+    if method not in METHODS:
+        raise ValidationError(f'Atama yöntemi {" veya ".join(METHODS)} olmalıdır.')
+    if method == 'optimal' and partial.enabled:
+        raise ValidationError('Optimal eşleştirme kısmi teslimatla birlikte kullanılamaz.')
     cache = {}
+    chosen = None
+    if method == 'optimal':
+        for _, need, _ in work:
+            if need.node.id not in cache:
+                cache[need.node.id] = {c: find_shortest_path(graph, c, need.node.id, cost_model=model, algorithm=algorithm)
+                                       for c in centers}
+        chosen = _optimal_choice(work, dispatch.vehicles, cache)
     for rank, (task,need,demand) in enumerate(work, 1):
         if need.node.id not in cache:
             cache[need.node.id] = {c: find_shortest_path(graph,c,need.node.id,cost_model=model,algorithm=algorithm) for c in centers}
@@ -245,6 +269,18 @@ def assign_vehicles(graph: Graph, dispatch: DispatchInput, *,
             continue
         capable = [v for v in free if v.capacity >= demand]
         candidates = [v for v in capable if routes[v.center].found]
+        if chosen is not None:
+            vehicle = chosen.get(rank)
+            if vehicle is not None:
+                used.add(vehicle.id)
+                entries.append(Assignment(rank, need, demand, 'assigned', vehicle, routes[vehicle.center], task))
+                continue
+            all_free = [v for v in matching if v.available]
+            if any(v.capacity >= demand and routes[v.center].found for v in all_free):
+                entries.append(Assignment(rank, need, demand, 'not_selected_by_optimum', task=task))
+                continue
+            free, capable = all_free, [v for v in all_free if v.capacity >= demand]
+            candidates = []
         if candidates:
             vehicle = min(candidates, key=lambda v: (routes[v.center].cost_min, v.id))
             used.add(vehicle.id)
@@ -300,3 +336,30 @@ def _split_task(rank, need, demand, task, matching, free, routes, used, partial)
             status = 'fleet_exhausted'
         parts.append(Assignment(rank, need, remaining, status, task=task, part=len(parts) + 1))
     return parts
+
+
+def _optimal_choice(work, vehicles, cache):
+    """Sıra numarası → araç; her hizmet türü için ayrı Macar eşleştirmesi."""
+    choice = {}
+    services = sorted({(task.service if task else 'logistics') for task, _, _ in work})
+    for service in services:
+        rows = [(rank, task, need, demand) for rank, (task, need, demand) in enumerate(work, 1)
+                if (task.service if task else 'logistics') == service]
+        cols = sorted((v for v in vehicles if v.service == service and v.available), key=lambda v: v.id)
+        if not rows or not cols:
+            continue
+        weights = []
+        for rank, task, need, demand in rows:
+            urgency = task.urgency if task else 1
+            row = []
+            for vehicle in cols:
+                route = cache[need.node.id][vehicle.center]
+                if not route.found or vehicle.capacity < demand:
+                    row.append(None)
+                else:
+                    row.append(urgency * demand * _SCALE - route.cost_min)
+            weights.append(row)
+        for (rank, *_), column in zip(rows, hungarian_max(weights)):
+            if column is not None:
+                choice[rank] = cols[column]
+    return choice

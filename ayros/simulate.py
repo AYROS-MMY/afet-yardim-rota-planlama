@@ -69,6 +69,8 @@ def main(argv=None):
     parser.add_argument("--algorithm", choices=("astar", "dijkstra"), default="astar")
     parser.add_argument("--damage-factor", type=float, default=2)
     parser.add_argument("--steps", type=int, help="Belirtilen varış adımında dur")
+    parser.add_argument("--method", choices=("greedy", "optimal"), default="greedy",
+                        help="Atama yöntemi: greedy (aciliyet sırası) veya optimal (Macar eşleştirmesi)")
     parser.add_argument("--partial", action="store_true",
                         help="Lojistikte kontrollü kısmi teslimat (talep birden fazla araca bölünebilir)")
     parser.add_argument("--protect-ratio", type=float, default=0.0,
@@ -87,7 +89,8 @@ def main(argv=None):
         events = load_events(args.events, scenario.graph) if args.events else {}
         partial = PartialPolicy(args.partial, args.protect_ratio)
         simulation = Simulation(scenario.graph, fleet, algorithm=args.algorithm,
-                                cost_model=CostModel(args.damage_factor), partial=partial)
+                                cost_model=CostModel(args.damage_factor), partial=partial,
+                                method=args.method)
         checkpoints = [{"label": "initial", "state": simulation.snapshot()}]
         limit = args.steps if args.steps is not None else 10000
         while True:
@@ -105,7 +108,7 @@ def main(argv=None):
             if events:
                 raise ValidationError("Bekleyen yol olayının adımına ulaşılamıyor.")
         checkpoints.append({"label": "final", "state": state})
-        mode = ' | kısmi teslimat' + (f' + koruma {args.protect_ratio:g}' if args.protect_ratio else '') if args.partial else ''
+        mode = (' | optimal eşleştirme' if args.method == 'optimal' else '') + (' | kısmi teslimat' + (f' + koruma {args.protect_ratio:g}' if args.protect_ratio else '') if args.partial else '')
         print(f'AYROS | düğüm adımlı simülasyon{mode} | {state["step"]} varış adımı | {state["time_min"]:.3f} dakika')
         for event in state['events']:
             if event['kind'] == 'roads_changed':
@@ -130,6 +133,7 @@ def main(argv=None):
             payload = {"schema_version": 1, "algorithm": args.algorithm,
                        "damage_factor": args.damage_factor,
                        **({"partial": {"enabled": True, "protect_ratio": args.protect_ratio}} if args.partial else {}),
+                       **({"method": "optimal"} if args.method == "optimal" else {}),
                        # Anahtar dosya adı değil girdinin rolüdür: farklı klasörlerde aynı adlı
                        # dosyalar kullanılsa da hiçbir girdinin özeti kaybolmaz.
                        "input_sha256": {role: {"file": path.name, "sha256": _content_hash(path)}
