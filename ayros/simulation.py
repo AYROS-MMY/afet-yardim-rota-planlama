@@ -33,6 +33,7 @@ class _VehicleState:
     distance_km: float = 0.0
     reroute_pending: bool = False
     load: int = 0
+    improve_pending: bool = False
 
 
 class Simulation:
@@ -117,6 +118,28 @@ class Simulation:
                      old_path=list(old_path), new_path=list(route.path),
                      remaining_time_min=route.cost_min)
 
+    def _is_improvement(self, old_road, new_road) -> bool:
+        old = self._cost_model.cost_minutes(old_road)
+        new = self._cost_model.cost_minutes(new_road)
+        return new is not None and (old is None or new < old)
+
+    def _replan_if_better(self, state: _VehicleState) -> None:
+        """Yol iyileşmesinden sonra: yalnız kesin olarak daha kısa rota varsa değiştir."""
+        state.improve_pending = False
+        if state.status != "ready" or len(state.path) < 2:
+            return
+        current = 0.0
+        for road_id in state.roads:
+            cost = self._cost_model.cost_minutes(self._graph.roads[road_id])
+            if cost is None:  # Olmamalı: etkilenen rota ayrıca yeniden planlanır.
+                return self._replan(state)
+            current += cost
+        task = self._tasks[state.task_id]
+        route = find_shortest_path(self._graph, state.node, task["target"],
+                                   algorithm=self._algorithm, cost_model=self._cost_model)
+        if route.found and route.cost_min < current - 1e-9:
+            self._replan(state)
+
     def _refresh_shared_task(self, task: dict) -> None:
         """Birden fazla aracın taşıdığı görevin durumunu araçlardan türet."""
         states = [self._vehicles[v] for v in task["vehicle_ids"] if v in self._vehicles]
@@ -170,6 +193,9 @@ class Simulation:
         try:
             self._record("roads_changed", changes={key: updates[key].status.value
                                                    for key in sorted(updates)})
+            # Bir yol açıldıysa ya da süresi kısaldıysa, o yolu kullanmayan araçlar
+            # için de daha kısa bir rota oluşmuş olabilir.
+            improved = any(self._is_improvement(old_graph.roads[key], road) for key, road in updates.items())
             for state in self._vehicles.values():
                 affected = bool(set(state.roads).intersection(updates))
                 if state.status == "blocked" or affected:
@@ -177,6 +203,11 @@ class Simulation:
                         state.reroute_pending = True
                     else:
                         self._replan(state)
+                elif improved and state.status in ("ready", "en_route"):
+                    if state.edge_id:
+                        state.improve_pending = True
+                    else:
+                        self._replan_if_better(state)
         except Exception:
             self._graph = old_graph
             self._vehicles, self._tasks = old_vehicles, old_tasks
@@ -245,9 +276,12 @@ class Simulation:
                 self._record(kind, vehicle_id=state.id, task_id=state.task_id,
                              quantity=state.load, unit=task["unit"])
             elif state.reroute_pending:
+                state.improve_pending = False
                 self._replan(state)
             else:
                 state.status = "ready"
+                if state.improve_pending:
+                    self._replan_if_better(state)
         return self.snapshot()
 
     def snapshot(self) -> dict:
