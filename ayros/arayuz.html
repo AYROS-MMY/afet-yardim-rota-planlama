@@ -3,402 +3,830 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AYROS MMY | Simülasyon arayüzü</title>
+<title>AYROS MMY · Afet Yardım Rota Simülatörü</title>
 <style>
+:root{
+  --bg:#eef2f6; --card:#fff; --ink:#0f172a; --muted:#5b6b80; --line:#dde4ec; --soft:#f6f8fb;
+  --brand:#1d4ed8; --brand-2:#1e3a8a; --ok:#15803d; --warn:#c2410c; --bad:#dc2626; --amber:#d97706;
+  --log:#2563eb; --med:#7c3aed; --res:#0f766e; --radius:12px; --shadow:0 1px 2px rgba(15,23,42,.06),0 4px 14px rgba(15,23,42,.06);
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f1f5f9;color:#172033;font:15px/1.45 Arial,Helvetica,sans-serif}
-header{background:#fff;border-bottom:1px solid #dbe3ed;padding:14px 20px}
-h1{font-size:21px;margin:0 0 4px}
-h2{font-size:15px;margin:0 0 8px}
-.sub{color:#475569;font-size:13.5px;margin:0}
-.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
-select,button,input{font:inherit}
-select{padding:7px 8px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;max-width:340px}
-button{padding:7px 13px;border:1px solid #cbd5e1;border-radius:6px;background:#fff;cursor:pointer;color:#172033}
-button.primary{background:#2563eb;border-color:#2563eb;color:#fff}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,select:focus-visible{outline:3px solid #93c5fd;outline-offset:1px}
-label.check{display:flex;gap:5px;align-items:center;font-size:14px}
-input[type=number]{width:64px;padding:6px;border:1px solid #cbd5e1;border-radius:6px}
-#desc{margin-top:8px;font-size:13.5px;color:#334155}
-.cards{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:12px 20px 0}
-.card{background:#fff;border:1px solid #dbe3ed;border-radius:8px;padding:8px 10px}
-.card b{display:block;font-size:19px}
-.card span{font-size:12px;color:#475569}
-main{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;padding:12px 20px 20px}
-.panel{background:#fff;border:1px solid #dbe3ed;border-radius:10px;overflow:hidden}
-.panel .head{padding:9px 12px;border-bottom:1px solid #e2e8f0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-#map{display:block;width:100%;height:auto;background:#f8fafc}
-.legend{display:flex;flex-wrap:wrap;gap:12px;padding:8px 12px;font-size:12.5px;color:#334155;border-top:1px solid #e2e8f0}
-.legend i{display:inline-block;width:18px;height:0;border-top:3px solid;vertical-align:middle;margin-right:4px}
-.side{display:flex;flex-direction:column;gap:12px;min-width:0}
-.list{max-height:290px;overflow:auto}
-.veh{display:grid;grid-template-columns:84px 1fr;gap:2px 8px;padding:7px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px}
-.veh:hover{background:#f8fafc}.veh.sel{background:#eff6ff;box-shadow:inset 3px 0 #2563eb}
-.veh b{font-size:14px}.veh small{color:#475569;grid-column:2}
-.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
-table{border-collapse:collapse;width:100%;font-size:12.5px}
-th,td{padding:5px 7px;border-bottom:1px solid #f1f5f9;text-align:left;white-space:nowrap}
-th{background:#f8fafc;position:sticky;top:0}
-td.num{text-align:right}
-.st{font-weight:bold}.st.delivered,.st.team_arrived{color:#15803d}.st.partially_delivered{color:#b45309}
-.st.blocked,.st.unassigned{color:#b91c1c}.st.en_route{color:#1d4ed8}
-#log{font-size:12.5px;max-height:260px;overflow:auto;margin:0;padding:0;list-style:none}
-#log li{padding:5px 12px;border-bottom:1px solid #f1f5f9}
-#log li.ev-roads_changed{background:#fef2f2}
-#log li.ev-route_changed,#log li.ev-route_blocked{background:#fff7ed}
-#log li.ev-delivered,#log li.ev-partially_delivered,#log li.ev-team_arrived{background:#f0fdf4}
-#log time{color:#64748b;margin-right:6px;font-variant-numeric:tabular-nums}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,-apple-system,Arial,sans-serif;overflow:hidden}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* Üst bar */
+.top{height:58px;display:flex;align-items:center;gap:14px;padding:0 18px;background:linear-gradient(90deg,#0b1f4d,#1e3a8a);color:#fff}
+.logo{width:34px;height:34px;border-radius:9px;background:#fff1;display:grid;place-items:center}
+.top h1{font-size:17px;margin:0;letter-spacing:.2px}
+.top .sub{font-size:12.5px;opacity:.78}
+.top .grow{flex:1}
+.tbtn{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:8px;padding:7px 12px;font-size:13px}
+.tbtn:hover{background:#ffffff2e}
+
+/* Yerleşim */
+.app{display:grid;grid-template-columns:300px minmax(0,1fr) 370px;gap:14px;padding:14px;height:calc(100vh - 58px)}
+.col{min-height:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.side{overflow:auto;padding-right:2px}
+.sec{padding:14px}
+.sec h2{font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--brand);color:#fff;font-size:11.5px;letter-spacing:0}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+
+/* Senaryo kartları */
+.scen{display:flex;flex-direction:column;gap:7px}
+.sc{border:1.5px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 11px;text-align:left;transition:.15s}
+.sc:hover{border-color:#a5b4fc;background:#fff}
+.sc[aria-checked=true]{border-color:var(--brand);background:#eef3ff;box-shadow:inset 3px 0 var(--brand)}
+.sc b{display:block;font-size:13.5px}
+.sc small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:10.5px;padding:1px 7px;border-radius:99px;background:#e2e8f0;color:#334155}
+.tag.t-yol{background:#fee2e2;color:#991b1b}.tag.t-opt{background:#dbeafe;color:#1e40af}.tag.t-kis{background:#ccfbf1;color:#115e59}.tag.t-kor{background:#fef3c7;color:#92400e}
+
+/* Kontroller */
+.seg{display:flex;background:#e8edf3;border-radius:9px;padding:3px;gap:3px}
+.seg button{flex:1;border:0;background:transparent;border-radius:7px;padding:6px 8px;font-size:13px;color:#334155}
+.seg button[aria-pressed=true]{background:#fff;color:var(--brand-2);font-weight:600;box-shadow:0 1px 3px #0002}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.switch{position:relative;width:40px;height:22px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:#cbd5e1;border-radius:99px;transition:.2s}
+.switch span:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s;box-shadow:0 1px 2px #0003}
+.switch input:checked+span{background:var(--res)}
+.switch input:checked+span:before{transform:translateX(18px)}
+.switch input:disabled+span{opacity:.45}
+input[type=range]{width:100%;accent-color:var(--brand)}
+.lbl{font-size:13px;font-weight:600}
+.val{font-variant-numeric:tabular-nums;color:var(--brand-2);font-weight:600}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-weight:600;font-size:13px}
+.btn:hover{background:#f1f5f9}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}.btn.primary:hover{background:#1e40af}
+.btn.danger{background:#fff;border-color:#fecaca;color:#b91c1c}
+.btn.danger[aria-pressed=true]{background:#dc2626;border-color:#dc2626;color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.full{width:100%}
+
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kpi{padding:8px 12px;min-width:0}
+.kpi .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .v{font-size:20px;white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
+.kpi .v small{font-size:12.5px;color:var(--muted);font-weight:500}
+.bar{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:6px;display:flex}
+.bar i{display:block;height:100%}
+.kpi.alert{border-color:#fecaca;background:#fff7f7}.kpi.alert .v{color:#b91c1c}
+
+/* Harita */
+.mapcard{flex:1;min-height:0;position:relative;overflow:hidden}
+#map{width:100%;height:100%;display:block;background:#f3f1ea;touch-action:none;user-select:none}
 #map.quake{cursor:crosshair}
-button[aria-pressed=true]{background:#b91c1c;border-color:#b91c1c;color:#fff}
-.bar{display:inline-block;height:10px;background:#2563eb;border-radius:2px;vertical-align:middle;margin-right:6px}
-tr.cur td{background:#eff6ff}
-#roadbox{padding:10px 12px;font-size:13.5px;border-top:1px solid #e2e8f0;display:none}
-#roadbox .btns{display:flex;gap:6px;margin-top:6px}
-#msg{min-height:20px;font-size:13px;margin-top:6px}
-#msg.err{color:#b91c1c;font-weight:bold}
-.note{font-size:12px;color:#64748b;padding:8px 12px}
-svg text{font-family:Arial,Helvetica,sans-serif}
-.road{cursor:pointer}
-@media(max-width:1100px){main{grid-template-columns:1fr}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#map.drag{cursor:grabbing}
+.maphead{position:absolute;left:12px;top:10px;right:12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;gap:10px}
+.maphead .title{background:#ffffffe8;border:1px solid var(--line);border-radius:10px;padding:7px 11px;box-shadow:var(--shadow);pointer-events:auto;max-width:65%}
+.maphead .title b{font-size:13.5px}.maphead .title div{font-size:12px;color:var(--muted)}
+.tools{display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+.tools button{width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);font-size:17px;line-height:1;font-weight:600;color:#334155}
+.legend{position:absolute;left:12px;bottom:12px;background:#ffffffeb;border:1px solid var(--line);border-radius:10px;padding:8px 11px;font-size:12px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto auto;gap:4px 14px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend svg{flex:none}
+.legend.hidden{display:none}
+.banner{position:absolute;left:50%;transform:translateX(-50%);bottom:14px;background:#b91c1c;color:#fff;border-radius:99px;padding:7px 15px;font-size:13px;font-weight:600;box-shadow:var(--shadow);display:none}
+.tip{position:absolute;pointer-events:none;background:#0f172af2;color:#fff;border-radius:9px;padding:8px 10px;font-size:12.5px;max-width:280px;box-shadow:0 6px 20px #0004;display:none;z-index:5}
+.tip b{font-size:13px}.tip .m{color:#cbd5e1}
+.pop{position:absolute;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 10px 30px #0f172a33;padding:10px;display:none;z-index:6;width:240px}
+.pop h3{margin:0 0 2px;font-size:13.5px}.pop p{margin:0 0 8px;font-size:12px;color:var(--muted)}
+.pop .opts{display:flex;gap:6px}.pop .opts button{flex:1;border:1px solid var(--line);background:#fff;border-radius:8px;padding:6px 4px;font-size:12.5px;font-weight:600}
+.pop .opts button.cur{outline:2px solid var(--brand)}
+
+/* Oynatma */
+.player{padding:9px 12px;display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+.pbtn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 11px;font-weight:600;font-size:13px;white-space:nowrap}
+.pbtn:hover{background:#f1f5f9}.pbtn:disabled{opacity:.4;cursor:default}
+.pbtn.play{background:var(--brand);border-color:var(--brand);color:#fff;min-width:110px;justify-content:center}
+.pbtn.play:hover{background:#1e40af}
+.clock{margin-left:auto;display:flex;align-items:center;gap:12px;font-variant-numeric:tabular-nums}
+.clock .t{font-size:20px;font-weight:700}
+.clock .s{font-size:12px;color:var(--muted);line-height:1.25}
+.prog{width:130px}
+
+/* Sağ panel */
+.panel{flex:1;min-height:0;display:flex;flex-direction:column}
+.tabs{display:flex;border-bottom:1px solid var(--line);padding:0 6px}
+.tabs button{flex:1;border:0;background:none;padding:11px 4px;font-weight:600;font-size:13px;color:var(--muted);border-bottom:2.5px solid transparent}
+.tabs button[aria-selected=true]{color:var(--brand-2);border-color:var(--brand)}
+.tabs .cnt{display:inline-block;min-width:18px;padding:0 5px;border-radius:99px;background:#e2e8f0;font-size:11px;margin-left:4px;color:#334155}
+.pane{flex:1;overflow:auto;padding:10px 12px;display:none}
+.pane.on{display:block}
+.vcard{border:1px solid var(--line);border-radius:10px;padding:9px 10px;margin-bottom:8px;cursor:pointer;transition:.12s;background:#fff}
+.vcard:hover{border-color:#a5b4fc}
+.vcard.sel{border-color:var(--brand);box-shadow:0 0 0 2px #c7d2fe}
+.vcard .h{display:flex;align-items:center;gap:8px}
+.vcard .h b{font-size:14px}
+.vcard .d{font-size:12.5px;color:var(--muted);margin-top:3px}
+.icon{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;flex:none}
+.pill{margin-left:auto;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:#e2e8f0;color:#334155;white-space:nowrap}
+.p-en_route{background:#dbeafe;color:#1e40af}.p-arrived{background:#dcfce7;color:#166534}.p-blocked{background:#fee2e2;color:#991b1b}
+.p-unavailable,.p-idle{background:#f1f5f9;color:#64748b}.p-ready{background:#e0e7ff;color:#3730a3}
+.filters{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;font-size:12px}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.detail{border:1px solid #c7d2fe;background:#f5f7ff;border-radius:10px;padding:10px;margin-bottom:10px;font-size:12.5px}
+.detail h3{margin:0 0 6px;font-size:14px;display:flex;align-items:center;gap:8px}
+.detail dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0}
+.detail dt{color:var(--muted)}.detail dd{margin:0;font-weight:600}
+.tgroup{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;overflow:hidden}
+.tgroup .gh{display:flex;align-items:center;gap:8px;padding:8px 10px;background:var(--soft);font-weight:700}
+.urg{font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:#fee2e2;color:#991b1b}
+.trow{padding:7px 10px;border-top:1px solid #eef2f6;font-size:12.5px}
+.trow .l{display:flex;justify-content:space-between;gap:8px}
+.trow .why{color:var(--muted);font-size:12px;margin-top:3px}
+.st-delivered,.st-team_arrived{color:var(--ok)}.st-partially_delivered{color:var(--amber)}.st-blocked,.st-unassigned{color:var(--bad)}.st-en_route,.st-assigned{color:var(--brand)}
+.ev{display:flex;gap:9px;padding:7px 2px;border-bottom:1px solid #eef2f6;font-size:12.5px}
+.ev .dot{width:9px;height:9px;border-radius:50%;margin-top:5px;flex:none;background:#94a3b8}
+.ev time{color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:54px}
+.ev.k-roads_changed .dot{background:#dc2626}.ev.k-route_changed .dot{background:#f59e0b}.ev.k-route_blocked .dot{background:#991b1b}
+.ev.k-delivered .dot,.ev.k-team_arrived .dot{background:#16a34a}.ev.k-partially_delivered .dot{background:#65a30d}.ev.k-initialized .dot{background:#1d4ed8}
+.empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 8px}
+.cmp h4{margin:14px 0 6px;font-size:13px}
+.cmp .r{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
+.cmp .r .b{height:14px;border-radius:4px;background:#cbd5e1}
+.cmp .r.best .b{background:var(--ok)}.cmp .r.cur{font-weight:700}
+.cmp .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.note{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* Bildirimler ve rehber */
+.toasts{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:8px;z-index:20;max-width:380px}
+.toast{background:#0f172a;color:#fff;border-radius:10px;padding:10px 13px;font-size:13px;box-shadow:0 8px 24px #0004;animation:in .2s ease-out}
+.toast.err{background:#b91c1c}.toast.ok{background:#166534}
+@keyframes in{from{transform:translateY(8px);opacity:0}}
+.modal{position:fixed;inset:0;background:#0f172a99;display:none;place-items:center;z-index:30;padding:20px}
+.modal.on{display:grid}
+.dialog{background:#fff;border-radius:16px;max-width:720px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 60px #0006}
+.dialog header{padding:20px 24px 6px}
+.dialog h2{margin:0;font-size:21px}
+.dialog .body{padding:6px 24px 10px}
+.steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 12px}
+.steps li .num{width:26px;height:26px;font-size:13px;flex:none}
+.steps b{display:block}
+.dialog footer{padding:12px 24px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+@keyframes ants{to{stroke-dashoffset:-28}}
+.ants{animation:ants 1s linear infinite}
+@keyframes pulse{0%{r:11;opacity:.9}100%{r:22;opacity:0}}
+.pulse{animation:pulse 1.4s ease-out infinite}
+.clock .t{white-space:nowrap}
+@media (max-width:1500px){.prog{display:none}}
+@media (max-width:1280px){.app{grid-template-columns:260px minmax(0,1fr) 330px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1050px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.mapcard{height:560px;flex:none}.panel{height:600px}}
 </style>
 </head>
 <body>
-<header>
-  <h1>AYROS MMY — Simülasyon arayüzü</h1>
-  <p class="sub">Hesaplar Python motorunda yapılır; bu sayfa yalnız motorun döndürdüğü durumu çizer. Bir adım, sıradaki düğüme varıştır (sabit dakika değildir).</p>
-  <div class="controls">
-    <select id="preset" aria-label="Senaryo"></select>
-    <label class="check">Atama <select id="method" aria-label="Atama yöntemi"><option value="greedy">Açgözlü</option><option value="optimal">Optimal</option></select></label>
-    <label class="check"><input type="checkbox" id="partial"> Kısmi teslimat</label>
-    <label class="check">Koruma oranı <input type="number" id="ratio" min="0" max="0.95" step="0.05" value="0"></label>
-    <button id="reset" class="primary">Başlat / Sıfırla</button>
-    <button id="step">Adım ilerlet</button>
-    <button id="play">Oynat</button>
-    <button id="run">Sona kadar</button>
-    <label class="check">Hız <select id="speed" aria-label="Oynatma hızı"><option value="1200">Yavaş</option><option value="700" selected>Normal</option><option value="300">Hızlı</option></select></label>
-    <button id="save" title="Ekrandaki durumu JSON dosyası olarak indir">Durumu indir</button>
-  </div>
-  <div class="controls">
-    <button id="quake" aria-pressed="false" title="Açıkken haritaya tıklanan nokta deprem merkezi olur">Deprem modu: kapalı</button>
-    <label class="check">Etki yarıçapı <select id="qradius"><option value="3">3 km</option><option value="5" selected>5 km</option><option value="8">8 km</option></select></label>
-    <label class="check">Şiddet <select id="qsev"><option value="0.5">Orta</option><option value="0.8" selected>Yüksek</option><option value="1">Çok yüksek</option></select></label>
-    <button id="compare" class="primary">Yöntemleri karşılaştır</button>
-  </div>
-  <p class="sub" style="margin-top:6px">Kısayollar: <b>D</b> deprem modu · <b>Boşluk</b> veya <b>→</b> adım · <b>P</b> oynat/duraklat · <b>S</b> sıfırla · <b>Esc</b> seçimi kaldır</p>
-  <div id="desc"></div>
-  <div id="msg" role="status" aria-live="polite"></div>
+<header class="top">
+  <div class="logo" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l5-12 4 8 3-5 6 9"/><circle cx="8" cy="6" r="1.6" fill="#fff"/><circle cx="21" cy="18" r="1.6" fill="#fff"/></svg></div>
+  <div><h1>AYROS MMY · Afet Yardım Rota Simülatörü</h1><div class="sub">Simüle edilmiş afet bölgesinde yardım araçları için rota planlama</div></div>
+  <div class="grow"></div>
+  <button class="tbtn" id="saveBtn" title="Ekrandaki durumu JSON olarak indir">⬇ Durumu indir</button>
+  <button class="tbtn" id="helpBtn">? Nasıl kullanılır</button>
 </header>
-<div class="cards" aria-label="Özet">
-  <div class="card"><b id="c-time">0</b><span>Zaman (dk) · adım <span id="c-step">0</span></span></div>
-  <div class="card"><b id="c-req">0</b><span>Lojistik ihtiyaç (koli)</span></div>
-  <div class="card"><b id="c-del">0</b><span>Teslim edildi</span></div>
-  <div class="card"><b id="c-res">0</b><span>Araçlarda ayrılmış</span></div>
-  <div class="card"><b id="c-open">0</b><span>Henüz atanmamış</span></div>
-  <div class="card"><b id="c-team">0</b><span>Ekip varışı (sağlık/kurtarma)</span></div>
-</div>
-<main>
-  <section class="panel">
-    <div class="head"><h2 id="mapTitle">Harita</h2><span id="selInfo" class="sub">Bir araç seçerek rotasını izleyin; bir yola tıklayarak durumunu değiştirin.</span></div>
-    <svg id="map" viewBox="0 0 1000 640" role="img" aria-label="Yol ağı, araç konumları ve rotalar"></svg>
-    <div id="roadbox">
-      <b id="roadTitle"></b>
-      <div class="btns">
-        <button data-status="open">Açık</button>
-        <button data-status="damaged">Hasarlı</button>
-        <button data-status="closed">Kapalı</button>
-        <button id="roadCancel">Vazgeç</button>
+
+<div class="app">
+  <!-- SOL: senaryo ve ayarlar -->
+  <aside class="col side" aria-label="Senaryo ve ayarlar">
+    <section class="card sec">
+      <h2><span class="num">1</span>Senaryo seçin</h2>
+      <div class="scen" id="scenarios" role="radiogroup" aria-label="Hazır senaryolar"></div>
+    </section>
+    <section class="card sec">
+      <h2><span class="num">2</span>Atama ayarları</h2>
+      <div class="lbl">Araçlar görevlere nasıl dağıtılsın?</div>
+      <div class="seg" style="margin-top:6px" role="group" aria-label="Atama yöntemi">
+        <button id="mGreedy" aria-pressed="true">Açgözlü</button>
+        <button id="mOptimal" aria-pressed="false">Optimal</button>
       </div>
+      <p class="hint" id="methodHint"></p>
+      <div class="row"><div><div class="lbl">Kısmi teslimat</div><div class="hint" style="margin:0">Bir ihtiyaç birden fazla araca bölünebilir</div></div>
+        <label class="switch"><input type="checkbox" id="partial" aria-label="Kısmi teslimat"><span></span></label></div>
+      <div class="row"><div class="lbl">Büyük araç koruması</div><div class="val" id="ratioVal">kapalı</div></div>
+      <input type="range" id="ratio" min="0" max="0.9" step="0.05" value="0" aria-label="Büyük araç koruma eşiği">
+      <p class="hint" id="ratioHint">Kalan küçük yük için büyük aracı başka bölgelere saklar. Yalnız kısmi teslimatla.</p>
+    </section>
+    <section class="card sec">
+      <h2><span class="num">3</span>Afet ve yol olayı ekleyin</h2>
+      <button class="btn danger full" id="quakeBtn" aria-pressed="false">⚡ Deprem oluştur</button>
+      <p class="hint" id="quakeHint">Düğmeye basın, sonra haritada deprem merkezine tıklayın.</p>
+      <div class="row"><div class="lbl">Etki yarıçapı</div><div class="val" id="qrVal">5 km</div></div>
+      <input type="range" id="qradius" min="2" max="10" step="1" value="5" aria-label="Deprem etki yarıçapı">
+      <div class="lbl" style="margin-top:10px">Şiddet</div>
+      <div class="seg" style="margin-top:6px" role="group" aria-label="Deprem şiddeti">
+        <button data-sev="0.5" aria-pressed="false">Orta</button><button data-sev="0.8" aria-pressed="true">Yüksek</button><button data-sev="1" aria-pressed="false">Çok yüksek</button>
+      </div>
+      <p class="hint">Tek bir yolu değiştirmek için haritada yola tıklayın: açık, hasarlı (süre ×2) veya kapalı.</p>
+    </section>
+    <p class="hint" style="padding:0 4px">Hesaplar Python motorunda yapılır; bu sayfa yalnız motorun durumunu çizer. Senaryolar sentetiktir.</p>
+  </aside>
+
+  <!-- ORTA: özet, harita, oynatma -->
+  <main class="col" aria-label="Simülasyon">
+    <div class="kpis" id="kpis"></div>
+    <section class="card mapcard" id="mapcard">
+      <svg id="map" role="img" aria-label="Yol ağı, araçlar ve rotalar"></svg>
+      <div class="maphead">
+        <div class="title" id="mapTitle"></div>
+        <div class="tools">
+          <button id="zin" title="Yakınlaştır (+)" aria-label="Yakınlaştır">+</button>
+          <button id="zout" title="Uzaklaştır (−)" aria-label="Uzaklaştır">−</button>
+          <button id="zfit" title="Tümünü göster (F)" aria-label="Tümünü göster">⤢</button>
+          <button id="lgd" title="Açıklamayı göster/gizle" aria-label="Açıklama">i</button>
+        </div>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="banner" id="banner">Deprem merkezini seçmek için haritaya tıklayın · Esc ile iptal</div>
+      <div class="tip" id="tip"></div>
+      <div class="pop" id="pop" role="dialog" aria-label="Yol durumu">
+        <h3 id="popTitle"></h3><p id="popText"></p>
+        <div class="opts"><button data-st="open">Açık</button><button data-st="damaged">Hasarlı</button><button data-st="closed">Kapalı</button></div>
+      </div>
+    </section>
+    <section class="card player" aria-label="Oynatma">
+      <button class="pbtn" id="resetBtn" title="Baştan başlat (S)">⟲ Baştan</button>
+      <button class="pbtn play" id="playBtn" title="Oynat / duraklat (P)">▶ Oynat</button>
+      <button class="pbtn" id="stepBtn" title="Bir sonraki varışa ilerle (Boşluk)">⏭ Adım</button>
+      <button class="pbtn" id="runBtn" title="Sona kadar">⏩ Sona git</button>
+      <div class="seg" role="group" aria-label="Oynatma hızı" id="speed">
+        <button data-sp="0.5" aria-pressed="false">0,5×</button><button data-sp="1" aria-pressed="true">1×</button><button data-sp="2" aria-pressed="false">2×</button><button data-sp="4" aria-pressed="false">4×</button>
+      </div>
+      <div class="clock">
+        <div><div class="t" id="clockT">0,00 dk</div><div class="s" id="clockS">0. adım</div></div>
+        <div class="prog"><div class="s" id="progS">Hedefe varan araç 0/0</div><div class="bar"><i id="progB" style="background:var(--ok);width:0"></i></div></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SAĞ: sekmeler -->
+  <aside class="col" aria-label="Ayrıntılar">
+    <section class="card panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="vehicles">Araçlar<span class="cnt" id="cntV">0</span></button>
+        <button role="tab" aria-selected="false" data-tab="tasks">Görevler<span class="cnt" id="cntT">0</span></button>
+        <button role="tab" aria-selected="false" data-tab="events">Olaylar<span class="cnt" id="cntE">0</span></button>
+        <button role="tab" aria-selected="false" data-tab="compare">Karşılaştır</button>
+      </div>
+      <div class="pane on" id="pane-vehicles" role="tabpanel">
+        <div id="vdetail"></div>
+        <div class="filters" id="vfilters" role="group" aria-label="Araç filtresi"></div>
+        <div id="vlist"></div>
+      </div>
+      <div class="pane" id="pane-tasks" role="tabpanel"><div id="tlist"></div></div>
+      <div class="pane" id="pane-events" role="tabpanel">
+        <div class="filters"><button class="chip" id="evAll" aria-pressed="false">Düğüm varışlarını da göster</button></div>
+        <div id="elist"></div>
+      </div>
+      <div class="pane" id="pane-compare" role="tabpanel">
+        <p style="margin:2px 0 10px;font-size:13px">Ekrandaki senaryoyu <b>aynı yol olaylarıyla</b> (zamanlanmış, elle ve deprem) dört atama yöntemiyle baştan sona çalıştırır ve sonuçları yan yana gösterir.</p>
+        <button class="btn primary full" id="cmpBtn">Yöntemleri karşılaştır</button>
+        <div class="cmp" id="cmpOut"></div>
+      </div>
+    </section>
+  </aside>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<div class="modal" id="guide" role="dialog" aria-modal="true" aria-labelledby="gTitle">
+  <div class="dialog">
+    <header><h2 id="gTitle">AYROS simülatörüne hoş geldiniz</h2>
+      <p style="margin:6px 0 0;color:var(--muted)">Bir afet bölgesinde yardım araçlarının ihtiyaç noktalarına nasıl gönderildiğini ve yollar kapandığında nasıl yeni rota bulduklarını adım adım izleyin.</p></header>
+    <div class="body">
+      <ol class="steps">
+        <li><span class="num">1</span><div><b>Soldan bir senaryo seçin</b>Her senaryo farklı bir durumu gösterir: normal teslimat, köprü kapanması, kısmi teslimat, optimal atama…</div></li>
+        <li><span class="num">2</span><div><b>▶ Oynat'a basın</b>Araçlar yardım merkezlerinden (■) afet noktalarına (◯) gider. Üstteki kartlar teslim edilen yardımı anlık gösterir.</div></li>
+        <li><span class="num">3</span><div><b>Bir araca tıklayın</b>Kalan rotası haritada hareketli çizgiyle, yolda değiştirdiği eski rotası gri kesikli çizgiyle görünür.</div></li>
+        <li><span class="num">4</span><div><b>Afet ekleyin</b>Bir yola tıklayıp kapatın ya da “Deprem oluştur” ile haritada bir noktaya deprem verin. Araçlar sonraki kavşakta yeni rota hesaplar; yol kalmazsa bekler.</div></li>
+        <li><span class="num">5</span><div><b>“Karşılaştır” sekmesine geçin</b>Aynı olaylar altında dört atama yönteminin kaç koli taşıdığını ve ne kadar sürede ulaştırdığını görün.</div></li>
+      </ol>
+      <p class="hint">Kısayollar: Boşluk/→ adım · P oynat/duraklat · S baştan · D deprem · F tümünü göster · +/− yakınlaştır · Esc iptal</p>
     </div>
-    <div class="legend">
-      <span><i style="border-color:#b6c3d0"></i>Açık yol</span>
-      <span><i style="border-color:#d97706;border-top-style:dashed"></i>Hasarlı (süre ×2)</span>
-      <span><i style="border-color:#e11d48;border-top-style:dotted"></i>Kapalı</span>
-      <span><i style="border-color:#2563eb"></i>Kalan rota (araç renginde)</span>
-      <span><i style="border-color:#64748b;border-top-style:dashed"></i>Eski rota (yeniden planlamadan önce)</span>
-      <span>■ Merkez · ◯ Afet noktası</span>
-    </div>
-  </section>
-  <div class="side">
-    <section class="panel"><div class="head"><h2>Araçlar</h2><button id="clearSel">Tümü</button></div><div id="vehicles" class="list"></div></section>
-    <section class="panel"><div class="head"><h2>Olay kaydı</h2><label class="check"><input type="checkbox" id="verbose"> Ayrıntılı</label></div><ul id="log"></ul></section>
+    <footer><label class="hint" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="noGuide"> Bir daha gösterme</label>
+      <button class="btn primary" id="guideClose">Başlayalım</button></footer>
   </div>
-  <section class="panel" id="cmpPanel" style="grid-column:1/-1;display:none">
-    <div class="head"><h2>Yöntem karşılaştırması</h2><span class="sub" id="cmpNote"></span></div>
-    <div class="list" style="max-height:none"><table id="cmpTable"></table></div>
-    <p class="note">Her satır aynı senaryonun, aynı yol olaylarıyla (zamanlanmış, elle ve deprem) baştan sona yeniden çalıştırılmasıdır. Olaylar aynı dakikada uygulanır; o anda üzerinde araç bulunan yol değiştirilemez ve atlanır. Koli ağırlıklı teslim süresi: teslim edilen her koli için varış dakikasının ortalaması.</p>
-  </section>
-  <section class="panel" style="grid-column:1/-1">
-    <div class="head"><h2>Görevler</h2><span class="sub">Teslim + araçta ayrılmış + atanmamış = ihtiyaç</span></div>
-    <div class="list" style="max-height:340px"><table id="tasks"></table></div>
-    <p class="note">Sağlık ve kurtarma görevlerinde yalnız ekibin hedefe varışı modellenir. Planlanan yük teslim edilmiş yardım değildir. Senaryolar sentetiktir.</p>
-  </section>
-</main>
+</div>
+
 <script>
 'use strict';
-const SERVICE = {logistics:'Lojistik', medical:'Sağlık', rescue:'Kurtarma'};
-const COLOR = {logistics:'#2563eb', medical:'#7c3aed', rescue:'#0f766e'};
-const VSTATUS = {idle:'Görevsiz', unavailable:'Müsait değil', ready:'Düğümde, hazır', en_route:'Yolda', arrived:'Hedefe ulaştı', blocked:'Rota yok, bekliyor'};
-const TSTATUS = {assigned:'Atandı', en_route:'Yolda', delivered:'Teslim edildi', partially_delivered:'Kısmen teslim', team_arrived:'Ekip ulaştı', unassigned:'Atanmadı', blocked:'Bekliyor'};
-const REASON = {no_matching_vehicle:'Uygun türde araç yok', unreachable:'Hiçbir merkezden ulaşılamıyor', no_available_vehicle:'Boş ve uygun araç yok',
-  insufficient_capacity:'Boş araçların kapasitesi yetersiz', no_reachable_vehicle:'Boş araçtan rota yok', protected_large_vehicle:'Kalan küçük yük için büyük araç korundu',
-  fleet_exhausted:'Kalan yük için boş araç kalmadı', not_selected_by_optimum:'Araç başka göreve verildi (optimal)', remaining_unreachable:'Kalan yük için erişebilen araç yok', no_route_from_current_node:'Araç bulunduğu düğümden rota bulamıyor'};
-const ROAD = {open:'açık', damaged:'hasarlı', closed:'kapalı'};
-let MAP = null, STATE = null, selected = null, selectedRoad = null, timer = null, proj = null, unproj = null;
+const SERVICE = {logistics: 'Lojistik', medical: 'Sağlık', rescue: 'Kurtarma'};
+const COLOR = {logistics: '#2563eb', medical: '#7c3aed', rescue: '#0f766e'};
+const VSTATUS = {idle: 'Görevsiz', unavailable: 'Müsait değil', ready: 'Kavşakta', en_route: 'Yolda', arrived: 'Hedefe ulaştı', blocked: 'Yol yok, bekliyor'};
+const TSTATUS = {assigned: 'Atandı', en_route: 'Yolda', delivered: 'Teslim edildi', partially_delivered: 'Kısmen teslim', team_arrived: 'Ekip ulaştı', unassigned: 'Atanmadı', blocked: 'Bekliyor'};
+const REASON = {no_matching_vehicle: 'Bu türde araç yok', unreachable: 'Hiçbir merkezden ulaşılamıyor', no_available_vehicle: 'Boşta uygun araç kalmadı',
+  insufficient_capacity: 'Boştaki araçların kapasitesi yetmiyor', no_reachable_vehicle: 'Boştaki araçlardan yol yok', protected_large_vehicle: 'Kalan küçük yük için büyük araç korundu',
+  fleet_exhausted: 'Kalan yük için araç kalmadı', remaining_unreachable: 'Kalan yük için ulaşabilen araç yok', no_route_from_current_node: 'Araç bulunduğu yerden yol bulamıyor',
+  not_selected_by_optimum: 'Araç başka göreve verildi (optimal)'};
+const ROAD = {open: 'açık', damaged: 'hasarlı', closed: 'kapalı'};
 const $ = id => document.getElementById(id);
-const fmt = v => v == null ? '–' : (Math.round(v*100)/100).toLocaleString('tr-TR');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+const fmt = (v, d = 2) => v == null ? '–' : Number(v).toLocaleString('tr-TR', {minimumFractionDigits: 0, maximumFractionDigits: d});
+const fmtT = v => v == null ? '–' : Number(v).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
+let PRESETS = [], MAP = null, STATE = null, PREV = null, selected = null, quakeMode = false, severity = 0.8;
+let speed = 1, playing = false, busy = false, anim = null, animT = null, tab = 'vehicles', vfilter = 'all', showAll = false;
+let view = null, base = null, proj = null, unproj = null, nodeIdx = {}, roadIdx = {}, pairIdx = {};
+
+/* ---------- Ağ yardımcıları ---------- */
 async function api(method, path, body) {
-  const res = await fetch(path, {method, headers:{'Content-Type':'application/json'}, body: body ? JSON.stringify(body) : undefined});
-  const data = await res.json();
+  const res = await fetch(path, {method, headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+  let data; try { data = await res.json(); } catch { throw new Error('Sunucudan geçersiz yanıt.'); }
   if (!res.ok) throw new Error(data.error || 'İstek başarısız');
   return data;
 }
-function message(text, error) { $('msg').textContent = text || ''; $('msg').className = error ? 'err' : ''; }
+function toast(text, kind = '') {
+  const el = document.createElement('div'); el.className = 'toast ' + kind; el.textContent = text; $('toasts').appendChild(el);
+  setTimeout(() => el.remove(), kind === 'err' ? 6000 : 3800);
+  while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
+}
 
-function buildProjection() {
+/* ---------- Geometri ---------- */
+function indexMap() {
+  nodeIdx = Object.fromEntries(MAP.nodes.map(n => [n.id, n]));
+  roadIdx = Object.fromEntries(MAP.roads.map(r => [r.id, r]));
+  pairIdx = {};
+  for (const r of MAP.roads) { pairIdx[r.source + '|' + r.target] = r; pairIdx[r.target + '|' + r.source] = r; }
   const pts = MAP.nodes.map(n => [n.x, n.y]).concat(MAP.roads.flatMap(r => r.via), MAP.river);
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-  const s = Math.min(940 / Math.max(x1 - x0, 1), 580 / Math.max(y1 - y0, 1));
-  const ox = 500 - (x0 + x1) / 2 * s, oy = 320 + (y0 + y1) / 2 * s;
-  proj = p => [ox + p[0] * s, oy - p[1] * s];
-  unproj = p => [(p[0] - ox) / s, (oy - p[1]) / s];
+  const pad = Math.max(x1 - x0, y1 - y0) * 0.06 + 0.3;
+  const S = 100; // 1 km = 100 birim
+  proj = p => [(p[0] - x0 + pad) * S, (y1 - p[1] + pad) * S];
+  unproj = p => [p[0] / S + x0 - pad, y1 + pad - p[1] / S];
+  const h0 = (y1 - y0 + 2 * pad) * S;
+  base = {x: 0, y: -0.1 * h0, w: (x1 - x0 + 2 * pad) * S, h: h0 * 1.32}; // üstte başlık, altta açıklama için boşluk
+  view = {...base};
 }
-const nodeById = id => MAP.nodes.find(n => n.id === id);
-function roadPoints(road, from) {
-  const a = nodeById(road.source), b = nodeById(road.target);
-  let pts = [[a.x, a.y], ...road.via, [b.x, b.y]];
-  if (from && from === road.target) pts = pts.reverse();
-  return pts;
-}
-function roadBetween(u, v) { return MAP.roads.find(r => (r.source === u && r.target === v) || (r.source === v && r.target === u)); }
-function pathPoints(path) {
-  const out = [];
-  for (let i = 0; i + 1 < path.length; i++) {
-    const r = roadBetween(path[i], path[i+1]); if (!r) continue;
-    const pts = roadPoints(r, path[i]); out.push(...(i ? pts.slice(1) : pts));
-  }
-  return out;
-}
+const roadPts = (r, from) => { const a = nodeIdx[r.source], b = nodeIdx[r.target]; const p = [[a.x, a.y], ...r.via, [b.x, b.y]]; return from === r.target ? p.reverse() : p; };
+function pathPts(path) { const out = []; for (let i = 0; i + 1 < path.length; i++) { const r = pairIdx[path[i] + '|' + path[i + 1]]; if (!r) continue; const p = roadPts(r, path[i]); out.push(...(out.length ? p.slice(1) : p)); } return out; }
 function along(pts, f) {
-  const seg = []; let total = 0;
-  for (let i = 0; i + 1 < pts.length; i++) { const d = Math.hypot(pts[i+1][0]-pts[i][0], pts[i+1][1]-pts[i][1]); seg.push(d); total += d; }
+  let total = 0; const seg = [];
+  for (let i = 0; i + 1 < pts.length; i++) { const d = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(d); total += d; }
   let t = Math.max(0, Math.min(1, f)) * total;
-  for (let i = 0; i < seg.length; i++) {
-    if (t <= seg[i] || i === seg.length - 1) { const k = seg[i] ? t / seg[i] : 0; return [pts[i][0] + (pts[i+1][0]-pts[i][0]) * k, pts[i][1] + (pts[i+1][1]-pts[i][1]) * k]; }
-    t -= seg[i];
-  }
+  for (let i = 0; i < seg.length; i++) { if (t <= seg[i] || i === seg.length - 1) { const k = seg[i] ? t / seg[i] : 0; return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } t -= seg[i]; }
   return pts[0];
 }
-const poly = (pts) => pts.map(p => proj(p).map(v => v.toFixed(1)).join(',')).join(' ');
-
-function vehiclePosition(v, snap) {
-  const n = nodeById(v.node);
-  if (!v.edge_id) return [n.x, n.y];
-  const road = MAP.roads.find(r => r.id === v.edge_id);
-  const span = v.edge_arrival_at - v.edge_started_at;
-  return along(roadPoints(road, v.node), span > 0 ? (snap.time_min - v.edge_started_at) / span : 0);
+const P = p => proj(p).map(v => v.toFixed(1)).join(',');
+const poly = pts => pts.map(P).join(' ');
+function onEdge(v, T) { const r = roadIdx[v.edge_id]; const span = v.edge_arrival_at - v.edge_started_at; return along(roadPts(r, v.node), span > 0 ? (T - v.edge_started_at) / span : 1); }
+function posAt(prev, cur, T) {
+  if (cur.edge_id && T >= cur.edge_started_at - 1e-9) return onEdge(cur, T);
+  if (prev && prev.edge_id) return onEdge(prev, Math.min(T, prev.edge_arrival_at));
+  const n = nodeIdx[cur.node]; return [n.x, n.y];
 }
+
+/* ---------- Çizim ---------- */
+function setViewBox() { $('map').setAttribute('viewBox', `${view.x} ${view.y} ${view.w} ${view.h}`); }
+function scale() { const r = $('map').getBoundingClientRect(); return Math.max(view.w / Math.max(r.width, 1), view.h / Math.max(r.height, 1)); }
 
 function drawMap() {
-  const snap = STATE.snapshot, svg = [];
-  if (MAP.river.length) svg.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#dbeafe" stroke-width="16" stroke-linecap="round"/>`);
-  for (const r of MAP.roads) {
-    const st = snap.roads[r.id];
-    const style = st === 'closed' ? 'stroke="#e11d48" stroke-width="3.2" stroke-dasharray="2 4"' : st === 'damaged' ? 'stroke="#d97706" stroke-width="3" stroke-dasharray="7 4"' : `stroke="#b6c3d0" stroke-width="${r.type === 'main' ? 3.2 : r.type === 'bridge' ? 3.6 : 2}"`;
-    const sel = selectedRoad === r.id ? '<title>seçili</title>' : '';
-    svg.push(`<polyline class="road" data-road="${esc(r.id)}" points="${poly(roadPoints(r))}" fill="none" ${style} stroke-linecap="round"><title>${esc(r.id)} · ${ROAD[st]} · ${fmt(r.travel_time_min)} dk · ${fmt(r.distance_km)} km</title></polyline>`);
-    svg.push(`<polyline class="road" data-road="${esc(r.id)}" points="${poly(roadPoints(r))}" fill="none" stroke="transparent" stroke-width="12"/>`);
-    if (selectedRoad === r.id) svg.push(`<polyline points="${poly(roadPoints(r))}" fill="none" stroke="#0ea5e9" stroke-width="7" opacity=".45" pointer-events="none"/>`);
-  }
-  const lastChange = {};
-  for (const e of snap.events) if (e.kind === 'route_changed' || e.kind === 'route_blocked') lastChange[e.vehicle_id] = e;
-  for (const v of snap.vehicles) {
-    const show = selected ? v.id === selected : true;
-    if (!show || !v.task_id) continue;
-    const color = COLOR[MAP.fleet[v.id].service];
-    const ch = lastChange[v.id];
-    if (ch && selected) svg.push(`<polyline points="${poly(pathPoints(ch.old_path))}" fill="none" stroke="#0f172a" stroke-width="5" stroke-dasharray="10 6" opacity=".5" pointer-events="none"/>`);
-    if (v.remaining_path.length > 1 && v.status !== 'arrived') {
-      let pts = pathPoints(v.remaining_path);
-      if (v.edge_id) pts = [vehiclePosition(v, snap), ...pathPoints(v.remaining_path.slice(1))];
-      svg.push(`<polyline points="${poly(pts)}" fill="none" stroke="${color}" stroke-width="${selected ? 5 : 2.6}" opacity="${selected ? .95 : .55}" stroke-linejoin="round" pointer-events="none"/>`);
-    }
+  if (!MAP || !STATE) return;
+  const s = STATE.snapshot, k = scale(), out = [];
+  const T = animT ?? s.time_min;
+  out.push(`<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#fff"/></marker></defs>`);
+  out.push(`<rect x="${base.x - base.w}" y="${base.y - base.h}" width="${base.w * 3}" height="${base.h * 3}" fill="#f3f1ea"/>`);
+  if (MAP.river.length) {
+    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#bfdbfe" stroke-width="${70}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#93c5fd" stroke-width="${18}" stroke-linecap="round" opacity=".55"/>`);
+    const rp = proj(MAP.river[Math.floor(MAP.river.length / 2)]);
+    out.push(`<text x="${rp[0] + 12}" y="${rp[1]}" font-size="${13 * k}" fill="#1d4ed8" opacity=".7" font-style="italic">Nehir</text>`);
   }
   for (const q of STATE.earthquakes || []) {
-    const [cx, cy] = proj([q.x_km, q.y_km]), r = proj([q.x_km + q.radius_km, q.y_km])[0] - cx;
-    svg.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#dc2626" fill-opacity=".06" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6" pointer-events="none"/><path d="M${cx-9},${cy-9}L${cx+9},${cy+9}M${cx+9},${cy-9}L${cx-9},${cy+9}" stroke="#b91c1c" stroke-width="3.5" pointer-events="none"/>`);
+    const c = proj([q.x_km, q.y_km]), r = q.radius_km * 100;
+    out.push(`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="#ef4444" fill-opacity=".08" stroke="#dc2626" stroke-width="${2 * k}" stroke-dasharray="${10 * k} ${7 * k}" pointer-events="none"/>`);
   }
+  const W = {main: 5.5, secondary: 4, local: 2.6, bridge: 6.5};
+  for (const r of MAP.roads) {
+    const st = s.roads[r.id], pts = poly(roadPts(r)), w = W[r.type] * k;
+    out.push(`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="${w + 2.4 * k}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    const stroke = st === 'closed' ? `stroke="#dc2626" stroke-dasharray="${3 * k} ${4 * k}"` : st === 'damaged' ? `stroke="#f59e0b" stroke-dasharray="${9 * k} ${5 * k}"` : `stroke="${r.type === 'bridge' ? '#64748b' : '#b8c3cf'}"`;
+    out.push(`<polyline points="${pts}" fill="none" ${stroke} stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`);
+    if (st === 'closed') { const m = proj(along(roadPts(r), 0.5)), d = 5 * k; out.push(`<path d="M${m[0] - d},${m[1] - d}L${m[0] + d},${m[1] + d}M${m[0] + d},${m[1] - d}L${m[0] - d},${m[1] + d}" stroke="#b91c1c" stroke-width="${2.6 * k}" stroke-linecap="round" pointer-events="none"/>`); }
+    out.push(`<polyline class="hit" data-road="${esc(r.id)}" points="${pts}" fill="none" stroke="transparent" stroke-width="${Math.max(14 * k, w + 8 * k)}" style="cursor:pointer"/>`);
+  }
+  // Rotalar
+  const last = {};
+  for (const e of s.events) if (e.kind === 'route_changed' || e.kind === 'route_blocked') last[e.vehicle_id] = e;
+  const prevById = PREV ? Object.fromEntries(PREV.vehicles.map(v => [v.id, v])) : {};
+  for (const v of s.vehicles) {
+    if (!v.task_id || v.status === 'arrived') continue;
+    if (selected && v.id !== selected) continue;
+    const color = COLOR[MAP.fleet[v.id].service];
+    if (selected && last[v.id] && last[v.id].old_path.length > 1)
+      out.push(`<polyline points="${poly(pathPts(last[v.id].old_path))}" fill="none" stroke="#334155" stroke-width="${5 * k}" stroke-dasharray="${11 * k} ${8 * k}" opacity=".45" stroke-linecap="round" pointer-events="none"/>`);
+    if (v.remaining_path.length > 1) {
+      const now = posAt(prevById[v.id], v, T);
+      const rest = v.edge_id ? [now, ...pathPts(v.remaining_path.slice(1))] : pathPts(v.remaining_path);
+      if (rest.length > 1) {
+        const w = (selected ? 6 : 3) * k;
+        if (v.reroute_pending) { out.push(`<polyline points="${poly(rest)}" fill="none" stroke="#64748b" stroke-width="${w}" stroke-dasharray="${8 * k} ${6 * k}" opacity=".6" stroke-linecap="round" pointer-events="none"/>`); continue; }
+        out.push(`<polyline points="${poly(rest)}" fill="none" stroke="${color}" stroke-width="${w}" opacity="${selected ? .9 : .45}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`);
+        if (selected) out.push(`<polyline class="ants" points="${poly(rest)}" fill="none" stroke="#fff" stroke-width="${2 * k}" stroke-dasharray="${6 * k} ${8 * k}" stroke-linecap="round" pointer-events="none"/>`);
+      }
+    }
+  }
+  // Düğümler
+  const taskByTarget = {};
+  for (const t of s.tasks) (taskByTarget[t.target] = taskByTarget[t.target] || []).push(t);
   for (const n of MAP.nodes) {
     const [x, y] = proj([n.x, n.y]);
-    if (n.type === 'aid_center') svg.push(`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#172033"/><text x="${x+11}" y="${y-9}" font-size="13" font-weight="bold">${esc(n.id)}</text>`);
-    else if (n.type === 'disaster_area') svg.push(`<circle cx="${x}" cy="${y}" r="8" fill="#fff" stroke="#b91c1c" stroke-width="3"/><text x="${x+10}" y="${y-9}" font-size="12.5" font-weight="bold" fill="#7f1d1d">${esc(n.id)}</text>`);
-    else if (MAP.nodes.length < 40) svg.push(`<circle cx="${x}" cy="${y}" r="3.5" fill="#64748b"/><text x="${x+6}" y="${y+14}" font-size="11" fill="#64748b">${esc(n.id)}</text>`);
+    if (n.type === 'intersection') {
+      out.push(`<circle cx="${x}" cy="${y}" r="${(MAP.nodes.length < 40 ? 4 : 2.2) * k}" fill="#94a3b8" pointer-events="none"/>`);
+      if (MAP.nodes.length < 40) out.push(`<text x="${x}" y="${y - 9 * k}" font-size="${11 * k}" text-anchor="middle" fill="#475569" font-weight="600" pointer-events="none">${esc(n.id)}</text>`);
+      continue;
+    }
+    if (n.type === 'aid_center') {
+      const r = 11 * k;
+      out.push(`<g data-node="${esc(n.id)}"><rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="${4 * k}" fill="#0f172a" stroke="#fff" stroke-width="${2 * k}"/><text x="${x}" y="${y + 4 * k}" font-size="${10.5 * k}" fill="#fff" text-anchor="middle" font-weight="700">${esc(n.id)}</text></g>`);
+      continue;
+    }
+    const ts = taskByTarget[n.id] || [];
+    const unreachable = ts.some(t => t.reason === 'unreachable');
+    const req = ts.reduce((a, t) => a + (t.service === 'logistics' ? t.requested : 0), 0);
+    const done = ts.reduce((a, t) => a + (t.service === 'logistics' ? t.delivered : 0), 0);
+    const fill = unreachable ? '#e2e8f0' : req && done >= req ? '#dcfce7' : done > 0 ? '#fef3c7' : '#fff';
+    const stroke = unreachable ? '#64748b' : req && done >= req ? '#16a34a' : '#dc2626';
+    const r = 12 * k;
+    out.push(`<g data-node="${esc(n.id)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${3.2 * k}" ${unreachable ? `stroke-dasharray="${4 * k} ${3 * k}"` : ''}/>`);
+    out.push(`<text x="${x}" y="${y + 4 * k}" font-size="${10 * k}" text-anchor="middle" font-weight="700" fill="#7f1d1d">${n.urgency ?? ''}</text>`);
+    out.push(`<text x="${x}" y="${y - r - 5 * k}" font-size="${12 * k}" text-anchor="middle" font-weight="700" fill="#7f1d1d" paint-order="stroke" stroke="#f3f1ea" stroke-width="${3 * k}">${esc(n.id)}</text></g>`);
   }
-  const placed = {};
-  for (const v of snap.vehicles) {
-    if (v.status === 'unavailable' || (!v.task_id && selected !== v.id)) continue;
-    const [x, y] = proj(vehiclePosition(v, snap));
-    const key = `${Math.round(x)},${Math.round(y)}`; const k = placed[key] = (placed[key] || 0) + 1;
-    const dx = (k - 1) * 17, color = COLOR[MAP.fleet[v.id].service];
-    const dim = selected && selected !== v.id ? ' opacity=".35"' : '';
-    const ring = v.status === 'blocked' ? '#dc2626' : '#fff';
-    const label = v.id.replace('V-', '').slice(0, 5), rad = Math.max(10, 4 + label.length * 3.2);
-    svg.push(`<g${dim} data-vehicle="${esc(v.id)}" style="cursor:pointer"><circle cx="${x+dx}" cy="${y-14}" r="${rad}" fill="${color}" stroke="${ring}" stroke-width="3"/><text x="${x+dx}" y="${y-10.5}" font-size="9" fill="#fff" text-anchor="middle" font-weight="bold">${esc(label)}</text><title>${esc(v.id)} · ${VSTATUS[v.status]}</title></g>`);
+  for (const q of STATE.earthquakes || []) { const c = proj([q.x_km, q.y_km]), d = 11 * k; out.push(`<path d="M${c[0] - d},${c[1] - d}L${c[0] + d},${c[1] + d}M${c[0] + d},${c[1] - d}L${c[0] - d},${c[1] + d}" stroke="#b91c1c" stroke-width="${4 * k}" stroke-linecap="round" pointer-events="none"/>`); }
+  // Araçlar
+  const spots = {}, spotsCount = {}, placed = [];
+  for (const v of s.vehicles) {
+    if (v.status === 'unavailable' || !v.task_id) continue;
+    const [px, py] = proj(posAt(prevById[v.id], v, T)); const kk = Math.round(px / (14 * k)) + ',' + Math.round(py / (14 * k));
+    spotsCount[kk] = (spotsCount[kk] || 0) + 1;
   }
-  $('map').innerHTML = svg.join('');
+  for (const v of s.vehicles) {
+    if (v.status === 'unavailable' || !v.task_id) continue;
+    const [x0, y0] = proj(posAt(prevById[v.id], v, T));
+    const key = Math.round(x0 / (14 * k)) + ',' + Math.round(y0 / (14 * k)); const idx = spots[key] = (spots[key] || 0) + 1;
+    const ang = (idx - 1) * 1.1, rr = idx > 1 ? 15 * k : 0, x = x0 + Math.cos(ang) * rr, y = y0 + Math.sin(ang) * rr;
+    const svc = MAP.fleet[v.id].service, c = COLOR[svc], r = 10 * k, dim = selected && selected !== v.id ? ' opacity=".35"' : '';
+    let glyph;
+    if (svc === 'medical') glyph = `<path d="M${x - 4.5 * k},${y}H${x + 4.5 * k}M${x},${y - 4.5 * k}V${y + 4.5 * k}" stroke="#fff" stroke-width="${2.6 * k}"/>`;
+    else if (svc === 'rescue') glyph = `<path d="M${x},${y - 5 * k}L${x + 5 * k},${y + 4 * k}H${x - 5 * k}Z" fill="#fff"/>`;
+    else glyph = `<rect x="${x - 4.5 * k}" y="${y - 3.5 * k}" width="${9 * k}" height="${7 * k}" rx="${1.2 * k}" fill="#fff"/>`;
+    out.push(`<g data-vehicle="${esc(v.id)}" style="cursor:pointer"${dim}>`);
+    if (v.status === 'blocked') out.push(`<circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#dc2626" stroke-width="${3 * k}"/>`);
+    if (selected === v.id) out.push(`<circle cx="${x}" cy="${y}" r="${r + 5 * k}" fill="none" stroke="${c}" stroke-width="${2.5 * k}"/>`);
+    out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${v.status === 'blocked' ? '#dc2626' : v.status === 'arrived' ? '#16a34a' : '#fff'}" stroke-width="${2.5 * k}"/>${glyph}`);
+    if (idx === 1 || selected === v.id) out.push(`<text x="${x}" y="${y + r + 11 * k}" font-size="${10.5 * k}" text-anchor="middle" font-weight="700" fill="#0f172a" paint-order="stroke" stroke="#fff" stroke-width="${3 * k}">${esc(v.id)}${idx === 1 && spotsCount[key] > 1 && selected !== v.id ? ' +' + (spotsCount[key] - 1) : ''}</text>`);
+    out.push('</g>');
+  }
+  $('map').innerHTML = out.join('');
 }
 
-function drawVehicles() {
-  const snap = STATE.snapshot, tasks = Object.fromEntries(snap.tasks.map(t => [t.id, t]));
-  $('vehicles').innerHTML = snap.vehicles.map(v => {
-    const f = MAP.fleet[v.id], t = v.task_id ? tasks[v.task_id] : null;
-    const unit = f.service === 'logistics' ? 'koli' : 'ekip';
-    const what = t ? `${t.target} · ${SERVICE[f.service]} · yük ${v.load}/${f.capacity} ${unit}` : `${SERVICE[f.service]} · kapasite ${f.capacity} ${unit}`;
-    const when = v.arrival_at != null ? `varış ${fmt(v.arrival_at)} dk` : v.eta_min != null ? `tahmini varış ${fmt(v.eta_min)} dk` : '';
-    const where = v.edge_id ? `${v.node} → ${v.next_node}` : v.node;
-    return `<div class="veh${selected === v.id ? ' sel' : ''}" data-vid="${esc(v.id)}"><b><span class="dot" style="background:${f.available ? COLOR[f.service] : '#94a3b8'}"></span>${esc(v.id)}</b><span>${VSTATUS[v.status]} · ${esc(where)}</span><small>${esc(what)}${when ? ' · ' + when : ''}${v.reroutes ? ' · ' + v.reroutes + ' yeniden rota' : ''}</small></div>`;
+function legend() {
+  const line = (st, extra = '') => `<svg width="26" height="10"><line x1="1" y1="5" x2="25" y2="5" stroke-width="4" stroke-linecap="round" ${st} ${extra}/></svg>`;
+  const dot = (c, g) => `<svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="${c}"/>${g}</svg>`;
+  $('legend').innerHTML = [
+    `<span>${line('stroke="#b8c3cf"')} Açık yol</span>`, `<span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#0f172a"/></svg> Yardım merkezi</span>`,
+    `<span>${line('stroke="#f59e0b"', 'stroke-dasharray="6 4"')} Hasarlı (×2 süre)</span>`, `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#fff" stroke="#dc2626" stroke-width="2.5"/></svg> Afet noktası (sayı: aciliyet)</span>`,
+    `<span>${line('stroke="#dc2626"', 'stroke-dasharray="2 4"')} Kapalı yol</span>`, `<span>${dot('#2563eb', '<rect x="4" y="5" width="8" height="6" fill="#fff"/>')}${dot('#7c3aed', '<path d="M4 8H12M8 4V12" stroke="#fff" stroke-width="2"/>')}${dot('#0f766e', '<path d="M8 3L12 11H4Z" fill="#fff"/>')} Lojistik · Sağlık · Kurtarma</span>`,
+    `<span>${line('stroke="#334155"', 'stroke-dasharray="7 5" opacity=".5"')} Eski rota</span>`, `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/></svg> İhtiyacı karşılandı</span>`,
+  ].join('');
+}
+
+/* ---------- Paneller ---------- */
+function kpis() {
+  const s = STATE.snapshot, L = s.logistics, teams = s.tasks.filter(t => t.service !== 'logistics');
+  const blocked = s.vehicles.filter(v => v.status === 'blocked').length;
+  const pct = v => (100 * v / Math.max(L.requested, 1)).toFixed(1) + '%';
+  const card = (k, v, unit, title, extra = '', cls = '') => `<div class="card kpi ${cls}" title="${esc(title)}"><div class="k">${k}</div><div class="v">${v}${unit ? ` <small>${unit}</small>` : ''}</div>${extra}</div>`;
+  $('kpis').innerHTML =
+    card('Teslim edilen', L.delivered, `/ ${L.requested} koli`, 'Hedefe ulaşmış ve teslim edilmiş koli', `<div class="bar"><i style="width:${pct(L.delivered)};background:var(--ok)"></i><i style="width:${pct(L.reserved)};background:#93c5fd"></i></div>`) +
+    card('Yolda', L.reserved, 'koli', 'Araçlara yüklenmiş, henüz ulaşmamış koli') +
+    card('Atanamayan', L.unassigned, 'koli', 'Araç, kapasite veya yol yetersizliği nedeniyle araç verilemeyen koli') +
+    card('Ekip varışı', teams.filter(t => t.team_arrived).length, `/ ${teams.length}`, 'Sağlık ve kurtarma ekiplerinin hedefe varışı') +
+    card('Bekleyen', blocked, '', blocked ? 'Hedefe yolu kalmayan araç sayısı' : 'Bütün araçlar ilerleyebiliyor', '', blocked ? 'alert' : '');
+}
+function iconFor(svc, size = 26) {
+  const g = svc === 'medical' ? '<path d="M7 13H19M13 7V19" stroke="#fff" stroke-width="3"/>' : svc === 'rescue' ? '<path d="M13 6L19 18H7Z" fill="#fff"/>' : '<rect x="7.5" y="9" width="11" height="8" rx="1.5" fill="#fff"/>';
+  return `<span class="icon" style="background:${COLOR[svc]};width:${size}px;height:${size}px"><svg width="${size}" height="${size}" viewBox="0 0 26 26">${g}</svg></span>`;
+}
+function vehicles() {
+  const s = STATE.snapshot, tasks = Object.fromEntries(s.tasks.map(t => [t.id, t]));
+  const groups = {all: 'Tümü', moving: 'Yolda', arrived: 'Ulaştı', blocked: 'Bekliyor', idle: 'Görevsiz'};
+  const match = v => vfilter === 'all' || (vfilter === 'moving' && ['ready', 'en_route'].includes(v.status)) || (vfilter === 'arrived' && v.status === 'arrived') || (vfilter === 'blocked' && v.status === 'blocked') || (vfilter === 'idle' && ['idle', 'unavailable'].includes(v.status));
+  $('vfilters').innerHTML = Object.entries(groups).map(([k, l]) => `<button class="chip" data-f="${k}" aria-pressed="${vfilter === k}">${l}</button>`).join('');
+  $('cntV').textContent = s.vehicles.filter(v => v.task_id).length;
+  const list = s.vehicles.filter(match);
+  $('vlist').innerHTML = list.length ? list.map(v => {
+    const f = MAP.fleet[v.id], t = v.task_id && tasks[v.task_id], unit = f.service === 'logistics' ? 'koli' : 'ekip';
+    const what = t ? `${esc(t.target)} · yük ${v.load}/${f.capacity} ${unit}` : `${SERVICE[f.service]} · kapasite ${f.capacity} ${unit}`;
+    const eta = v.arrival_at != null ? `${fmtT(v.arrival_at)}. dk'da ulaştı` : v.reroute_pending ? 'sonraki kavşakta yeni rota hesaplanacak' : v.eta_min != null ? `tahmini varış ${fmtT(v.eta_min)}. dk` : v.status === 'blocked' ? 'hedefe yol yok' : '';
+    const prog = v.task_id && v.eta_min ? Math.min(100, 100 * s.time_min / v.eta_min) : v.status === 'arrived' ? 100 : 0;
+    return `<div class="vcard ${selected === v.id ? 'sel' : ''}" data-vid="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.id)} aracını seç">
+      <div class="h">${iconFor(f.available ? f.service : 'logistics')}<b>${esc(v.id)}</b><span class="d" style="margin:0">${esc(MAP.centers[v.id])} merkezi</span><span class="pill p-${v.status}">${VSTATUS[v.status]}</span></div>
+      <div class="d">${what}${eta ? ' · ' + eta : ''}${v.reroutes ? ` · <b style="color:var(--warn)">${v.reroutes} kez yeni rota</b>` : ''}</div>
+      ${v.task_id ? `<div class="bar"><i style="width:${prog}%;background:${v.status === 'blocked' ? 'var(--bad)' : COLOR[f.service]}"></i></div>` : ''}</div>`;
+  }).join('') : '<div class="empty">Bu filtrede araç yok.</div>';
+  // Seçili araç ayrıntısı
+  const v = selected && s.vehicles.find(x => x.id === selected);
+  if (!v) { $('vdetail').innerHTML = ''; return; }
+  const f = MAP.fleet[v.id], t = v.task_id && tasks[v.task_id];
+  const last = [...s.events].reverse().find(e => (e.kind === 'route_changed' || e.kind === 'route_blocked') && e.vehicle_id === v.id);
+  $('vdetail').innerHTML = `<div class="detail"><h3>${iconFor(f.service, 22)} ${esc(v.id)} · ${SERVICE[f.service]}<button class="chip" id="unsel" style="margin-left:auto">Seçimi kaldır</button></h3><dl>
+    <dt>Durum</dt><dd>${VSTATUS[v.status]}</dd><dt>Görev</dt><dd>${t ? `${esc(t.id)} → ${esc(t.target)}` : '–'}</dd>
+    <dt>Yük</dt><dd>${v.load} / ${f.capacity} ${f.service === 'logistics' ? 'koli' : 'ekip'}</dd><dt>Konum</dt><dd>${v.edge_id ? `${esc(v.node)} → ${esc(v.next_node)} (${esc(v.edge_id)})` : esc(v.node)}</dd>
+    <dt>Kalan durak</dt><dd>${Math.max(0, v.remaining_path.length - 1)} kavşak/yol</dd><dt>Varış</dt><dd>${v.arrival_at != null ? fmtT(v.arrival_at) + '. dk (ulaştı)' : v.reroute_pending ? 'yol değişti; sonraki kavşakta yeniden hesaplanacak' : v.eta_min != null ? 'tahmini ' + fmtT(v.eta_min) + '. dk' : v.status === 'blocked' ? 'hedefe yol yok' : '–'}</dd>
+    <dt>Gidilen yol</dt><dd>${fmt(v.completed_distance_km)} km</dd><dt>Yeni rota</dt><dd>${v.reroutes} kez${last && last.kind === 'route_changed' ? ` · son: ${esc(last.node)}'de` : ''}</dd></dl></div>`;
+}
+function tasksPane() {
+  const s = STATE.snapshot, by = {};
+  for (const t of s.tasks) (by[t.target] = by[t.target] || []).push(t);
+  $('cntT').textContent = s.tasks.length;
+  const order = Object.keys(by).sort((a, b) => (nodeIdx[b]?.urgency || 0) - (nodeIdx[a]?.urgency || 0) || a.localeCompare(b));
+  $('tlist').innerHTML = order.map(target => {
+    const n = nodeIdx[target] || {};
+    return `<div class="tgroup"><div class="gh">${esc(target)} <span class="urg">aciliyet ${n.urgency ?? '–'}</span><span class="hint" style="margin:0 0 0 auto;font-weight:400">${n.affected ?? '–'} afetzede · ${n.injured ?? '–'} yaralı</span></div>` +
+      by[target].map(t => {
+        const done = t.service === 'logistics' ? t.delivered : (t.team_arrived ? 1 : 0), R = Math.max(t.requested, 1);
+        return `<div class="trow"><div class="l"><span>${iconFor(t.service, 18).replace('class="icon"', 'class="icon" style="display:inline-grid;vertical-align:middle;margin-right:4px"')}<b>${SERVICE[t.service]}</b> · ${t.requested} ${t.unit}</span><span class="st-${t.status}"><b>${TSTATUS[t.status] || t.status}</b></span></div>
+          <div class="bar" title="Teslim ${done} · araçta ${t.reserved} · atanmamış ${t.unassigned}"><i style="width:${100 * done / R}%;background:var(--ok)"></i><i style="width:${100 * t.reserved / R}%;background:#93c5fd"></i><i style="width:${100 * t.unassigned / R}%;background:#fca5a5"></i></div>
+          <div class="why">${t.service === 'logistics' ? `Teslim ${done} · araçta ${t.reserved} · atanmamış ${t.unassigned}` : (t.team_arrived ? 'Ekip hedefe ulaştı' : t.reserved ? 'Ekip yolda' : 'Ekip atanmadı')}${t.vehicle_ids.length ? ' · ' + t.vehicle_ids.map(esc).join(', ') : ''}${REASON[t.reason] ? ` · <b>${REASON[t.reason]}</b>` : ''}</div></div>`;
+      }).join('') + '</div>';
   }).join('');
 }
-
-function drawTasks() {
-  const rows = STATE.snapshot.tasks.slice().sort((a, b) => a.target.localeCompare(b.target) || a.service.localeCompare(b.service));
-  $('tasks').innerHTML = '<thead><tr><th>Görev</th><th>Hedef</th><th>Tür</th><th>İhtiyaç</th><th>Teslim</th><th>Araçta</th><th>Atanmamış</th><th>Durum</th><th>Araç(lar)</th><th>Not</th></tr></thead><tbody>' +
-    rows.map(t => {
-      const done = t.service === 'logistics' ? t.delivered : (t.team_arrived ? 1 : 0);
-      return `<tr><td>${esc(t.id)}</td><td>${esc(t.target)}</td><td>${SERVICE[t.service]}</td><td class="num">${t.requested} ${t.unit}</td><td class="num">${done}</td><td class="num">${t.reserved}</td><td class="num">${t.unassigned}</td><td class="st ${t.status}">${TSTATUS[t.status] || t.status}</td><td>${esc((t.vehicle_ids || []).join(', ') || '–')}</td><td>${esc(REASON[t.reason] || '')}</td></tr>`;
-    }).join('') + '</tbody>';
-}
-
 function eventText(e) {
   switch (e.kind) {
-    case 'initialized': return `Başlangıç planı: ${e.assigned} araç görevlendirildi (${e.tasks} kayıt).`;
-    case 'departed': return `${e.vehicle_id}, ${e.source} → ${e.target} (${e.road_id}) yoluna çıktı.`;
-    case 'node_reached': return `${e.vehicle_id}, ${e.node} düğümüne ulaştı.`;
-    case 'roads_changed': if (Object.keys(e.changes).length > 6) { const c = Object.values(e.changes); return `Yol olayı: ${c.filter(v => v === 'closed').length} yol kapandı, ${c.filter(v => v === 'damaged').length} yol hasarlandı.`; } return 'Yol olayı: ' + Object.entries(e.changes).map(([k, v]) => `${k} ${ROAD[v]}`).join(', ') + '.';
-    case 'route_changed': return `${e.vehicle_id}, ${e.node} düğümünden yeni rota: ${e.new_path.join(' → ')} (kalan ${fmt(e.remaining_time_min)} dk).`;
-    case 'route_blocked': return `${e.vehicle_id}, ${e.node} düğümünde bekliyor: alternatif rota yok.`;
-    case 'delivered': return `${e.vehicle_id}, ${e.task_id} için ${e.quantity} ${e.unit} teslim etti; görev tamamlandı.`;
+    case 'initialized': return `Plan hazır: ${e.assigned} araç görevlendirildi.`;
+    case 'departed': return `${e.vehicle_id}, ${e.source} → ${e.target} yoluna çıktı.`;
+    case 'node_reached': return `${e.vehicle_id}, ${e.node} kavşağına ulaştı.`;
+    case 'roads_changed': { const c = Object.values(e.changes), cl = c.filter(v => v === 'closed').length, dm = c.filter(v => v === 'damaged').length, op = c.filter(v => v === 'open').length;
+      return c.length <= 3 ? 'Yol olayı: ' + Object.entries(e.changes).map(([k, v]) => `${k} ${ROAD[v]}`).join(', ') + '.' : `Yol olayı: ${cl} yol kapandı, ${dm} yol hasarlandı${op ? `, ${op} yol açıldı` : ''}.`; }
+    case 'route_changed': return `${e.vehicle_id}, ${e.node} kavşağında yeni rota aldı (kalan ${fmt(e.remaining_time_min, 1)} dk).`;
+    case 'route_blocked': return `${e.vehicle_id}, ${e.node} kavşağında bekliyor: hedefe yol kalmadı.`;
+    case 'delivered': return `${e.vehicle_id}, ${e.task_id} için ${e.quantity} ${e.unit} teslim etti; ihtiyaç karşılandı.`;
     case 'partially_delivered': return `${e.vehicle_id}, ${e.task_id} için ${e.quantity} ${e.unit} teslim etti (kısmi).`;
-    case 'team_arrived': return `${e.vehicle_id} ekibi ${e.task_id} hedefine ulaştı.`;
+    case 'team_arrived': return `${e.vehicle_id} ekibi ${e.task_id.split('-')[0]} noktasına ulaştı.`;
     default: return e.kind;
   }
 }
-function drawLog() {
-  const verbose = $('verbose').checked;
-  const evs = STATE.snapshot.events.filter(e => verbose || !['departed', 'node_reached'].includes(e.kind) && (!selected || !e.vehicle_id || e.vehicle_id === selected));
-  $('log').innerHTML = evs.slice().reverse().map(e => `<li class="ev-${e.kind}"><time>${fmt(e.time_min)} dk</time>${esc(eventText(e))}</li>`).join('');
+function eventsPane() {
+  const ev = STATE.snapshot.events.filter(e => showAll || !['departed', 'node_reached'].includes(e.kind));
+  $('cntE').textContent = ev.length;
+  $('elist').innerHTML = ev.slice().reverse().map(e => `<div class="ev k-${e.kind}"><span class="dot"></span><time>${fmtT(e.time_min)} dk</time><span>${esc(eventText(e))}</span></div>`).join('') || '<div class="empty">Henüz olay yok.</div>';
 }
-
-function render() {
-  const s = STATE.snapshot, L = s.logistics;
-  $('c-time').textContent = fmt(s.time_min); $('c-step').textContent = s.step;
-  $('c-req').textContent = L.requested; $('c-del').textContent = L.delivered; $('c-res').textContent = L.reserved; $('c-open').textContent = L.unassigned;
-  const teams = s.tasks.filter(t => t.service !== 'logistics');
-  $('c-team').textContent = `${teams.filter(t => t.team_arrived).length}/${teams.length}`;
-  const sched = STATE.scheduled_events.map(e => `${e.after_step}. adımdan sonra ${Object.entries(e.changes).map(([k, v]) => k + ' ' + ROAD[v]).join(', ')}${e.applied ? ' (uygulandı)' : ''}`).join('; ');
-  $('desc').innerHTML = `<b>${esc(STATE.title)}</b> — ${esc(STATE.description)}${sched ? ' <br>Zamanlanmış olay: ' + esc(sched) : ''}` +
-    ` <br>Atama: <b>${STATE.method === 'optimal' ? 'optimal eşleştirme' : 'açgözlü'}</b> · Kısmi teslimat: <b>${STATE.partial.enabled ? 'açık' : 'kapalı'}</b>${STATE.partial.protect_ratio ? ` · büyük araç koruması %${Math.round(STATE.partial.protect_ratio * 100)}` : ''}`;
-  $('mapTitle').textContent = MAP.name;
-  $('step').disabled = $('run').disabled = $('play').disabled = !s.can_advance;
-  if (!s.can_advance) stopPlay();
-  drawMap(); drawVehicles(); drawTasks(); drawLog();
-  $('selInfo').textContent = selected ? `${selected} seçili: mavi kalan rota, gri kesikli eski rota.` : 'Bir araç seçerek rotasını izleyin; bir yola tıklayarak durumunu değiştirin.';
+function header() {
+  const s = STATE.snapshot, assigned = s.vehicles.filter(v => v.task_id), arrived = assigned.filter(v => v.status === 'arrived').length;
+  const sched = STATE.scheduled_events.map(e => `${e.after_step}. adımdan sonra ${Object.entries(e.changes).map(([k, v]) => k + ' ' + ROAD[v]).join(', ')}${e.applied ? ' ✓' : ''}`).join(' · ');
+  const method = STATE.method === 'optimal' ? 'Optimal atama' : 'Açgözlü atama';
+  const partial = STATE.partial.enabled ? ` · kısmi teslimat${STATE.partial.protect_ratio ? ' + koruma %' + Math.round(100 * STATE.partial.protect_ratio) : ''}` : '';
+  $('mapTitle').innerHTML = `<b>${esc(STATE.title)}</b><div>${esc(method + partial)}${sched ? ' · Olay: ' + esc(sched) : ''}</div>`;
+  $('clockT').textContent = fmtT(animT ?? s.time_min) + ' dk';
+  $('clockS').textContent = `${s.step}. adım${s.can_advance ? '' : ' · simülasyon bitti'}`;
+  $('progS').textContent = `Hedefe varan araç ${arrived}/${assigned.length}`;
+  $('progB').style.width = (100 * arrived / Math.max(assigned.length, 1)) + '%';
+  const done = !s.can_advance;
+  $('stepBtn').disabled = $('runBtn').disabled = done || busy;
+  $('playBtn').disabled = done && !playing;
+  $('playBtn').textContent = playing ? '⏸ Duraklat' : done ? '✓ Bitti' : '▶ Oynat';
 }
-
-async function act(fn) { try { message(''); STATE = await fn(); render(); } catch (err) { message(err.message, true); stopPlay(); } }
-function stopPlay() { if (timer) { clearInterval(timer); timer = null; $('play').textContent = 'Oynat'; } }
-
-async function reset() {
-  const preset = $('preset').value;
-  const method = $('method').value, partial = method === 'optimal' ? false : $('partial').checked;
-  if (method === 'optimal' && $('partial').checked) { $('partial').checked = false; message('Optimal eşleştirme kısmi teslimatla birlikte kullanılamaz; kısmi teslimat kapatıldı.'); }
-  STATE = await api('POST', '/api/reset', {preset, method, partial, protect_ratio: Number($('ratio').value) || 0});
-  MAP = await api('GET', '/api/map'); buildProjection(); selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; $('cmpPanel').style.display = 'none'; setQuake(false); render();
+function syncSettings() {
+  const opt = STATE.method === 'optimal';
+  $('mGreedy').setAttribute('aria-pressed', !opt); $('mOptimal').setAttribute('aria-pressed', opt);
+  $('methodHint').textContent = opt ? 'Optimal: aynı kurallarla toplam (aciliyet × talep) en büyük olacak şekilde Macar yöntemiyle eşleştirir. Kısmi teslimatla birlikte kullanılamaz.'
+                                    : 'Açgözlü: en acil görevden başlar, ona ulaşabilen en yakın uygun aracı seçer. Kararları tek cümleyle açıklanır.';
+  $('partial').checked = STATE.partial.enabled; $('partial').disabled = opt;
+  $('ratio').value = STATE.partial.protect_ratio; $('ratio').disabled = !STATE.partial.enabled;
+  $('ratioVal').textContent = STATE.partial.protect_ratio ? '%' + Math.round(100 * STATE.partial.protect_ratio) : 'kapalı';
+  document.querySelectorAll('.sc').forEach(b => b.setAttribute('aria-checked', b.dataset.key === STATE.preset));
 }
+function render() { if (!STATE || !MAP) return; header(); kpis(); drawMap(); if (!animT) { vehicles(); tasksPane(); eventsPane(); } }
 
-$('preset').addEventListener('change', () => {
-  const p = PRESETS.find(x => x.key === $('preset').value);
-  $('partial').checked = p.partial; $('ratio').value = p.protect_ratio; $('method').value = p.method; stopPlay(); act(async () => { await reset(); return STATE; });
-});
-$('reset').onclick = () => { stopPlay(); act(async () => { await reset(); return STATE; }); };
-$('step').onclick = () => act(() => api('POST', '/api/step'));
-$('run').onclick = () => { stopPlay(); act(() => api('POST', '/api/run')); };
-$('play').onclick = () => {
-  if (timer) return stopPlay();
-  $('play').textContent = 'Duraklat';
-  timer = setInterval(() => { if (STATE.snapshot.can_advance) act(() => api('POST', '/api/step')); else stopPlay(); }, Number($('speed').value));
-};
-$('speed').onchange = () => { if (timer) { stopPlay(); $('play').click(); } };
-$('save').onclick = () => {
-  const s = STATE.snapshot, name = `ayros_${STATE.preset}_adim${s.step}.json`;
-  const blob = new Blob([JSON.stringify({senaryo: STATE.title, kismi_teslimat: STATE.partial, kaydedildi: new Date().toISOString(), durum: s}, null, 2)], {type: 'application/json'});
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000); message(`${name} indirildi.`);
-};
-document.addEventListener('keydown', e => {
-  if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName) && e.key !== 'Escape') return;
-  const k = e.key.toLowerCase();
-  if ((k === ' ' || k === 'arrowright') && !$('step').disabled) { e.preventDefault(); $('step').click(); }
-  else if (k === 'p' && !$('play').disabled) $('play').click();
-  else if (k === 's') $('reset').click();
-  else if (k === 'd') $('quake').click();
-  else if (k === 'escape') { selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; render(); }
-});
-$('verbose').onchange = drawLog;
-$('compare').onclick = async () => {
-  $('compare').disabled = true; $('compare').textContent = 'Hesaplanıyor…';
-  try {
-    const r = await api('POST', '/api/compare'), best = Math.max(...r.rows.map(x => x.delivered));
-    $('cmpNote').textContent = `${STATE.title} · ${r.events} yol olayı aynen uygulandı`;
-    $('cmpTable').innerHTML = '<thead><tr><th>Yöntem</th><th>Teslim edilen koli</th><th>Araçta kalan</th><th>Atanmamış</th><th>Ekip varışı</th><th>Bekleyen araç</th><th>Koli ağırlıklı teslim süresi</th><th>Son teslim</th><th>Toplam yol</th></tr></thead><tbody>' +
-      r.rows.map(x => `<tr class="${x.current ? 'cur' : ''}"><td><b>${esc(x.label)}</b>${x.current ? ' (ekrandaki)' : ''}</td><td><span class="bar" style="width:${Math.round(120 * x.delivered / Math.max(best, 1))}px;background:${x.delivered === best ? '#15803d' : '#2563eb'}"></span>${x.delivered}/${x.requested}</td><td class="num">${x.on_vehicle}</td><td class="num">${x.unassigned}</td><td class="num">${x.teams}/${x.teams_total}</td><td class="num">${x.blocked}</td><td class="num">${fmt(x.mean_delivery_min)} dk</td><td class="num">${fmt(x.last_delivery_min)} dk</td><td class="num">${fmt(x.distance_km)} km</td></tr>`).join('') + '</tbody>';
-    $('cmpPanel').style.display = 'block'; $('cmpPanel').scrollIntoView({behavior: 'smooth', block: 'start'});
-  } catch (err) { message(err.message, true); }
-  $('compare').disabled = false; $('compare').textContent = 'Yöntemleri karşılaştır';
-};
-$('clearSel').onclick = () => { selected = null; render(); };
-$('vehicles').addEventListener('click', e => { const d = e.target.closest('[data-vid]'); if (d) { selected = selected === d.dataset.vid ? null : d.dataset.vid; render(); } });
-let quakeMode = false;
-function setQuake(on) { quakeMode = on; $('quake').setAttribute('aria-pressed', on); $('quake').textContent = 'Deprem modu: ' + (on ? 'açık — haritaya tıklayın' : 'kapalı'); $('map').classList.toggle('quake', on); }
-$('quake').onclick = () => setQuake(!quakeMode);
-$('map').addEventListener('click', e => {
-  if (quakeMode) {
-    const svgEl = $('map'), pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
-    const p = pt.matrixTransform(svgEl.getScreenCTM().inverse()), km = unproj([p.x, p.y]);
-    const body = {x_km: Math.round(km[0] * 100) / 100, y_km: Math.round(km[1] * 100) / 100, radius_km: Number($('qradius').value), severity: Number($('qsev').value)};
-    act(async () => { const s = await api('POST', '/api/earthquake', body); const q = s.earthquakes[s.earthquakes.length - 1];
-      message(`Deprem (${fmt(q.x_km)}, ${fmt(q.y_km)} km): ${q.closed} yol kapandı, ${q.damaged} yol hasarlandı${q.protected_roads ? `; üzerinde araç olan ${q.protected_roads} yol korundu` : ''}. Etkilenen araçlar sonraki düğümde yeniden rota hesaplar.`); return s; });
-    setQuake(false); return;
+/* ---------- Animasyon ---------- */
+function animateTo(next) {
+  PREV = STATE.snapshot; STATE = next;
+  const t0 = PREV.time_min, t1 = next.snapshot.time_min;
+  const dur = Math.max(160, Math.min(1400, (t1 - t0) * 260 / speed));
+  return new Promise(resolve => {
+    const start = performance.now();
+    const frame = now => {
+      const f = Math.min(1, (now - start) / dur);
+      animT = t0 + (t1 - t0) * (f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+      header(); drawMap();
+      if (f < 1) anim = requestAnimationFrame(frame); else { animT = null; anim = null; render(); resolve(); }
+    };
+    anim = requestAnimationFrame(frame);
+  });
+}
+function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animT = null; }
+function announce(before, after) {
+  const fresh = after.snapshot.events.slice(before.events.length);
+  for (const e of fresh) {
+    if (e.kind === 'delivered') toast(`✓ ${eventText(e)}`, 'ok');
+    else if (e.kind === 'route_changed') toast(`↻ ${eventText(e)}`);
+    else if (e.kind === 'route_blocked') toast(`⚠ ${eventText(e)}`, 'err');
   }
-  const g = e.target.closest('[data-vehicle]');
-  if (g) { selected = selected === g.dataset.vehicle ? null : g.dataset.vehicle; return render(); }
-  const r = e.target.closest('[data-road]'); if (!r) return;
-  selectedRoad = r.dataset.road; const road = MAP.roads.find(x => x.id === selectedRoad);
-  $('roadTitle').textContent = `${road.id}: ${road.source} – ${road.target} · şu an ${ROAD[STATE.snapshot.roads[road.id]]} · ${fmt(road.travel_time_min)} dk`;
-  $('roadbox').style.display = 'block'; drawMap();
-});
-document.querySelectorAll('#roadbox [data-status]').forEach(b => b.onclick = () => {
-  const changes = {[selectedRoad]: b.dataset.status};
-  act(async () => { const s = await api('POST', '/api/roads', {changes}); message(`${selectedRoad} ${ROAD[b.dataset.status]} yapıldı. Etkilenen araçlar bulundukları düğümden yeniden rota hesaplar.`); return s; });
-  $('roadbox').style.display = 'none'; selectedRoad = null;
-});
-$('roadCancel').onclick = () => { $('roadbox').style.display = 'none'; selectedRoad = null; drawMap(); };
+}
+async function stepOnce() {
+  if (busy) return; busy = true;
+  try { const before = STATE.snapshot, next = await api('POST', '/api/step'); announce(before, next); await animateTo(next); }
+  catch (err) { toast(err.message, 'err'); stopPlay(); }
+  finally { busy = false; header(); }
+}
+async function playLoop() {
+  while (playing && STATE.snapshot.can_advance) { await stepOnce(); await new Promise(r => setTimeout(r, 60 / speed)); }
+  stopPlay();
+}
+function stopPlay() { playing = false; if (STATE) header(); }
 
-let PRESETS = [];
+/* ---------- Komutlar ---------- */
+async function reset(opts = {}) {
+  stopPlay(); stopAnim();
+  const preset = opts.preset ?? STATE?.preset ?? 'normal';
+  const p = PRESETS.find(x => x.key === preset);
+  const body = {preset, method: opts.method ?? (opts.preset ? p.method : STATE?.method)};
+  body.partial = opts.partial ?? (opts.preset ? p.partial : STATE?.partial.enabled);
+  body.protect_ratio = opts.protect_ratio ?? (opts.preset ? p.protect_ratio : STATE?.partial.protect_ratio);
+  if (body.method === 'optimal') { body.partial = false; body.protect_ratio = 0; }
+  if (!body.partial) body.protect_ratio = 0;
+  const presetChanged = !STATE || STATE.preset !== preset;
+  STATE = await api('POST', '/api/reset', body); PREV = null;
+  if (presetChanged || !STATE.snapshot.vehicles.some(v => v.id === selected && v.task_id)) selected = null;
+  MAP = await api('GET', '/api/map'); indexMap(); setViewBox(); legend(); syncSettings();
+  $('cmpOut').innerHTML = ''; setQuake(false); render();
+}
+async function act(fn, okText, quiet = false) {
+  try { stopPlay(); stopAnim(); const before = STATE.snapshot; STATE = await fn(); PREV = null; if (!quiet) announce({events: before.events}, STATE); render(); if (okText) toast(typeof okText === 'function' ? okText(STATE) : okText, 'ok'); }
+  catch (err) { toast(err.message, 'err'); }
+}
+function setQuake(on) {
+  quakeMode = on; $('quakeBtn').setAttribute('aria-pressed', on);
+  $('quakeBtn').textContent = on ? '✕ Deprem modunu iptal et' : '⚡ Deprem oluştur';
+  $('map').classList.toggle('quake', on); $('banner').style.display = on ? 'block' : 'none';
+}
+function select(id) { selected = selected === id ? null : id; if (selected) switchTab('vehicles'); render(); }
+function switchTab(name) {
+  tab = name;
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+  document.querySelectorAll('.pane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + name));
+}
+async function compare() {
+  $('cmpBtn').disabled = true; $('cmpBtn').textContent = 'Hesaplanıyor…';
+  try {
+    const r = await api('POST', '/api/compare'), rows = r.rows;
+    const metric = (title, key, unit, better, digits = 0) => {
+      const vals = rows.map(x => x[key] ?? 0), mx = Math.max(...vals, 1), best = better === 'high' ? Math.max(...vals) : Math.min(...vals);
+      return `<h4>${title}</h4>` + rows.map(x => `<div class="r ${x[key] === best ? 'best' : ''} ${x.current ? 'cur' : ''}"><span>${esc(x.label)}${x.current ? ' ●' : ''}</span><div class="b" style="width:${Math.max(2, 100 * (x[key] ?? 0) / mx)}%"></div><span>${x[key] == null ? '–' : fmt(x[key], digits)} ${unit}</span></div>`).join('');
+    };
+    const best = rows.reduce((a, b) => b.delivered > a.delivered ? b : a), fast = rows.filter(x => x.mean_delivery_min != null).reduce((a, b) => b.mean_delivery_min < a.mean_delivery_min ? b : a);
+    $('cmpOut').innerHTML = `<div class="detail" style="margin-top:12px"><b>Özet:</b> En çok yardımı <b>${esc(best.label)}</b> ulaştırıyor (${best.delivered} koli). Yardımı en erken <b>${esc(fast.label)}</b> ulaştırıyor (koli başına ortalama ${fmt(fast.mean_delivery_min, 1)} dk). ${r.events} yol olayı aynen uygulandı.</div>` +
+      metric('Teslim edilen koli (yüksek iyi)', 'delivered', 'koli', 'high') +
+      metric('Koli başına ortalama teslim süresi (düşük iyi)', 'mean_delivery_min', 'dk', 'low', 1) +
+      metric('Araçta kalan koli (düşük iyi)', 'on_vehicle', 'koli', 'low') +
+      metric('Yolda kalan araç (düşük iyi)', 'blocked', '', 'low') +
+      metric('Toplam gidilen yol', 'distance_km', 'km', 'low', 1) +
+      `<p class="note">● ekrandaki ayar. Yeşil: o ölçütte en iyi. Hiçbir yöntem her ölçütte üstün değildir: optimal toplam koliyi, kısmi teslimat erken yardımı öne çıkarır.</p>`;
+  } catch (err) { toast(err.message, 'err'); }
+  $('cmpBtn').disabled = false; $('cmpBtn').textContent = 'Yeniden karşılaştır';
+}
+
+/* ---------- İpucu ve yol menüsü ---------- */
+function showTip(html, ev) {
+  const tip = $('tip'), box = $('mapcard').getBoundingClientRect();
+  tip.innerHTML = html; tip.style.display = 'block';
+  const x = Math.min(ev.clientX - box.left + 14, box.width - tip.offsetWidth - 8), y = Math.min(ev.clientY - box.top + 14, box.height - tip.offsetHeight - 8);
+  tip.style.left = x + 'px'; tip.style.top = y + 'px';
+}
+function tipFor(target) {
+  const s = STATE.snapshot;
+  const vg = target.closest('[data-vehicle]'), ng = target.closest('[data-node]'), rg = target.closest('[data-road]');
+  if (vg) { const v = s.vehicles.find(x => x.id === vg.dataset.vehicle), f = MAP.fleet[v.id];
+    return `<b>${esc(v.id)}</b> · ${SERVICE[f.service]}<div class="m">${VSTATUS[v.status]} · yük ${v.load}/${f.capacity}</div><div class="m">${v.reroute_pending ? 'Yol değişti: sonraki kavşakta yeni rota' : v.eta_min != null && v.status !== 'arrived' ? 'Tahmini varış ' + fmtT(v.eta_min) + '. dk' : v.arrival_at != null ? fmtT(v.arrival_at) + '. dk\'da ulaştı' : v.status === 'blocked' ? 'Hedefe yol yok' : ''}</div><div class="m">Tıklayın: rotayı göster</div>`; }
+  if (ng) { const n = nodeIdx[ng.dataset.node];
+    if (n.type === 'aid_center') { const vs = s.vehicles.filter(v => MAP.centers[v.id] === n.id); return `<b>${esc(n.id)} · Yardım merkezi</b><div class="m">${vs.length} araç: ${vs.map(v => esc(v.id)).join(', ')}</div>`; }
+    const ts = s.tasks.filter(t => t.target === n.id);
+    return `<b>${esc(n.id)} · Afet noktası</b><div class="m">Aciliyet ${n.urgency} · ${n.affected} afetzede · ${n.injured} yaralı</div>` + ts.map(t => `<div>${SERVICE[t.service]}: ${t.service === 'logistics' ? `${t.delivered}/${t.requested} koli` : (t.team_arrived ? 'ekip ulaştı' : 'ekip bekleniyor')} · ${TSTATUS[t.status]}</div>`).join(''); }
+  if (rg) { const r = roadIdx[rg.dataset.road], st = s.roads[r.id];
+    return `<b>${esc(r.id)}</b> · ${esc(r.source)} – ${esc(r.target)}<div class="m">${ROAD[st]} · ${fmt(r.distance_km)} km · ${fmt(r.travel_time_min)} dk${st === 'damaged' ? ' (hasarla ×2)' : ''}</div><div class="m">Tıklayın: durumunu değiştir</div>`; }
+  return null;
+}
+function openRoadMenu(id, ev) {
+  const r = roadIdx[id], st = STATE.snapshot.roads[id], pop = $('pop'), box = $('mapcard').getBoundingClientRect();
+  const busyRoad = STATE.snapshot.vehicles.some(v => v.edge_id === id);
+  $('popTitle').textContent = `${id} · ${r.source} – ${r.target}`;
+  $('popText').textContent = busyRoad ? 'Bu yolda şu an araç var; araç kavşağa varınca değiştirilebilir.' : `Şu an ${ROAD[st]}. ${fmt(r.travel_time_min)} dk, ${fmt(r.distance_km)} km.`;
+  pop.querySelectorAll('[data-st]').forEach(b => { b.classList.toggle('cur', b.dataset.st === st); b.disabled = busyRoad; });
+  pop.dataset.road = id; pop.style.display = 'block';
+  pop.style.left = Math.min(ev.clientX - box.left + 10, box.width - 250) + 'px'; pop.style.top = Math.min(ev.clientY - box.top + 10, box.height - 130) + 'px';
+}
+const closePop = () => { $('pop').style.display = 'none'; };
+
+/* ---------- Harita etkileşimi: tıklama, sürükleme, yakınlaştırma ---------- */
+let drag = null;
+function zoom(f, cx, cy) {
+  const nw = Math.min(base.w * 1.5, Math.max(base.w / 12, view.w * f)), k = nw / view.w;
+  cx ??= view.x + view.w / 2; cy ??= view.y + view.h / 2;
+  view = {x: cx - (cx - view.x) * k, y: cy - (cy - view.y) * k, w: nw, h: view.h * k}; setViewBox(); drawMap();
+}
+function svgPoint(ev) { const svg = $('map'), pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
+$('map').addEventListener('wheel', ev => { ev.preventDefault(); const p = svgPoint(ev); zoom(ev.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, {passive: false});
+$('map').addEventListener('pointerdown', ev => { drag = {x: ev.clientX, y: ev.clientY, v: {...view}, moved: false}; });
+window.addEventListener('pointermove', ev => {
+  if (drag) {
+    const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 4) { drag.moved = true; $('map').classList.add('drag'); const k = scale(); view = {...drag.v, x: drag.v.x - dx * k, y: drag.v.y - dy * k}; setViewBox(); $('tip').style.display = 'none'; return; }
+  }
+  if (ev.target.closest && ev.target.closest('#map') && STATE && !drag?.moved) { const html = tipFor(ev.target); if (html) showTip(html, ev); else $('tip').style.display = 'none'; }
+  else $('tip').style.display = 'none';
+});
+window.addEventListener('pointerup', ev => {
+  const d = drag; drag = null; $('map').classList.remove('drag');
+  if (!d || d.moved || !ev.target.closest || !ev.target.closest('#map')) return;
+  if (quakeMode) {
+    const km = unproj([svgPoint(ev).x, svgPoint(ev).y]);
+    const body = {x_km: Math.round(km[0] * 100) / 100, y_km: Math.round(km[1] * 100) / 100, radius_km: Number($('qradius').value), severity};
+    setQuake(false);
+    act(() => api('POST', '/api/earthquake', body), s => { const q = s.earthquakes[s.earthquakes.length - 1];
+      return `Deprem: ${q.closed} yol kapandı, ${q.damaged} yol hasarlandı${q.protected_roads ? ` (üzerinde araç olan ${q.protected_roads} yol korundu)` : ''}. Araçlar sonraki kavşakta yeni rota hesaplar.`; });
+    return;
+  }
+  const vg = ev.target.closest('[data-vehicle]'); if (vg) { closePop(); return select(vg.dataset.vehicle); }
+  const rg = ev.target.closest('[data-road]'); if (rg) return openRoadMenu(rg.dataset.road, ev);
+  closePop();
+});
+document.querySelectorAll('#pop [data-st]').forEach(b => b.onclick = () => {
+  const id = $('pop').dataset.road, st = b.dataset.st; closePop();
+  act(() => api('POST', '/api/roads', {changes: {[id]: st}}), `${id} artık ${ROAD[st]}. Etkilenen araçlar sonraki kavşakta rotalarını günceller.`);
+});
+
+/* ---------- Bağlantılar ---------- */
+$('zin').onclick = () => zoom(1 / 1.35); $('zout').onclick = () => zoom(1.35);
+$('zfit').onclick = () => { view = {...base}; setViewBox(); drawMap(); };
+$('lgd').onclick = () => $('legend').classList.toggle('hidden');
+$('playBtn').onclick = () => { if (playing) return stopPlay(); if (!STATE.snapshot.can_advance) return; playing = true; header(); playLoop(); };
+$('stepBtn').onclick = () => { if (!playing) stepOnce(); };
+$('runBtn').onclick = () => act(() => api('POST', '/api/run'), s => {
+  const L = s.snapshot.logistics, b = s.snapshot.vehicles.filter(v => v.status === 'blocked').length;
+  return `Simülasyon bitti (${fmtT(s.snapshot.time_min)} dk): ${L.delivered}/${L.requested} koli teslim edildi` + (L.reserved ? `, ${L.reserved} koli araçta kaldı` : '') + (b ? `, ${b} araç yolsuz bekliyor.` : '.');
+}, true);
+$('resetBtn').onclick = () => reset().catch(e => toast(e.message, 'err'));
+$('speed').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (!b) return; speed = Number(b.dataset.sp); $('speed').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('mGreedy').onclick = () => reset({method: 'greedy'}).then(() => toast('Açgözlü atamayla baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
+$('mOptimal').onclick = () => reset({method: 'optimal', partial: false}).then(() => toast('Optimal atamayla baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
+$('partial').onchange = () => reset({partial: $('partial').checked, protect_ratio: $('partial').checked ? Number($('ratio').value) : 0}).then(() => toast(`Kısmi teslimat ${$('partial').checked ? 'açık' : 'kapalı'}; baştan başlatıldı.`)).catch(e => toast(e.message, 'err'));
+$('ratio').oninput = () => { const v = Number($('ratio').value); $('ratioVal').textContent = v ? '%' + Math.round(100 * v) : 'kapalı'; };
+$('ratio').onchange = () => reset({protect_ratio: Number($('ratio').value)}).then(() => toast('Koruma eşiği değişti; baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
+$('qradius').oninput = () => { $('qrVal').textContent = $('qradius').value + ' km'; };
+document.querySelectorAll('[data-sev]').forEach(b => b.onclick = () => { severity = Number(b.dataset.sev); document.querySelectorAll('[data-sev]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('quakeBtn').onclick = () => setQuake(!quakeMode);
+$('cmpBtn').onclick = compare;
+$('evAll').onclick = () => { showAll = !showAll; $('evAll').setAttribute('aria-pressed', showAll); eventsPane(); };
+document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) switchTab(b.dataset.tab); });
+$('vfilters').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { vfilter = b.dataset.f; vehicles(); } });
+$('vlist').addEventListener('click', e => { const c = e.target.closest('[data-vid]'); if (c) select(c.dataset.vid); });
+$('vlist').addEventListener('keydown', e => { const c = e.target.closest('[data-vid]'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(c.dataset.vid); } });
+$('vdetail').addEventListener('click', e => { if (e.target.id === 'unsel') { selected = null; render(); } });
+$('scenarios').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) reset({preset: b.dataset.key}).then(() => toast(`“${b.querySelector('b').textContent}” yüklendi.`)).catch(err => toast(err.message, 'err')); });
+$('saveBtn').onclick = () => {
+  const s = STATE.snapshot, name = `ayros_${STATE.preset}_adim${s.step}.json`;
+  const blob = new Blob([JSON.stringify({senaryo: STATE.title, atama: STATE.method, kismi_teslimat: STATE.partial, depremler: STATE.earthquakes, kaydedildi: new Date().toISOString(), durum: s}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(name + ' indirildi.', 'ok');
+};
+const openGuide = () => $('guide').classList.add('on');
+$('helpBtn').onclick = openGuide;
+$('guideClose').onclick = () => { $('guide').classList.remove('on'); if ($('noGuide').checked) { try { localStorage.setItem('ayros_rehber', '1'); } catch {} } };
+document.addEventListener('keydown', e => {
+  if ($('guide').classList.contains('on')) { if (e.key === 'Escape' || e.key === 'Enter') $('guideClose').click(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === ' ' || k === 'arrowright') { e.preventDefault(); if (!$('stepBtn').disabled && !playing) stepOnce(); }
+  else if (k === 'p') $('playBtn').click();
+  else if (k === 's') $('resetBtn').click();
+  else if (k === 'd') setQuake(!quakeMode);
+  else if (k === 'f') $('zfit').click();
+  else if (k === '+' || k === '=') zoom(1 / 1.35);
+  else if (k === '-') zoom(1.35);
+  else if (k === 'escape') { setQuake(false); closePop(); selected = null; render(); }
+});
+window.addEventListener('resize', () => drawMap());
+
 (async () => {
   try {
     const p = await api('GET', '/api/presets'); PRESETS = p.presets;
-    $('preset').innerHTML = PRESETS.map(x => `<option value="${esc(x.key)}">${esc(x.title)}</option>`).join('');
-    $('preset').value = p.current;
-    STATE = await api('GET', '/api/state'); MAP = await api('GET', '/api/map');
-    $('partial').checked = STATE.partial.enabled; $('ratio').value = STATE.partial.protect_ratio; $('method').value = STATE.method;
+    const tagClass = t => t === 'Yol olayı' ? 't-yol' : t === 'Optimal' ? 't-opt' : t === 'Kısmi teslimat' ? 't-kis' : t === 'Koruma' ? 't-kor' : '';
+    $('scenarios').innerHTML = PRESETS.map(x => `<button class="sc" role="radio" aria-checked="false" data-key="${esc(x.key)}"><b>${esc(x.title)}</b><small>${esc(x.description)}</small><span class="tags">${x.tags.map(t => `<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join('')}</span></button>`).join('');
+    STATE = await api('GET', '/api/state'); MAP = await api('GET', '/api/map'); indexMap(); setViewBox(); legend(); syncSettings();
     const wanted = new URLSearchParams(location.search).get('arac');
     if (wanted && STATE.snapshot.vehicles.some(v => v.id === wanted)) selected = wanted;
-    buildProjection(); render();
-  } catch (err) { message('Sunucuya bağlanılamadı: ' + err.message, true); }
+    render();
+    let seen = false; try { seen = localStorage.getItem('ayros_rehber') === '1'; } catch {}
+    if (!seen && !new URLSearchParams(location.search).has('rehbersiz')) openGuide();
+  } catch (err) { toast('Sunucuya bağlanılamadı: ' + err.message, 'err'); }
 })();
 </script>
 </body>

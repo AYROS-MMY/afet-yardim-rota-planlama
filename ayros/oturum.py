@@ -213,16 +213,32 @@ class SimulationSession:
         return {
             'name': self.scenario.name,
             'nodes': [{'id': n.id, 'name': n.name, 'type': n.node_type.value, 'x': n.x_km, 'y': n.y_km,
-                       'urgency': n.urgency_level if n.node_type == NodeType.DISASTER_AREA else None}
+                       'urgency': n.urgency_level if n.node_type == NodeType.DISASTER_AREA else None,
+                       'affected': n.affected_count if n.node_type == NodeType.DISASTER_AREA else None,
+                       'injured': n.injured_count if n.node_type == NodeType.DISASTER_AREA else None}
                       for n in graph.nodes.values()],
             'roads': [{'id': r.id, 'source': r.source, 'target': r.target, 'via': [list(p) for p in r.via],
                        'type': r.road_type, 'distance_km': r.distance_km, 'travel_time_min': r.travel_time_min}
                       for r in graph.roads.values()],
             'river': [list(p) for p in self.scenario.river],
             'fleet': fleet,
+            'centers': {v.id: v.center for v in self.fleet.vehicles},
         }
+
+
+def _tags(preset: Preset) -> list[str]:
+    tags = ['Küçük ağ' if preset.scenario == MICRO else 'Bölgesel ağ']
+    if preset.events:
+        tags.append('Yol olayı')
+    if preset.method == 'optimal':
+        tags.append('Optimal')
+    if preset.partial:
+        tags.append('Kısmi teslimat')
+    if preset.protect_ratio:
+        tags.append('Koruma')
+    return tags
 
 
 def presets_payload() -> list[dict]:
     return [{'key': key, 'title': p.title, 'description': p.description, 'partial': p.partial,
-             'protect_ratio': p.protect_ratio, 'method': p.method} for key, p in PRESETS.items()]
+             'protect_ratio': p.protect_ratio, 'method': p.method, 'tags': _tags(p)} for key, p in PRESETS.items()]

@@ -84,6 +84,9 @@ class SessionTests(unittest.TestCase):
         data = SimulationSession('normal').map_data()
         self.assertEqual((len(data['nodes']), len(data['roads'])), (180, 348))
         self.assertEqual(data['fleet']['V05'], {'capacity': 200, 'service': 'logistics', 'available': False})
+        self.assertEqual(data['centers']['V03'], 'H1')
+        a08 = next(n for n in data['nodes'] if n['id'] == 'A08')
+        self.assertEqual((a08['urgency'], a08['affected'], a08['injured']), (5, 181, 20))
         self.assertTrue(data['river'])
 
 
@@ -117,9 +120,17 @@ class HttpTests(unittest.TestCase):
     def test_page_and_presets(self):
         status, page = self.call('GET', '/')
         self.assertEqual(status, 200)
-        self.assertIn('AYROS MMY', page.decode('utf-8'))
+        html = page.decode('utf-8')
+        self.assertIn('AYROS MMY', html)
+        # Tarayıcı testinin (scripts/arayuz_tarayici_testi.py) dayandığı denetimler sayfada olmalı.
+        for element in ('id="scenarios"', 'id="map"', 'id="playBtn"', 'id="stepBtn"', 'id="runBtn"', 'id="resetBtn"',
+                        'id="quakeBtn"', 'id="cmpBtn"', 'id="partial"', 'id="ratio"', 'id="mOptimal"', 'id="guide"'):
+            self.assertIn(element, html)
         status, presets = self.json('GET', '/api/presets')
         self.assertEqual([p['key'] for p in presets['presets']], list(PRESETS))
+        tags = {p['key']: p['tags'] for p in presets['presets']}
+        self.assertEqual(tags['kopru_kapanmasi'], ['Bölgesel ağ', 'Yol olayı'])
+        self.assertIn('Optimal', tags['optimal'])
 
     def test_controls_return_engine_state(self):
         status, state = self.json('POST', '/api/reset', {'preset': 'kopru_kapanmasi'})
