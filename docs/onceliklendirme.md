@@ -34,7 +34,7 @@ Bölgesel ağda A08: U=5, Y=20, A=181. Katkılar 50 + 6 + 7,24 = **63,24**. Sonr
 Üç profil denenir: başlangıç (0,50/0,30/0,20), aciliyet ağırlıklı (0,70/0,20/0,10) ve afetzede sayısı ağırlıklı (0,30/0,20/0,50). 100/500 referansları aynı kalır. Bölgesel ağda ilk iki profil A08'i, üçüncü profil A11'i öne çıkarır. Bu, bir profilin daha doğru olduğunu kanıtlamaz; tercihlerin sonucu değiştirebildiğini gösterir. Ağırlıklar değiştirilirken yol ağı ve hedeflerin rota süreleri sabit kalır.
 
 ```powershell
-py -3.11 scripts/analyze_priorities.py --output output/oncelik_deneyi.json
+py -3 scripts/analyze_priorities.py --output output/oncelik_deneyi.json
 ```
 
 40 düğümlü ağda 2 merkez × 2 hasar katsayısı × 3 profil × 2 algoritma = 24 değerlendirme; 6 hedefle 144 kayıt. 180 düğümlü ağda 3 × 2 × 3 × 2 = 36 değerlendirme; 12 hedefle 432 kayıt. Toplam **60 değerlendirme ve 576 hedef kaydıdır**. Bunlar 576 bağımsız ihtiyaç senaryosu değildir; aynı girdiler farklı koşullarda değerlendirilir. Dosyada veri SHA-256 özetleri, politikalar, ham ihtiyaçlar, katkılar ve rotalar bulunur.

@@ -20,11 +20,21 @@ Deneyler (aynı kurallar, yalnız politika değişir): 100 koli ihtiyaca yakın 
 
 Özellik kapsamı bu hafta sonunda donduruldu. İkinci eşleştirme algoritması ve ekipman uygunluğu eklenmedi.
 
-## 9. hafta — Doğrulama ve final teslimi
+## 9. hafta — Doğrulama ve final teslimi (devam ediyor)
 
 Uçtan uca senaryolar, bütün testler, temiz klasörden kurulum/çalıştırma, veri dosyaları ve çıktı bağlantıları kontrol edilecek. Final raporu, kısa demo akışı ve ekip sunumu tamamlanacak. GitHub yayını kullanıcı onayıyla yapılacak. Canlı demo için aynı senaryonun sabit çıktıları da hazırlanacak.
 
 Kabul koşulları: tek belgelenmiş başlangıç akışı; tekrarlanabilir senaryo; hata halinde anlaşılır mesaj; raporla uygulamanın aynı sayıları göstermesi; bütün ekip üyelerinin kendi modülünü ve temel sınırlamaları anlatabilmesi.
+
+Tamamlananlar:
+
+- **Tek başlangıç akışı:** `baslat.bat` uygun Python'u (`py -3` veya `python`, 3.11+) kendisi bulur ve arayüzü açar; Python yoksa ne yapılacağını yazar. Belgelerdeki `py -3.11` komutları, yalnız 3.12/3.13 kurulu bilgisayarlarda da çalışan `py -3` ile değiştirildi.
+- **Raporla aynı sayılar:** `python -m ayros.dogrula` ortamı, 20 veri dosyasını, raporlarda geçen 11 sayı grubunu ([rapor_sayilari.json](rapor_sayilari.json)), arayüzü ve `--tam` ile bütün testleri kontrol eder (39/39). `dogrula.bat` aynısını çift tıklamayla yapar.
+- **Anlaşılır hata mesajları:** Eski Python sürümünde Türkçe uyarı; dolu port için açıklama ve port verilmezse sıradaki boş porta otomatik geçiş; tanınmayan veya bozuk veri dosyası için dosya adıyla tek satırlık mesaj.
+- **Demo ve sunum:** [Demo rehberi](demo.md) (6 dk, beklenen sayılarla ve yedek planla) ve [sunum notları](sunum_notlari.md) (her üyenin modülü, sık sorular). Arayüze klavye kısayolları, oynatma hızı ve durumu JSON olarak indirme eklendi.
+- 9 yeni testle toplam 185 test.
+
+Kalanlar: final raporu, sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
 
 ## Kapsam sınırı ve riskler
 

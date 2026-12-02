@@ -20,7 +20,7 @@ Görev aciliyeti ve miktarı sentetik girdidir; insan sayısından otomatik sağ
 
 ## Görünüm ve çıktı
 
-`py -3.11 -m ayros.dispatch --html output/hafta6_araclar.html --svg output/hafta6_atama.svg --json output/hafta6_atama.json`
+`py -3 -m ayros.dispatch --html output/hafta6_araclar.html --svg output/hafta6_atama.svg --json output/hafta6_atama.json`
 
 Bölge paneli ayrı ihtiyaçları ve nedenleri gösterir. Bölge/araç seçimi yalnızca rotaları filtreler; alttaki tablo bütün planı gösterir. Tüm görevler seçimi rotaları geri getirir. Araçlar başlangıç merkezlerindedir; hareket yoktur. Ortak yollarda renkler örtüşebileceğinden tek araç seçimi kullanılabilir. Mobilde harita yatay kaydırılır.
 
@@ -35,7 +35,7 @@ Açgözlü seçim global optimum değildir; büyük araç küçük talepte erken
 Aynı 16 görev ve yol ağı korunarak `data/gorev_senaryosu_12_arac.json` hazırlandı. Ek araçlar: H2'de bir kurtarma aracı K02; H1'de 100 koli kapasiteli V07; H0'da 100 koli kapasiteli V08. V05 yine müsait değil. İlk turda 11 görev atanır: 7 lojistik görevde 455 koli, 2 sağlık ve 2 kurtarma görevi. A08'in üç görevine V03, S01 ve K02 atanır. A11-L kapasite, A12-L kapalı yollar, A02-L/A10-L/A05-L boş araç yokluğu nedeniyle bekler. 9 araçlı senaryo karşılaştırma için korunmuştur; varsayılan ve güncel rapor 12 araçlı sürümdür.
 
 ```powershell
-py -3.11 -m ayros.dispatch --fleet data/gorev_senaryosu_12_arac.json --html output/hafta6_12_arac.html --svg output/hafta6_12_arac.svg --json output/hafta6_12_arac.json
+py -3 -m ayros.dispatch --fleet data/gorev_senaryosu_12_arac.json --html output/hafta6_12_arac.html --svg output/hafta6_12_arac.svg --json output/hafta6_12_arac.json
 ```
 
 A*/Dijkstra atamaları karşılaştırıldı; araç türü, kapasite ve tek görev koşulları doğrulandı. Tarayıcıda A08'in üç rotası ve tüm görevler görünümündeki 11 rota kontrol edildi. Bu sonuçlar planlanan görevlerdir, gerçekleşmiş teslimatlar değildir.

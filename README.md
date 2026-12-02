@@ -64,13 +64,24 @@ cd afet-yardim-rota-planlama
 
 Klonlama sonrası `main` üzerinde bütün uygulama, senaryolar, testler ve teknik belgeler hazırdır.
 
-Windows'ta proje klasöründeki terminalden çalıştırın:
+**En kolay yol (Windows):** proje klasöründeki **`baslat.bat`** dosyasına çift tıklayın. Uygun Python sürümünü kendisi bulur ve simülasyon arayüzünü tarayıcıda açar. Her şeyin çalıştığını tek seferde kontrol etmek için **`dogrula.bat`** dosyasına çift tıklayın; veri dosyalarını, raporlardaki sayıları, arayüzü ve bütün testleri denetler.
+
+Komut satırından aynı işler:
 
 ```powershell
-py -3.11 -m ayros --start H0 --target A5 --algorithm astar --svg output/rota.svg
+py -3 -m ayros.arayuz        # simülasyon arayüzü
+py -3 -m ayros.dogrula --tam # uçtan uca doğrulama
 ```
 
-macOS/Linux üzerinde aynı komutta `py -3.11` yerine Python 3.11+ yorumlayıcınızın `python3` komutunu kullanın. Oluşan `output/rota.svg` dosyasını tarayıcıda açın. `output/` klasörü gerektiğinde oluşturulur ve Git takibine alınmaz.
+`py` komutu yoksa `python` yazın. "No suitable Python runtime found" hatası, istenen sürümün kurulu olmadığını gösterir; `py -0` ile kurulu sürümleri görebilirsiniz. Python 3.11'den eski bir sürümle çalıştırılırsa program Türkçe bir uyarı verip durur.
+
+Tek bir rotayı komut satırında hesaplamak için:
+
+```powershell
+py -3 -m ayros --start H0 --target A5 --algorithm astar --svg output/rota.svg
+```
+
+macOS/Linux üzerinde aynı komutta `py -3` yerine Python 3.11+ yorumlayıcınızın `python3` komutunu kullanın. Oluşan `output/rota.svg` dosyasını tarayıcıda açın. `output/` klasörü gerektiğinde oluşturulur ve Git takibine alınmaz.
 
 ### Fork üzerinden geliştirme
 
@@ -81,8 +92,8 @@ git clone https://github.com/KULLANICI_ADINIZ/afet-yardim-rota-planlama.git
 cd afet-yardim-rota-planlama
 git remote add upstream https://github.com/AYROS-MMY/afet-yardim-rota-planlama.git
 git switch -c gelistirme/ozellik-adi
-py -3.11 -m unittest discover -s tests -v
-py -3.11 scripts/run_simulation_examples.py
+py -3 -m unittest discover -s tests -v
+py -3 scripts/run_simulation_examples.py
 ```
 
 Yeni geliştirmeyi kendi dalınıza commit edip fork'unuza gönderin, ardından bu depoya pull request açın. Ana depodan güncelleme almak için `git fetch upstream` kullanabilirsiniz. Uygulamanın çalışması için `ayros/`, `data/` ve `scripts/` klasörleri gereklidir. Testler `tests/`, teknik notlar ve sabit deney kayıtları `docs/` altındadır. Akademik raporlar ile çalıştırma sırasında oluşan `output/` dosyaları yerelde tutulur.
@@ -98,21 +109,30 @@ Toplam mesafe: 17.60 km
 
 ## Kullanım
 
+### Uçtan uca doğrulama (9. hafta)
+
+```powershell
+py -3 -m ayros.dogrula        # ortam, veri dosyaları, rapor sayıları, arayüz
+py -3 -m ayros.dogrula --tam  # + bütün birim testleri
+```
+
+Komut her kontrol için `[TAMAM]` veya `[HATA]` yazar ve sonunda kaç kontrolün geçtiğini özetler. Raporlarda geçen sayılar (örneğin 12 araçla 455 koli, köprü kapanınca S02'nin 67,79. dakikada varması, 8. haftadaki 455/440/520 koli) [docs/rapor_sayilari.json](docs/rapor_sayilari.json) dosyasında kaynaklarıyla birlikte tutulur ve uygulamadan yeniden hesaplanarak karşılaştırılır. Bir sayı bilerek değişirse hem raporu hem bu dosyayı güncelleyin. Sunum öncesi akış için [demo rehberi](docs/demo.md), ekip için [sunum notları](docs/sunum_notlari.md) hazırdır.
+
 ### Simülasyon arayüzü (8. hafta)
 
 ```powershell
-py -3.11 -m ayros.arayuz
+py -3 -m ayros.arayuz
 ```
 
-Tarayıcıda `http://127.0.0.1:8765/` açılır. Senaryo seçin, **Adım ilerlet** veya **Oynat** ile araçları izleyin; bir yola tıklayıp kapatarak araçların bulundukları düğümden yeniden rota hesaplamasını görün. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısmi teslimat ve koruma eşiği üst menüden açılır.
+Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş port kullanılır ve ekrana yazılır). Senaryo seçin, **Adım ilerlet** veya **Oynat** ile araçları izleyin; bir yola tıklayıp kapatarak araçların bulundukları düğümden yeniden rota hesaplamasını görün. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısmi teslimat ve koruma eşiği üst menüden açılır. Kısayollar: **Boşluk/→** adım, **P** oynat/duraklat, **S** sıfırla, **Esc** seçimi kaldır. **Durumu indir** düğmesi ekrandaki durumu JSON olarak kaydeder.
 
 ![Köprü kapanmasında S02 aracının eski ve yeni rotası](docs/arayuz_kopru.png)
 
 Kısmi teslimatı komut satırında denemek ve 8. hafta deneylerini üretmek için:
 
 ```powershell
-py -3.11 -m ayros.simulate --partial --protect-ratio 0.5
-py -3.11 scripts/run_week8_experiments.py
+py -3 -m ayros.simulate --partial --protect-ratio 0.5
+py -3 scripts/run_week8_experiments.py
 ```
 
 Bölgesel ağda teslim edilen koli kısmi teslimat kapalı/açık/korumalı koşullarda **455 / 440 / 520** olur; kısmi teslimat ilk yardımı hızlandırır ama filoyu öndeki görevlere harcayabilir. Koruma kuralının tek bölgede gereksiz açık yük bıraktığı karşı örnek de raporlanır. [Kurallar, deney tablosu ve sınırlar](docs/hafta8.md).
@@ -124,7 +144,7 @@ Bölgesel ağda teslim edilen koli kısmi teslimat kapalı/açık/korumalı koş
 Proje klasöründen çalıştırın:
 
 ```powershell
-py -3.11 scripts/run_simulation_examples.py
+py -3 scripts/run_simulation_examples.py
 ```
 
 `output/hafta7/simulasyon.svg` görselini tarayıcıda açın. Aynı klasörde her deneyin JSON olay günlüğü oluşur. Küçük örnekte normal teslimat **4 dakika**, kapanan yola alternatif rota ile teslimat **8 dakika** sürer. İki çıkış da kapanırsa araç **K'de bekler**; 100 koli teslim edilmiş sayılmaz.
@@ -140,7 +160,7 @@ Araçların kullandığı 85 yol tek tek kapatıldığında en büyük toplam ge
 Ana bölgesel senaryoyu tek başına çalıştırmak için:
 
 ```powershell
-py -3.11 -m ayros.simulate --json output/hafta7_bolgesel.json
+py -3 -m ayros.simulate --json output/hafta7_bolgesel.json
 ```
 
 Yol olayı olmayan bu koşulda **11 araç hedefine ulaşır**, **455 koli teslim edilir**, **2 sağlık ve 2 kurtarma ekibi ulaşır**; **475 koli** henüz atanmamıştır. Son varış **53,575 dakika** olur. Bunlar simülasyon sonuçlarıdır; gerçek saha teslimatı değildir. Sağlık/kurtarmada yalnız ekip varışı modellenir.
@@ -152,7 +172,7 @@ Bir adım sıradaki düğüme varışı işler; sabit bir dakika değildir. Yol 
 Başlangıçtaki araç görev planını üretmek için proje klasöründen çalıştırın:
 
 ```powershell
-py -3.11 -m ayros.dispatch --json output/hafta6_atama.json --svg output/hafta6_atama.svg --html output/hafta6_araclar.html
+py -3 -m ayros.dispatch --json output/hafta6_atama.json --svg output/hafta6_atama.svg --html output/hafta6_araclar.html
 ```
 
 `output/hafta6_araclar.html` dosyasını tarayıcıda açın. Bölge panelinden **A08** seçildiğinde üç bağımsız ihtiyaç görünür: 120 koli lojistik, bir sağlık ekibi ve bir kurtarma ekibi. Bölgenin rotalarını göster düğmesi yalnızca o bölgeye atanan araçları gösterir. Soldan araç seçimi tek rotayı gösterir; tüm görevler bütün rotaları geri getirir. Kareler çıkış merkezlerini, halkalar hedefleri, oklar gidiş yönünü gösterir. Bu ekran başlangıç planıdır; henüz hareketli simülasyon değildir.
@@ -168,9 +188,9 @@ Varsayılan `data/gorev_senaryosu_12_arac.json`, **12 araç ve 16 görev** içer
 Karar sırası: **görev aciliyeti → bölge ihtiyaç puanı → hedef/görev kimliği**. Uygun türde, boş, müsait, yeterli kapasiteli ve erişebilir araçlar arasından en kısa süreli olan seçilir; eşit sürede araç kimliği kullanılır. Lojistik birimi standart kolidir. Sağlık/kurtarma araçları bir ekip görevini taşır; hasta tahliyesi veya kurtarma başarısı hesaplanmaz. Aciliyet ve miktarlar sentetik senaryo girdileridir; yaralı sayısından otomatik türetilmez.
 
 ```powershell
-py -3.11 -m ayros.dispatch --algorithm dijkstra
-py -3.11 -m ayros.dispatch --fleet data/arac_senaryosu.json
-py -3.11 -m ayros.dispatch --help
+py -3 -m ayros.dispatch --algorithm dijkstra
+py -3 -m ayros.dispatch --fleet data/arac_senaryosu.json
+py -3 -m ayros.dispatch --help
 ```
 
 İkinci komut eski, yalnızca koli içeren sürüm 1 senaryosunu çalıştırır (5 atama, 340 koli). Yeni sürüm 2 şeması ve kısıtlar [araç atama yönteminde](docs/arac_atama.md) açıklanır. `--scenario`, `--fleet`, `--priority-policy`, `--damage-factor` girdileri değiştirir. Çıktıların girdiler üzerine yazılması engellenir. Çıkış kodları: başarılı değerlendirme **0**, veri/dosya hatası **1**, hatalı komut **2**. Bazı görevlerin atanamaması tamamlanan değerlendirmenin hatası değildir.
@@ -180,7 +200,7 @@ Yöntem tek turluk açgözlü atamadır; global filo optimumunu veya en fazla g�
 ### İhtiyaç öncelikleri
 
 ```powershell
-py -3.11 -m ayros data/bolgesel_ag.json --start H0 --prioritize --priority-svg output/oncelik.svg --priority-json output/oncelik.json
+py -3 -m ayros data/bolgesel_ag.json --start H0 --prioritize --priority-svg output/oncelik.svg --priority-json output/oncelik.json
 ```
 
 ![Bölgesel ağdaki ihtiyaç puanları ve merkezden erişim](docs/oncelik_siralamasi.svg)
@@ -194,8 +214,8 @@ Ağırlıklar ve 100/500 referansları eğitim amaçlı başlangıç varsayımla
 `data/oncelik_politikasi.json` dosyasının bir kopyasını düzenleyip `--priority-policy DOSYA` ile kullanabilirsiniz. Ağırlıklar 0–1 aralığında ve toplamları 1; referanslar pozitif tam sayı olmalıdır. Sabit referanslar sayesinde başka bir hedefin eklenmesi mevcut puanları değiştirmez. Referansı aşan katkılar doyurulur, ham sayılar JSON'da korunur. Eşit puanda aciliyet, yaralı ve afetzede sayıları azalan, son eşitlikte kimlik artan sırada değerlendirilir. Sıralama yuvarlanmamış puanlarla yapılır.
 
 ```powershell
-py -3.11 -m ayros data/bolgesel_ag.json --start H1 --prioritize --algorithm astar --priority-policy data/oncelik_politikasi.json
-py -3.11 scripts/analyze_priorities.py
+py -3 -m ayros data/bolgesel_ag.json --start H1 --prioritize --algorithm astar --priority-policy data/oncelik_politikasi.json
+py -3 scripts/analyze_priorities.py
 ```
 
 Deney iki ağda üç politika, her merkez, iki hasar katsayısı ve iki algoritmayla **60 değerlendirme ve 576 hedef kaydı** üretir. Aynı politikada merkez, yol maliyeti ve algoritma değişse de ihtiyaç sırası korunur. Etkilenen kişi sayısına daha yüksek ağırlık veren örnekte bölgesel ağın ilk hedefi A11 olur. Ayrıntılar: [Önceliklendirme yöntemi](docs/onceliklendirme.md).
@@ -205,9 +225,9 @@ Deney iki ağda üç politika, her merkez, iki hasar katsayısı ve iki algoritm
 Algoritmayı seçin veya aynı sorguda ikisini karşılaştırın:
 
 ```powershell
-py -3.11 -m ayros --start H0 --target A5 --algorithm dijkstra
-py -3.11 -m ayros --start H0 --target A5 --algorithm astar
-py -3.11 -m ayros --start H0 --target A5 --compare --repeats 50
+py -3 -m ayros --start H0 --target A5 --algorithm dijkstra
+py -3 -m ayros --start H0 --target A5 --algorithm astar
+py -3 -m ayros --start H0 --target A5 --compare --repeats 50
 ```
 
 Algoritma belirtilmezse Dijkstra kullanılır. `--compare` iki algoritmayı çalıştırır; bu seçenek `--algorithm` ve `--svg` ile birlikte kullanılmaz. `--repeats` yalnızca karşılaştırma için geçerlidir ve 1–1000 arasında seçilir; varsayılanı 30'dur.
@@ -215,16 +235,16 @@ Algoritma belirtilmezse Dijkstra kullanılır. `--compare` iki algoritmayı çal
 Seçilen merkezden bütün afet noktalarını sorgulayın:
 
 ```powershell
-py -3.11 -m ayros --start H0 --all-targets
-py -3.11 -m ayros --start H1 --all-targets
-py -3.11 -m ayros --start H0 --all-targets --algorithm astar
-py -3.11 -m ayros --start H0 --all-targets --compare --repeats 50
+py -3 -m ayros --start H0 --all-targets
+py -3 -m ayros --start H1 --all-targets
+py -3 -m ayros --start H0 --all-targets --algorithm astar
+py -3 -m ayros --start H0 --all-targets --compare --repeats 50
 ```
 
 Hasarın ek süre etkisini kaldırarak rota seçimini karşılaştırın:
 
 ```powershell
-py -3.11 -m ayros --start H0 --target A5 --damage-factor 1 --svg output/hasar_1.svg
+py -3 -m ayros --start H0 --target A5 --damage-factor 1 --svg output/hasar_1.svg
 ```
 
 Bu sorgu farklı bir rota üzerinden **28,90 dakika** ve **15,18 km** verir. [Karşılaştırma görseli](docs/hafta3_hasar_1.svg) depoda hazır bulunur. Katsayının 1 olması kapalı yolları açmaz.
@@ -232,8 +252,8 @@ Bu sorgu farklı bir rota üzerinden **28,90 dakika** ve **15,18 km** verir. [Ka
 Kendi JSON senaryonuzu veya küçük doğrulama örneğini çalıştırın:
 
 ```powershell
-py -3.11 -m ayros data/hafta3_ornek.json --start S --target T
-py -3.11 -m ayros --help
+py -3 -m ayros data/hafta3_ornek.json --start S --target T
+py -3 -m ayros --help
 ```
 
 `--all-targets`, her hedef için ayrı sonuç üretir; ziyaret sırası veya araç ataması yapmaz. SVG üretimi için tek bir hedef seçilmelidir. Ulaşılamayan hedefte “Rota bulunamadı” mesajı verilir. Çıkış kodları: başarı **0**, veri/dosya hatası **1**, komut kullanımı hatası **2**, tek hedefe ulaşılamaması **3**. Toplu sorgu tamamlandığında bazı hedefler erişilemez olsa da çıkış kodu **0** olur.
@@ -245,7 +265,7 @@ py -3.11 -m ayros --help
 İkinci senaryo **180 düğüm, 348 yol, 3 merkez ve 12 afet noktası** içerir. Önceki 40 düğümlü ağ varsayılan olarak korunur. Büyük ağı karşılaştırmak ve iki aramanın incelediği düğümleri görmek için:
 
 ```powershell
-py -3.11 -m ayros data/bolgesel_ag.json --start H0 --target A11 --compare --repeats 50 --search-svg output/arama.svg
+py -3 -m ayros data/bolgesel_ag.json --start H0 --target A11 --compare --repeats 50 --search-svg output/arama.svg
 ```
 
 `output/arama.svg` dosyasını tarayıcıda açın. Sarı halkalar **maliyeti kesinleştirilen** düğümleri, mavi çizgi bulunan rotayı gösterir. Düğüm üzerine gelince sıra numarası okunur. Bu kayıtlar süre deneyinden ayrı iki sorguda alınır; `--search-svg` yalnızca `--compare` ve tek hedefle kullanılır. Erişilemeyen hedefin arama görseli de üretilebilir.
@@ -280,7 +300,7 @@ Koordinatlar yerel düzlemdedir; gerçek enlem/boylam değildir. Ağ, hızlar ve
 Senaryoyu aynı verilerle yeniden üretmek için:
 
 ```powershell
-py -3.11 scripts/generate_week3_scenario.py
+py -3 scripts/generate_week3_scenario.py
 ```
 
 ## Algoritmalar ve karşılaştırma
@@ -294,7 +314,7 @@ A* tahmini `h(n) = alpha × Öklid(n, hedef)` biçimindedir. `alpha`, geçilebil
 İki merkez × altı hedef × iki hasar katsayısı deneyini yeniden çalıştırın:
 
 ```powershell
-py -3.11 scripts/compare_algorithms.py --repeats 50
+py -3 scripts/compare_algorithms.py --repeats 50
 ```
 
 `output/algorithm_comparison.json`, 24 sorgunun rotalarını, düğüm sayılarını, ham süre örneklerini ve medyanlarını içerir. Python/platform bilgisi, UTC ölçüm zamanı ve senaryonun SHA-256 özeti de kaydedilir. Bu üretilen dosya Git'e eklenmez.
@@ -302,7 +322,7 @@ py -3.11 scripts/compare_algorithms.py --repeats 50
 Birden fazla ağı aynı deneyde çalıştırmak için `--scenario` tekrar edilebilir:
 
 ```powershell
-py -3.11 scripts/compare_algorithms.py --scenario data/hafta3_genis_ag.json --scenario data/bolgesel_ag.json --repeats 50 --output output/ag_karsilastirma.json
+py -3 scripts/compare_algorithms.py --scenario data/hafta3_genis_ag.json --scenario data/bolgesel_ag.json --repeats 50 --output output/ag_karsilastirma.json
 ```
 
 Bu komut **96 sorgu** üretir: ilk ağda 24, bölgesel ağda 72. JSON sürüm 2'de `scenarios` her ağın kimliğini, boyutunu ve SHA-256 özetini tutar; her sonuç kendi `scenario` alanını taşır. Tek ağda eski üst düzey `scenario` ve `scenario_sha256` alanları da korunur.
@@ -324,16 +344,18 @@ tests/       Veri modeli, rota doğruluğu, geometri ve CLI testleri
 ## Testler
 
 ```powershell
-py -3.11 -m unittest discover -s tests -v
+py -3 -m unittest discover -s tests -v
 ```
 
-**176 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
+**185 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
 
 Araç ataması için 35 yeni test; hizmet türü, görev aciliyeti, bağımsız bölge ihtiyaçları, koli/ekip birimleri, eski şema uyumluluğu, kapasite, müsaitlik, tek görev, eşitlik, erişim gerekçeleri, A*/Dijkstra uyumu, JSON/SVG eşleşmesi, girdi koruması ve açgözlü yöntemin karşı örneğini kapsar.
 
 Simülasyon için 27 yeni test; zamanlı hareket, kapanmada yeniden rota, yol açılamadığında bekleme, yeniden açılma, tek seferlik teslimat, miktar korunumu, veri sırası, hata sonrası durumun korunması, tekrarlanabilir JSON üretimi, bölgesel ağda köprü kapanması/hasarı/izolasyonu ve yayımlanan deney kayıtlarının yeniden üretimle eşleşmesini ve Türkçe karakter desteklemeyen konsollarda (ör. İngilizce Windows) komut satırının çökmemesini ve yol kritikliği sıralamasını kapsar.
 
 8. hafta için 24 yeni test; kısmi teslimat kuralları, büyük araç koruması ve karşı örneği, kısmi teslimattan sonra yol kapanması/izolasyonu, miktar korunumu, araç başına tek sefer, arayüz oturumunun komut satırı motoruyla aynı sonucu vermesi, HTTP uç noktaları ve hata mesajları ile yayımlanan 8. hafta deney kayıtlarının yeniden üretimini kapsar.
+
+9. hafta için 9 yeni test; doğrulama komutunun bütün kontrolleri geçmesi, rapor sayılarının uygulamadan aynen çıkması, yanlış sayının beklenen/bulunan değerle raporlanması, tanınmayan veya bozuk veri dosyası mesajları, dolu port mesajı ve sıradaki boş porta geçiş ile Windows başlatıcılarını kapsar.
 
 Testler her gönderimde [GitHub Actions](.github/workflows/testler.yml) ile Windows ve Linux üzerinde, Python 3.11 ve 3.13 ile otomatik çalışır.
 
@@ -350,7 +372,8 @@ Hesaplama süresi maliyet hazırlama, arama ve rota kurmayı içerir; dosya okum
 - [x] Düğüm adımlı hareket, yol olayından sonra yeniden rota ve teslimat takibi
 - [x] Simülasyonun yerel harita arayüzüne bağlanması
 - [x] Kontrollü kısmi teslimat ve yakın küçük / uzak büyük araç deneyleri
-- [ ] Uçtan uca final doğrulaması ve sunum
+- [x] Uçtan uca doğrulama komutu, tek tıkla başlatma ve demo rehberi
+- [ ] Final raporu ve ekip sunumu
 
 9. hafta final teslimine yönelik kabul ölçütleri: [Kalan haftaların planı](docs/yol_haritasi.md).
 

@@ -7,7 +7,7 @@
 Proje kökünde Python 3.11 veya daha yeni bir sürümle:
 
 ```powershell
-py -3.11 scripts/run_simulation_examples.py
+py -3 scripts/run_simulation_examples.py
 ```
 
 Bu komut `output/hafta7/` içinde küçük ağdaki üç koşulun, bölgesel ağın ve bölgesel ağdaki üç köprü olayının ayrı JSON kayıtlarını, kısa sonuç özetini, `simulasyon.svg` ve `bolgesel_kopru.svg` görsellerini üretir. SVG tarayıcıda açılır. Canlı animasyon değildir; motorun gerçek kontrol noktalarından üretilmiş üç açıklayıcı durum görüntüsüdür.
@@ -28,13 +28,13 @@ Tekrarlanabilir özet: [Deney sonuçları](deneyler/hafta7_sonuclar.json). Küç
 Varsayılan bölgesel ağ:
 
 ```powershell
-py -3.11 -m ayros.simulate --json output/hafta7_bolgesel.json
+py -3 -m ayros.simulate --json output/hafta7_bolgesel.json
 ```
 
 Kapanma örneği:
 
 ```powershell
-py -3.11 -m ayros.simulate --scenario data/hafta7_mikro_ag.json --fleet data/hafta7_mikro_arac.json --events data/hafta7_yol_kapanmasi.json --json output/hafta7_kapanma.json
+py -3 -m ayros.simulate --scenario data/hafta7_mikro_ag.json --fleet data/hafta7_mikro_arac.json --events data/hafta7_yol_kapanmasi.json --json output/hafta7_kapanma.json
 ```
 
 `--steps 1` ile ilk varış adımında durulur. Bu adıma bağlı yol olayı varsa durmadan önce uygulanır. `--algorithm dijkstra` alternatif rota algoritmasını, `--damage-factor 2` hasarlı yol katsayısını seçer. Normal koşul için `--events` kaldırılır; izolasyon için `data/hafta7_yol_izolasyon.json` kullanılır.
@@ -59,7 +59,7 @@ Küçük ağdaki kurallar büyük ağda da sınandı. Bölgesel ağda nehri geç
 Tek koşulu çalıştırmak için:
 
 ```powershell
-py -3.11 -m ayros.simulate --events data/hafta7_bolgesel_kopru_kapanmasi.json --json output/hafta7_kopru.json
+py -3 -m ayros.simulate --events data/hafta7_bolgesel_kopru_kapanmasi.json --json output/hafta7_kopru.json
 ```
 
 ## Yol kritikliği: hangi yol kapanırsa yardım en çok gecikir?
@@ -67,7 +67,7 @@ py -3.11 -m ayros.simulate --events data/hafta7_bolgesel_kopru_kapanmasi.json --
 Köprü deneyi tek bir yolu inceler. Karar verici için asıl soru, hasar tespiti ve onarımda hangi yolun önce ele alınması gerektiğidir. Bunun için başlangıç planındaki araçların kullandığı **85 yolun her biri**, araçlar merkezden çıkmadan önce tek başına kapatıldı ve simülasyon sonuna kadar yürütüldü. Olay yokken elde edilen varış zamanlarıyla karşılaştırılarak her yol için toplam gecikme, en büyük gecikme ve etkilenen araçlar hesaplandı.
 
 ```powershell
-py -3.11 scripts/analyze_road_criticality.py
+py -3 scripts/analyze_road_criticality.py
 ```
 
 | Sıra | Yol | Tür | Toplam gecikme | Etkilenen araçlar |

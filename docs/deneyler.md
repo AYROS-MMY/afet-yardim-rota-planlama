@@ -13,7 +13,7 @@
 Üretici sabit `20261026` tohumu kullanır. Noktalar iki yakaya düzensiz yerleştirilir; en az 0,7 km aralık bırakılır. Her yakada önce bağlı bir yol omurgası, sonra kısa yerel bağlantılar kurulur. Ortak kavşak dışındaki yol kesişimleri engellenir. Kapalı yan yollar omurgayı koparmaz; A12 kontrollü erişilemez örnektir. Koordinatlar km, yol maliyetleri dakikadır. Hız varsayımları ana/ikincil/yerel/köprü için 40/30/20/25 km/saattir. Bu sentetik üretim yöntemi gerçek şehirlerin dağılımını temsil etme iddiası taşımaz.
 
 ```powershell
-py -3.11 scripts/generate_regional_scenario.py
+py -3 scripts/generate_regional_scenario.py
 ```
 
 Sabit tohum ve değişmeyen üretici aynı JSON'u verir. Gelecekte değişiklik denemeleri için dosyanın bir kopyasını kullanın; referans senaryoyu değiştirmeyin. Yeni bir sürüm gerekiyorsa ayrı adla saklayın. Deney dosyası SHA-256 özetiyle kullanılan veriyi tanımlar.
@@ -23,7 +23,7 @@ Sabit tohum ve değişmeyen üretici aynı JSON'u verir. Gelecekte değişiklik 
 40 düğümlü ağ: 2 merkez × 6 hedef × 2 hasar katsayısı = 24 sorgu. Bölgesel ağ: 3 merkez × 12 hedef × 2 katsayı = 72 sorgu. Yalnızca olumlu örnekleri seçmek yerine tüm merkez/hedef çiftleri ölçülür. Her algoritma 2 ısınma ve 50 ölçümle, dönüşümlü sırayla çalıştırılır.
 
 ```powershell
-py -3.11 scripts/compare_algorithms.py --scenario data/hafta3_genis_ag.json --scenario data/bolgesel_ag.json --repeats 50 --output output/ag_karsilastirma.json
+py -3 scripts/compare_algorithms.py --scenario data/hafta3_genis_ag.json --scenario data/bolgesel_ag.json --repeats 50 --output output/ag_karsilastirma.json
 ```
 
 Her sorgunun medyanı ayrı hesaplanır. Ağ özeti bu medyanların aritmetik ortalamasıdır; birleşik medyan veya güven aralığı değildir. Maliyet hazırlama, A* tahmini, arama ve rota kurma süreye dahildir. JSON okuma, çıktı, arama kayıtları ve SVG çizimi hariçtir. Aynı maliyetli farklı düğüm dizileri geçerlidir. İki ağın topolojileri farklı olduğundan sonuçlar yalnızca düğüm sayısının etkisi olarak yorumlanamaz.
@@ -33,7 +33,7 @@ Yerel 50 tekrarlı deneyde 96 sorgunun tamamında erişim ve optimum maliyet son
 ## Arama kayıtlarını okuma
 
 ```powershell
-py -3.11 -m ayros data/bolgesel_ag.json --start H0 --target A11 --compare --repeats 50 --search-svg output/arama.svg
+py -3 -m ayros data/bolgesel_ag.json --start H0 --target A11 --compare --repeats 50 --search-svg output/arama.svg
 ```
 
 Sarı halkalar kuyruktan alınıp maliyeti kesinleştirilen benzersiz düğümlerdir. Kuyruğa eklenen her düğüm sarı olmak zorunda değildir. Başlangıç ve erişilen hedef sayıya dahildir. Düğümün üzerine gelince sıra numarası okunur. Mavi çizgi nihai rotadır. İki panel aynı ağ ve ölçeği kullanır. Görsel animasyon değildir. API'de `record_search=True` ile `settled_order` alınabilir; varsayılan boş kayıttır. Karşılaştırma komutu görsel kayıtlarını zamanlanan deneylerden sonra ayrı aramalarla üretir.

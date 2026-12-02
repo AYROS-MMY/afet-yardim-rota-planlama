@@ -5,7 +5,7 @@ Bu hafta üç iş tamamlandı: lojistikte kontrollü kısmi teslimat, büyük ar
 ## Yerel arayüz
 
 ```powershell
-py -3.11 -m ayros.arayuz
+py -3 -m ayros.arayuz
 ```
 
 Komut `http://127.0.0.1:8765/` adresini tarayıcıda açar (`--no-browser` ile açmaz, `--port` ile başka port seçilir). Ek paket gerekmez. Sunucu yalnız bu bilgisayardan erişilebilir.
@@ -32,9 +32,9 @@ Hazır senaryolar: normal teslimat, köprü kapanması, tüm köprüler kapalı 
 ## Kontrollü kısmi teslimat
 
 ```powershell
-py -3.11 -m ayros.simulate --partial
-py -3.11 -m ayros.simulate --partial --protect-ratio 0.5
-py -3.11 -m ayros.dispatch --partial
+py -3 -m ayros.simulate --partial
+py -3 -m ayros.simulate --partial --protect-ratio 0.5
+py -3 -m ayros.dispatch --partial
 ```
 
 Kurallar (yalnız lojistik; sağlık ve kurtarma ekipleri bölünmez):
@@ -50,7 +50,7 @@ Kurallar (yalnız lojistik; sağlık ve kurtarma ekipleri bölünmez):
 ## Deneyler
 
 ```powershell
-py -3.11 scripts/run_week8_experiments.py
+py -3 scripts/run_week8_experiments.py
 ```
 
 Aynı senaryo, görev sırası, A* rota ve hasar katsayısı 2 kullanılır; yalnız kısmi teslimat politikası değişir. Kayıt: [hafta8_sonuclar.json](deneyler/hafta8_sonuclar.json).
