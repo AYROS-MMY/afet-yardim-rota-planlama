@@ -9,6 +9,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .assignment import PartialPolicy, load_dispatch
+from . import afet
 from .deprem import Earthquake, earthquake_changes
 from .model import NodeType, ValidationError
 from .routing import CostModel
@@ -32,9 +33,61 @@ class Preset:
     partial: bool = False
     protect_ratio: float = 0.0
     method: str = 'greedy'
+    hazards: tuple = ()          # ((adım, tür, parametreler), ...): adımdan sonra uygulanacak afetler
+    group: str = 'Bölgesel ağ (rapor senaryoları)'
 
+
+EGITIM, EGITIM_FILO = 'data/egitim_kasaba.json', 'data/egitim_kasaba_filo.json'
+SEHIR, SEHIR_FILO = 'data/sehir_izgara.json', 'data/sehir_izgara_filo.json'
+DAG, DAG_FILO = 'data/dag_koyleri.json', 'data/dag_koyleri_filo.json'
+DELTA, DELTA_FILO = 'data/nehir_deltasi.json', 'data/nehir_deltasi_filo.json'
+START, NEW, REPORT, LAB = 'Başlangıç', 'Farklı haritalar ve afetler', 'Bölgesel ağ (rapor senaryoları)', 'Deney ağları (küçük)'
 
 PRESETS = {
+    'egitim': Preset(
+        'Yeşilköy: ilk adım (önerilen)',
+        'Küçük, adlandırılmış bir kasaba. Depodan çıkan araçlar okul, pazar yeri, sanayi ve yamaç mahallesine '
+        'yardım götürür. Sistemi tanımak için buradan başlayın.',
+        EGITIM, EGITIM_FILO, group=START),
+    'egitim_kopru': Preset(
+        'Yeşilköy: eski köprü yıkılıyor',
+        'İlk varıştan sonra derenin üzerindeki eski köprü kapanır. Pazar yerine giden araç yeni köprüden dolaşır.',
+        EGITIM, EGITIM_FILO, 'data/egitim_kopru_yikiliyor.json', group=START),
+    'egitim_yangin': Preset(
+        'Yeşilköy: çarşıda yangın',
+        'İkinci varıştan sonra çarşı kavşağında yangın çıkar ve dakikalar içinde büyür; yanan yollar kapanır, '
+        'çevresi hasar görür. Araçlar yangının etrafından dolaşır; tam ortada kalan sağlık aracı mahsur kalır.',
+        EGITIM, EGITIM_FILO, hazards=((2, 'yangin', {'x_km': 7.0, 'y_km': 3.4, 'growth_km_per_min': 0.08,
+                                                      'max_radius_km': 1.6}),), group=START),
+    'sehir': Preset(
+        'Izgara şehir merkezi',
+        'Düzenli sokaklar, iki bulvar. Bazı sokaklar baştan hasarlı (süre ×2). Bir araç müsait değil.',
+        SEHIR, SEHIR_FILO, group=NEW),
+    'sehir_yangin': Preset(
+        'Şehirde yayılan yangın',
+        'İlk varıştan sonra şehir merkezinde yangın başlar ve büyür. Izgarada çok alternatif yol olduğu için '
+        'araçlar çoğunlukla küçük gecikmelerle hedefe ulaşır.',
+        SEHIR, SEHIR_FILO, hazards=((1, 'yangin', {'x_km': 4.2, 'y_km': 4.2, 'growth_km_per_min': 0.1,
+                                                    'max_radius_km': 2.6}),), group=NEW),
+    'dag': Preset(
+        'Dağ köyleri',
+        'Kıvrımlı, dar dağ yolları ve az alternatif. Araç sayısı ve kapasitesi kısıtlı: bazı köylere ilk turda '
+        'araç verilemez.',
+        DAG, DAG_FILO, group=NEW),
+    'dag_heyelan': Preset(
+        'Dağ köyleri: heyelan',
+        'İlk varıştan sonra Geçit ile Çamlıca köyü arasındaki yolda heyelan olur. Köye giden araç ormandan '
+        'dolaşan uzun yola sapar.',
+        DAG, DAG_FILO, hazards=((1, 'heyelan', {'x_km': 3.5, 'y_km': 4.9, 'radius_km': 0.4}),), group=NEW),
+    'delta': Preset(
+        'Nehir deltası',
+        'Geniş bir nehrin iki yakası; iki köprü ve bir feribot iskelesi. İki depo, iki yakada.',
+        DELTA, DELTA_FILO, group=NEW),
+    'delta_sel': Preset(
+        'Nehir deltası: taşkın',
+        'İlk varıştan sonra nehir taşar (su seviyesi %80): bütün köprüler ve kıyıya yakın yollar kapanır, '
+        'biraz daha uzaktakiler hasar görür. Araçlar sudan uzak yollardan dolaşır; teslimat gecikir.',
+        DELTA, DELTA_FILO, hazards=((1, 'sel', {'level': 0.8}),), group=NEW),
     'normal': Preset(
         'Normal teslimat (12 araç)',
         'Yol olayı yok. 11 görev atanır; V05 müsait değildir, A12 hiçbir merkezden erişilemez.',
@@ -62,15 +115,15 @@ PRESETS = {
     'mikro_yakin_uzak': Preset(
         'Mikro: yakın 80 / uzak 120 kapasite',
         'A noktasına 100 koli. Kısmi teslimat açıkken yakın araç 80 koliyi 2. dakikada, uzak araç kalan 20 koliyi 10. dakikada getirir.',
-        MICRO, 'data/hafta8_tek_bolge.json', partial=True),
+        MICRO, 'data/hafta8_tek_bolge.json', partial=True, group=LAB),
     'mikro_iki_bolge': Preset(
         'Mikro: iki bölge aynı büyük aracı ister',
         'A (100 koli) ve B (110 koli). Koruma açıkken büyük araç B için saklanır.',
-        MICRO, 'data/hafta8_iki_bolge.json', partial=True, protect_ratio=0.5),
+        MICRO, 'data/hafta8_iki_bolge.json', partial=True, protect_ratio=0.5, group=LAB),
     'mikro_kismi_izolasyon': Preset(
         'Mikro: kısmi teslimattan sonra uzak aracın yolu kesilir',
         'İlk varış adımından sonra R3 ve R5 kapanır. Kısmi teslimat açıkken 80 koli teslim edilir, uzak araç 20 koliyle K’de bekler.',
-        MICRO, 'data/hafta8_tek_bolge.json', 'data/hafta8_kismi_sonra_izolasyon.json', partial=True),
+        MICRO, 'data/hafta8_tek_bolge.json', 'data/hafta8_kismi_sonra_izolasyon.json', partial=True, group=LAB),
 }
 
 STATUS_LABELS = {
@@ -82,7 +135,7 @@ STATUS_LABELS = {
 class SimulationSession:
     """Arayüzün tek durum kaynağı. Her yanıt motorun snapshot() çıktısıdır."""
 
-    def __init__(self, preset: str = 'normal', *, partial: bool | None = None,
+    def __init__(self, preset: str = 'egitim', *, partial: bool | None = None,
                  protect_ratio: float | None = None, method: str | None = None, algorithm: str = 'astar',
                  root: Path = ROOT):
         if preset not in PRESETS:
@@ -106,6 +159,11 @@ class SimulationSession:
                                      cost_model=CostModel(), partial=self.partial, method=self.method)
         self.history = []      # (dakika, değişiklikler, kaynak): karşılaştırmada aynen tekrarlanır
         self.earthquakes = []
+        self.hazards = []      # arayüzde çizilecek bütün afetler (deprem dahil)
+        self._fires = []       # (Fire, başlangıç dakikası, kayıt): her adımda büyür
+        self.pending_hazards = {}
+        for step, kind, params in self.preset.hazards:
+            self.pending_hazards.setdefault(step, []).append((kind, dict(params)))
         self.pending = load_events(self.root / self.preset.events, self.scenario.graph) if self.preset.events else {}
         self.scheduled = {step: dict(changes) for step, changes in self.pending.items()}
         self._apply_due_events()
@@ -122,6 +180,47 @@ class SimulationSession:
         state = self.simulation.snapshot()
         if state['step'] in self.pending:
             state = self._change(self.pending.pop(state['step']), 'zamanlanmış olay')
+        for kind, params in self.pending_hazards.pop(state['step'], []):
+            state = self.apply_hazard(kind, params)
+        return self._grow_fires()
+
+    def _grow_fires(self) -> dict:
+        state = self.simulation.snapshot()
+        for fire, started, record in self._fires:
+            elapsed = state['time_min'] - started
+            occupied = {v['edge_id'] for v in state['vehicles'] if v['edge_id']}
+            changes = afet.fire_changes(self.simulation.graph, fire, elapsed, skip=occupied)
+            record['radius_km'] = round(fire.radius(elapsed), 3)
+            record['active'] = record['radius_km'] < fire.max_radius_km
+            if changes:
+                state = self._change(changes, 'yangın')
+                record['closed'] += sum(v == 'closed' for v in changes.values())
+                record['damaged'] += sum(v == 'damaged' for v in changes.values())
+        return state
+
+    def apply_hazard(self, kind: str, params: dict) -> dict:
+        """Afeti şimdiki ana uygula (deprem, yangın, sel, heyelan). Üzerinde araç olan yollar korunur."""
+        if kind == 'deprem':
+            quake = afet.build('deprem', params)
+            return self.apply_earthquake(quake.x_km, quake.y_km, quake.radius_km, quake.severity, params.get('seed'))
+        hazard = afet.build(kind, params)
+        state = self.simulation.snapshot()
+        occupied = {v['edge_id'] for v in state['vehicles'] if v['edge_id']}
+        changes = afet.changes_for(kind, hazard, self.simulation.graph, self.scenario.river, 0.0, occupied)
+        record = {'kind': kind, 'label': afet.LABELS[kind], 'time_min': state['time_min'],
+                  'closed': sum(v == 'closed' for v in changes.values()),
+                  'damaged': sum(v == 'damaged' for v in changes.values()), 'protected_roads': len(occupied)}
+        if kind == 'yangin':
+            record.update(x_km=hazard.x_km, y_km=hazard.y_km, radius_km=hazard.start_radius_km,
+                          max_radius_km=hazard.max_radius_km, active=True)
+            self._fires.append((hazard, state['time_min'], record))
+        elif kind == 'heyelan':
+            record.update(x_km=hazard.x_km, y_km=hazard.y_km, radius_km=hazard.radius_km)
+        else:
+            record.update(level=hazard.level)
+        if changes:
+            state = self._change(changes, afet.LABELS[kind].lower())
+        self.hazards.append(record)
         return state
 
     def step(self) -> dict:
@@ -147,37 +246,59 @@ class SimulationSession:
         changes = earthquake_changes(self.simulation.graph, quake, skip=occupied)
         if changes:
             state = self._change(changes, 'deprem')
-        self.earthquakes.append({'x_km': x_km, 'y_km': y_km, 'radius_km': radius_km, 'severity': severity,
-                                 'seed': quake.seed, 'time_min': state['time_min'],
-                                 'closed': sum(v == 'closed' for v in changes.values()),
-                                 'damaged': sum(v == 'damaged' for v in changes.values()),
-                                 'protected_roads': len(occupied)})
+        record = {'x_km': x_km, 'y_km': y_km, 'radius_km': radius_km, 'severity': severity,
+                  'seed': quake.seed, 'time_min': state['time_min'],
+                  'closed': sum(v == 'closed' for v in changes.values()),
+                  'damaged': sum(v == 'damaged' for v in changes.values()),
+                  'protected_roads': len(occupied)}
+        self.earthquakes.append(record)
+        self.hazards.append({'kind': 'deprem', 'label': 'Deprem', **record})
         return state
 
     def compare(self) -> list[dict]:
         """Aynı yol olayları (aynı dakikalarda) ile dört atama politikasını sonuna kadar çalıştır."""
-        policies = [('acgozlu', 'Açgözlü', 'greedy', PartialPolicy()),
-                    ('optimal', 'Optimal eşleştirme', 'optimal', PartialPolicy()),
-                    ('kismi', 'Kısmi teslimat', 'greedy', PartialPolicy(True)),
-                    ('kismi_koruma', 'Kısmi + koruma 0,5', 'greedy', PartialPolicy(True, 0.5))]
+        policies = [('acgozlu', 'Önce en acil (açgözlü)', 'greedy', PartialPolicy()),
+                    ('optimal', 'En çok yardım (optimal)', 'optimal', PartialPolicy()),
+                    ('kismi', 'Yükü böl (kısmi teslimat)', 'greedy', PartialPolicy(True)),
+                    ('kismi_koruma', 'Yükü böl + büyük aracı sakla (%50)', 'greedy', PartialPolicy(True, 0.5))]
+        # Yangınlar kayıttan değil doğrudan modellenir (her adımda aynı kurala göre büyür); henüz
+        # gerçekleşmemiş zamanlanmış olaylar ve afetler de her yöntemde aynı adımdan sonra uygulanır.
+        fires = [(fire, started) for fire, started, _ in self._fires]
+        replay = [h for h in self.history if h[2] != 'yangın']
         rows = []
         for key, label, method, partial in policies:
             sim = Simulation(self.scenario.graph, self.fleet, algorithm=self.algorithm, cost_model=CostModel(),
                              partial=partial, method=method)
-            queue = list(self.history)
+            queue, run_fires = list(replay), list(fires)
+            pending = dict(self.pending)
+            pending_hz = {step: list(items) for step, items in self.pending_hazards.items()}
             skipped = 0
+
+            def apply(changes, state):
+                nonlocal skipped
+                occupied = {v['edge_id'] for v in state['vehicles'] if v['edge_id']}
+                usable = {k: v for k, v in changes.items() if k not in occupied}
+                skipped += len(changes) - len(usable)
+                return sim.change_roads(usable) if usable else state
+
             state = sim.snapshot()
             for _ in range(100000):
+                if state['step'] in pending:
+                    state = apply(pending.pop(state['step']), state)
+                for kind, params in pending_hz.pop(state['step'], []):
+                    hazard = afet.build(kind, params)
+                    if kind == 'yangin':
+                        run_fires.append((hazard, state['time_min']))
+                    else:
+                        state = apply(afet.changes_for(kind, hazard, sim.graph, self.scenario.river), state)
                 while queue and queue[0][0] <= state['time_min'] + 1e-9:
-                    _, changes, _ = queue.pop(0)
-                    occupied = {v['edge_id'] for v in state['vehicles'] if v['edge_id']}
-                    usable = {k: v for k, v in changes.items() if k not in occupied}
-                    skipped += len(changes) - len(usable)
-                    if usable:
-                        state = sim.change_roads(usable)
-                if not state['can_advance'] and not queue:
-                    break
+                    state = apply(queue.pop(0)[1], state)
+                for fire, started in run_fires:
+                    if state['time_min'] >= started - 1e-9:
+                        state = apply(afet.fire_changes(sim.graph, fire, state['time_min'] - started), state)
                 if not state['can_advance']:
+                    if not queue:
+                        break
                     queue.pop(0)  # Simülasyon bitti; kalan olaylar sonucu değiştirmez.
                     continue
                 state = sim.step()
@@ -204,6 +325,9 @@ class SimulationSession:
                 'scheduled_events': [{'after_step': s, 'changes': c, 'applied': s not in self.pending}
                                      for s, c in sorted(self.scheduled.items())],
                 'earthquakes': self.earthquakes,
+                'hazards': self.hazards,
+                'change_log': [{'time_min': t, 'source': src, 'count': len(c)} for t, c, src in self.history],
+                'river': bool(self.scenario.river),
                 'snapshot': self.simulation.snapshot()}
 
     def map_data(self) -> dict:
@@ -227,9 +351,12 @@ class SimulationSession:
 
 
 def _tags(preset: Preset) -> list[str]:
-    tags = ['Küçük ağ' if preset.scenario == MICRO else 'Bölgesel ağ']
+    names = {MICRO: 'Küçük ağ', REGIONAL: 'Bölgesel ağ', EGITIM: 'Kasaba', SEHIR: 'Şehir', DAG: 'Dağ', DELTA: 'Nehir'}
+    tags = [names.get(preset.scenario, 'Harita')]
     if preset.events:
         tags.append('Yol olayı')
+    for _, kind, _ in preset.hazards:
+        tags.append(afet.LABELS[kind])
     if preset.method == 'optimal':
         tags.append('Optimal')
     if preset.partial:
@@ -241,4 +368,5 @@ def _tags(preset: Preset) -> list[str]:
 
 def presets_payload() -> list[dict]:
     return [{'key': key, 'title': p.title, 'description': p.description, 'partial': p.partial,
-             'protect_ratio': p.protect_ratio, 'method': p.method, 'tags': _tags(p)} for key, p in PRESETS.items()]
+             'protect_ratio': p.protect_ratio, 'method': p.method, 'tags': _tags(p), 'group': p.group}
+            for key, p in PRESETS.items()]

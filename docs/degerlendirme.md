@@ -92,11 +92,43 @@ Simülasyon, kendi kodundan bağımsız bir denetçiyle sınandı (`tests/test_d
 
 **Bulunan hata:** İlk denetimde 40 senaryonun 108 adımında kalan rota en kısa değildi. Neden: bir yol değiştiğinde yalnız rotası o yoldan geçen araçlar yeniden planlanıyordu; oysa bir yol *açıldığında veya onarıldığında* o yolu kullanmayan araçlar için de daha kısa rota oluşabilir. **Düzeltme:** bir yol iyileştiğinde yoldaki bütün araçlar sıradaki kavşakta rotalarını kontrol eder ve yalnız kesin olarak daha kısa bir rota varsa değiştirir (gereksiz rota değişikliği kaydı oluşmaz). Kapanma ve hasarda davranış değişmediği için yayımlanmış bütün sonuçlar aynen korunmuştur. Düzeltmeden sonra 800 rastgele senaryoda hiçbir ihlal bulunmamıştır; hatayı yakalayan regresyon testi eklenmiştir.
 
-Ayrıca belgelerdeki 43 komutun hepsi çalıştırılmış ve arayüz gerçek bir tarayıcıda 23 kontrollük otomatik testten geçmiştir.
+Ayrıca belgelerdeki komutların hepsi çalıştırılmış ve arayüz gerçek bir tarayıcıda 44 kontrollük otomatik testten geçmiştir. Denetim, aşağıdaki dört yeni haritayı da kapsayacak biçimde 9 ağa genişletilmiştir.
+
+## 5. Farklı haritalar ve afet türleri
+
+Sonuçların tek bir ağa bağlı olmadığını görmek için yapısı farklı dört harita (`scripts/harita_uret.py` ile üretilir) ve deprem dışında üç afet türü (`ayros/afet.py`) eklendi. Bütün afetler yalnız yolları **kötüleştirir**, üzerinde araç bulunan yolu değiştirmez ve belirlenimcidir.
+
+| Afet | Etki kuralı (modelleme varsayımı) |
+|---|---|
+| Yangın | Bir noktadan başlar, yarıçapı her dakika büyür (üst sınırlı); yangın alanının iç %70'indeki yollar kapanır, kenarı hasarlanır. Her adımdan sonra yeniden uygulanır. |
+| Sel | Nehir çizgisine uzaklığa göre: 0,15 + 0,45·s km'ye kadar kapalı, 0,35 + 1,1·s km'ye kadar hasarlı (s: su seviyesi 0–1). Köprüler s ≥ 0,7'de kapanır, s ≥ 0,4'te hasarlanır. |
+| Heyelan | Seçilen noktanın yarıçapı içindeki bütün yollar hemen kapanır. |
+
+Her hazır senaryo dört yöntemle, afetler aynı adımda uygulanarak çalıştırıldı (teslim edilen / istenen koli; parantezde mahsur araç):
+
+| Senaryo | Düğüm / yol | Önce en acil | En çok yardım (optimal) | Yükü böl | Yükü böl + sakla %50 |
+|---|---|---|---|---|---|
+| Yeşilköy (kasaba) | 18 / 24 | 300/360 | 300/360 | 220/360 | 230/360 |
+| Yeşilköy: çarşıda yangın | 18 / 24 | 300/360 (1) | 300/360 (1) | 120/360 (2) | 130/360 (2) |
+| Izgara şehir | 48 / 82 | 330/600 | 390/600 | 300/600 | 360/600 |
+| Şehirde yayılan yangın | 48 / 82 | 330/600 | 390/600 | 300/600 | 360/600 |
+| Dağ köyleri | 12 / 15 | 170/340 | 260/340 | 200/340 | 200/340 |
+| Dağ köyleri: heyelan | 12 / 15 | 170/340 | 260/340 | 200/340 | 200/340 |
+| Nehir deltası | 17 / 22 | 340/450 | 400/450 | 330/450 | 390/450 |
+| Nehir deltası: taşkın (%80) | 17 / 22 | 340/450 | 400/450 | 320/450 (1) | 390/450 |
+
+Gözlemler:
+
+- **Optimal eşleştirme hiçbir haritada açgözlüden kötü değildir**; en büyük fark az araçlı dağ ağındadır (+90 koli, %53 artış). Küçük kasabada iki yöntem aynı sonucu verir: araç sayısı yeterli olduğunda sıralama fark yaratmaz.
+- **Ağ yapısı afetin etkisini belirler.** Izgara şehirde çok alternatif yol olduğu için büyüyen yangın 16 yolu kapattığı hâlde teslim edilen koli değişmez, yalnız ortalama teslim süresi uzar (14,7 → 16,6 dk). Kasabada yangın tek bir kavşağın çevresindeki bütün çıkışları kapattığında araç mahsur kalır.
+- **Yükü bölmek afette riski artırabilir:** yangın senaryosunda bölünmüş görevlerde aynı bölgeye daha çok araç gider ve yangın alanında iki araç birden mahsur kalır (300 → 120 koli). Bu, 8. haftadaki "hiçbir kural her durumda üstün değildir" bulgusunu destekler.
+- **Taşkın teslimatı geciktirir ama koparmaz:** %80 seviyede bütün köprüler kapandığı hâlde araçlar sudan uzak yollardan dolaşır; açgözlü yöntemde koli başına ortalama süre 6,9 → 10,7 dk olur.
+
+Bu sonuçlar tek bir çalıştırmadır (afetler belirlenimci olduğu için tekrarlandığında aynıdır); istatistiksel genelleme için 2. ve 3. bölümdeki çok tohumlu deneylere bakılmalıdır.
 
 ## Sınırlar
 
-- Rastgele kapanma deneyinde yollar düzgün rastgele seçilir; deprem modeli kümelenmeyi temsil eder ama katsayıları sismik verilere dayanmaz.
+- Rastgele kapanma deneyinde yollar düzgün rastgele seçilir; deprem modeli kümelenmeyi temsil eder ama katsayıları sismik verilere dayanmaz. Yangın, sel ve heyelan kuralları da gerçek yayılma veya hidroloji modeli değildir; yolları hangi sırayla ve ne kadar geniş bir alanda etkilediklerini temsil eder.
 - Güven aralıkları normal yaklaşımıyla hesaplanır (n = 100); dağılımın uçları için bootstrap kullanılmamıştır.
 - Bütün senaryolar sentetiktir; sonuçlar yöntemlerin göreli davranışını gösterir, gerçek afet performansını göstermez.
 

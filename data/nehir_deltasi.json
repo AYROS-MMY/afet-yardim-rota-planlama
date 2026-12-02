@@ -1,0 +1,389 @@
+{
+  "schema_version": 1,
+  "directed": false,
+  "coordinate_system": "cartesian_km",
+  "name": "Nehir deltası",
+  "description": "Geniş bir nehrin iki yakasına kurulmuş yerleşim. Kıyıdaki alçak yollar taşkında ilk etkilenen yollardır; iki köprü ve bir feribot iskelesi yolu yakaları bağlar.",
+  "nodes": [
+    {
+      "id": "H1",
+      "name": "Kuzey yaka deposu",
+      "node_type": "aid_center",
+      "x_km": 1.0,
+      "y_km": 9.5
+    },
+    {
+      "id": "H2",
+      "name": "Güney yaka deposu",
+      "node_type": "aid_center",
+      "x_km": 9.5,
+      "y_km": 0.5
+    },
+    {
+      "id": "A1",
+      "name": "Liman mahallesi",
+      "node_type": "disaster_area",
+      "x_km": 3.6,
+      "y_km": 7.2,
+      "affected_count": 340,
+      "injured_count": 40,
+      "urgency_level": 5
+    },
+    {
+      "id": "A2",
+      "name": "Kıyı köyü",
+      "node_type": "disaster_area",
+      "x_km": 6.2,
+      "y_km": 5.8,
+      "affected_count": 160,
+      "injured_count": 18,
+      "urgency_level": 4
+    },
+    {
+      "id": "A3",
+      "name": "Çeltik tarlaları",
+      "node_type": "disaster_area",
+      "x_km": 2.4,
+      "y_km": 3.4,
+      "affected_count": 90,
+      "injured_count": 6,
+      "urgency_level": 3
+    },
+    {
+      "id": "A4",
+      "name": "Balıkçı barınağı",
+      "node_type": "disaster_area",
+      "x_km": 8.2,
+      "y_km": 2.0,
+      "affected_count": 200,
+      "injured_count": 35,
+      "urgency_level": 5
+    },
+    {
+      "id": "A5",
+      "name": "Yeni yerleşim",
+      "node_type": "disaster_area",
+      "x_km": 5.8,
+      "y_km": 1.4,
+      "affected_count": 410,
+      "injured_count": 22,
+      "urgency_level": 4
+    },
+    {
+      "id": "K1",
+      "name": "Kuzey sahil yolu",
+      "node_type": "intersection",
+      "x_km": 2.0,
+      "y_km": 7.6
+    },
+    {
+      "id": "K2",
+      "name": "Kuzey köprübaşı",
+      "node_type": "intersection",
+      "x_km": 4.4,
+      "y_km": 5.8
+    },
+    {
+      "id": "K3",
+      "name": "Güney köprübaşı",
+      "node_type": "intersection",
+      "x_km": 5.0,
+      "y_km": 3.8
+    },
+    {
+      "id": "K4",
+      "name": "Doğu köprüsü kuzey",
+      "node_type": "intersection",
+      "x_km": 8.0,
+      "y_km": 4.4
+    },
+    {
+      "id": "K5",
+      "name": "Doğu köprüsü güney",
+      "node_type": "intersection",
+      "x_km": 7.6,
+      "y_km": 2.8
+    },
+    {
+      "id": "K6",
+      "name": "Tepe yolu",
+      "node_type": "intersection",
+      "x_km": 5.2,
+      "y_km": 8.6
+    },
+    {
+      "id": "K7",
+      "name": "Güney sahil yolu",
+      "node_type": "intersection",
+      "x_km": 3.6,
+      "y_km": 4.2
+    },
+    {
+      "id": "K8",
+      "name": "Feribot iskelesi kuzey",
+      "node_type": "intersection",
+      "x_km": 1.0,
+      "y_km": 6.6
+    },
+    {
+      "id": "K9",
+      "name": "Feribot iskelesi güney",
+      "node_type": "intersection",
+      "x_km": 0.8,
+      "y_km": 5.4
+    },
+    {
+      "id": "K10",
+      "name": "Sanayi yolu",
+      "node_type": "intersection",
+      "x_km": 7.8,
+      "y_km": 6.8
+    }
+  ],
+  "roads": [
+    {
+      "id": "R1",
+      "source": "H1",
+      "target": "K1",
+      "distance_km": 2.15,
+      "travel_time_min": 2.15,
+      "status": "open",
+      "road_type": "main"
+    },
+    {
+      "id": "R2",
+      "source": "K1",
+      "target": "A1",
+      "distance_km": 1.65,
+      "travel_time_min": 2.47,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R3",
+      "source": "A1",
+      "target": "K2",
+      "distance_km": 1.62,
+      "travel_time_min": 2.43,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R4",
+      "source": "K2",
+      "target": "K3",
+      "distance_km": 2.09,
+      "travel_time_min": 4.18,
+      "status": "open",
+      "road_type": "bridge"
+    },
+    {
+      "id": "R5",
+      "source": "K3",
+      "target": "A5",
+      "distance_km": 2.53,
+      "travel_time_min": 2.53,
+      "status": "open",
+      "road_type": "main"
+    },
+    {
+      "id": "R6",
+      "source": "A5",
+      "target": "H2",
+      "distance_km": 3.81,
+      "travel_time_min": 3.81,
+      "status": "open",
+      "road_type": "main"
+    },
+    {
+      "id": "R7",
+      "source": "H1",
+      "target": "K6",
+      "distance_km": 4.35,
+      "travel_time_min": 4.35,
+      "status": "open",
+      "road_type": "main",
+      "via": [
+        [
+          3.0,
+          9.4
+        ]
+      ]
+    },
+    {
+      "id": "R8",
+      "source": "K6",
+      "target": "K10",
+      "distance_km": 3.37,
+      "travel_time_min": 3.37,
+      "status": "open",
+      "road_type": "main",
+      "via": [
+        [
+          6.8,
+          8.2
+        ]
+      ]
+    },
+    {
+      "id": "R9",
+      "source": "K10",
+      "target": "K4",
+      "distance_km": 2.41,
+      "travel_time_min": 3.62,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R10",
+      "source": "K4",
+      "target": "K5",
+      "distance_km": 1.65,
+      "travel_time_min": 3.3,
+      "status": "open",
+      "road_type": "bridge"
+    },
+    {
+      "id": "R11",
+      "source": "K5",
+      "target": "A4",
+      "distance_km": 1.0,
+      "travel_time_min": 2.4,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R12",
+      "source": "A4",
+      "target": "H2",
+      "distance_km": 1.99,
+      "travel_time_min": 2.99,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R13",
+      "source": "K2",
+      "target": "A2",
+      "distance_km": 1.8,
+      "travel_time_min": 4.32,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R14",
+      "source": "A2",
+      "target": "K4",
+      "distance_km": 2.29,
+      "travel_time_min": 5.5,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R15",
+      "source": "K6",
+      "target": "A1",
+      "distance_km": 2.17,
+      "travel_time_min": 5.21,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          4.6,
+          7.8
+        ]
+      ]
+    },
+    {
+      "id": "R16",
+      "source": "K3",
+      "target": "K7",
+      "distance_km": 1.46,
+      "travel_time_min": 3.5,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R17",
+      "source": "K7",
+      "target": "A3",
+      "distance_km": 1.45,
+      "travel_time_min": 3.48,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R18",
+      "source": "K5",
+      "target": "A5",
+      "distance_km": 2.29,
+      "travel_time_min": 3.44,
+      "status": "open",
+      "road_type": "secondary"
+    },
+    {
+      "id": "R19",
+      "source": "K1",
+      "target": "K8",
+      "distance_km": 1.42,
+      "travel_time_min": 3.41,
+      "status": "open",
+      "road_type": "local"
+    },
+    {
+      "id": "R20",
+      "source": "K8",
+      "target": "K9",
+      "distance_km": 1.22,
+      "travel_time_min": 2.44,
+      "status": "open",
+      "road_type": "bridge"
+    },
+    {
+      "id": "R21",
+      "source": "K9",
+      "target": "A3",
+      "distance_km": 2.63,
+      "travel_time_min": 6.31,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          1.4,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "R22",
+      "source": "A2",
+      "target": "K10",
+      "distance_km": 1.89,
+      "travel_time_min": 4.54,
+      "status": "open",
+      "road_type": "local"
+    }
+  ],
+  "river": [
+    [
+      -0.5,
+      7.5
+    ],
+    [
+      2.5,
+      6.2
+    ],
+    [
+      5.0,
+      4.6
+    ],
+    [
+      7.5,
+      3.6
+    ],
+    [
+      10.5,
+      2.4
+    ]
+  ]
+}

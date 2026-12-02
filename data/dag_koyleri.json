@@ -1,0 +1,387 @@
+{
+  "schema_version": 1,
+  "directed": false,
+  "coordinate_system": "cartesian_km",
+  "name": "Dağ köyleri",
+  "description": "İlçe merkezinden dağdaki köylere uzanan kıvrımlı, dar yollar. Alternatif yol azdır; tek bir heyelan bir köyü tamamen koparabilir.",
+  "nodes": [
+    {
+      "id": "H1",
+      "name": "İlçe merkezi",
+      "node_type": "aid_center",
+      "x_km": 1.0,
+      "y_km": 1.0
+    },
+    {
+      "id": "A1",
+      "name": "Çamlıca köyü",
+      "node_type": "disaster_area",
+      "x_km": 4.5,
+      "y_km": 5.5,
+      "affected_count": 180,
+      "injured_count": 12,
+      "urgency_level": 4
+    },
+    {
+      "id": "A2",
+      "name": "Yaylabaşı köyü",
+      "node_type": "disaster_area",
+      "x_km": 8.5,
+      "y_km": 8.0,
+      "affected_count": 120,
+      "injured_count": 20,
+      "urgency_level": 5
+    },
+    {
+      "id": "A3",
+      "name": "Dereköy",
+      "node_type": "disaster_area",
+      "x_km": 9.0,
+      "y_km": 2.5,
+      "affected_count": 210,
+      "injured_count": 8,
+      "urgency_level": 3
+    },
+    {
+      "id": "A4",
+      "name": "Kayalık mezrası",
+      "node_type": "disaster_area",
+      "x_km": 2.5,
+      "y_km": 9.0,
+      "affected_count": 60,
+      "injured_count": 14,
+      "urgency_level": 5
+    },
+    {
+      "id": "A5",
+      "name": "Pınarbaşı köyü",
+      "node_type": "disaster_area",
+      "x_km": 6.5,
+      "y_km": 4.0,
+      "affected_count": 140,
+      "injured_count": 10,
+      "urgency_level": 4
+    },
+    {
+      "id": "K1",
+      "name": "Vadi ağzı",
+      "node_type": "intersection",
+      "x_km": 3.0,
+      "y_km": 2.0
+    },
+    {
+      "id": "K2",
+      "name": "Değirmen",
+      "node_type": "intersection",
+      "x_km": 5.5,
+      "y_km": 1.8
+    },
+    {
+      "id": "K3",
+      "name": "Geçit",
+      "node_type": "intersection",
+      "x_km": 3.6,
+      "y_km": 4.0
+    },
+    {
+      "id": "K4",
+      "name": "Sırt yolu",
+      "node_type": "intersection",
+      "x_km": 6.0,
+      "y_km": 6.6
+    },
+    {
+      "id": "K5",
+      "name": "Orman kavşağı",
+      "node_type": "intersection",
+      "x_km": 2.0,
+      "y_km": 6.5
+    },
+    {
+      "id": "K6",
+      "name": "Pınar çatağı",
+      "node_type": "intersection",
+      "x_km": 7.6,
+      "y_km": 5.2
+    }
+  ],
+  "roads": [
+    {
+      "id": "R1",
+      "source": "H1",
+      "target": "K1",
+      "distance_km": 2.38,
+      "travel_time_min": 3.57,
+      "status": "open",
+      "road_type": "secondary",
+      "via": [
+        [
+          2.0,
+          1.2
+        ],
+        [
+          2.4,
+          1.8
+        ]
+      ]
+    },
+    {
+      "id": "R2",
+      "source": "K1",
+      "target": "K2",
+      "distance_km": 2.88,
+      "travel_time_min": 6.91,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          4.0,
+          1.5
+        ],
+        [
+          4.8,
+          2.1
+        ]
+      ]
+    },
+    {
+      "id": "R3",
+      "source": "K2",
+      "target": "A3",
+      "distance_km": 3.8,
+      "travel_time_min": 9.12,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          7.0,
+          1.6
+        ],
+        [
+          8.0,
+          2.4
+        ]
+      ]
+    },
+    {
+      "id": "R4",
+      "source": "K1",
+      "target": "K3",
+      "distance_km": 2.62,
+      "travel_time_min": 6.29,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          2.6,
+          2.8
+        ],
+        [
+          3.4,
+          3.2
+        ]
+      ]
+    },
+    {
+      "id": "R5",
+      "source": "K3",
+      "target": "A1",
+      "distance_km": 2.43,
+      "travel_time_min": 5.83,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          3.2,
+          4.8
+        ],
+        [
+          4.0,
+          5.0
+        ]
+      ]
+    },
+    {
+      "id": "R6",
+      "source": "K3",
+      "target": "A5",
+      "distance_km": 3.35,
+      "travel_time_min": 8.04,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          4.6,
+          3.6
+        ],
+        [
+          5.6,
+          4.4
+        ]
+      ]
+    },
+    {
+      "id": "R7",
+      "source": "K2",
+      "target": "A5",
+      "distance_km": 2.67,
+      "travel_time_min": 6.41,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          6.2,
+          2.6
+        ],
+        [
+          6.0,
+          3.4
+        ]
+      ]
+    },
+    {
+      "id": "R8",
+      "source": "A5",
+      "target": "K6",
+      "distance_km": 1.81,
+      "travel_time_min": 4.34,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          7.2,
+          4.2
+        ]
+      ]
+    },
+    {
+      "id": "R9",
+      "source": "K6",
+      "target": "A3",
+      "distance_km": 3.39,
+      "travel_time_min": 8.14,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          8.6,
+          4.4
+        ],
+        [
+          8.4,
+          3.4
+        ]
+      ]
+    },
+    {
+      "id": "R10",
+      "source": "A1",
+      "target": "K4",
+      "distance_km": 2.05,
+      "travel_time_min": 4.92,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          5.0,
+          6.4
+        ]
+      ]
+    },
+    {
+      "id": "R11",
+      "source": "K6",
+      "target": "K4",
+      "distance_km": 2.25,
+      "travel_time_min": 5.4,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          7.0,
+          6.2
+        ]
+      ]
+    },
+    {
+      "id": "R12",
+      "source": "K4",
+      "target": "A2",
+      "distance_km": 3.06,
+      "travel_time_min": 7.34,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          6.8,
+          7.4
+        ],
+        [
+          7.8,
+          7.4
+        ]
+      ]
+    },
+    {
+      "id": "R13",
+      "source": "A1",
+      "target": "K5",
+      "distance_km": 2.91,
+      "travel_time_min": 6.98,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          3.6,
+          6.2
+        ],
+        [
+          2.8,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "R14",
+      "source": "K5",
+      "target": "A4",
+      "distance_km": 2.88,
+      "travel_time_min": 6.91,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          1.6,
+          7.6
+        ],
+        [
+          2.2,
+          8.2
+        ]
+      ]
+    },
+    {
+      "id": "R15",
+      "source": "H1",
+      "target": "K5",
+      "distance_km": 6.08,
+      "travel_time_min": 14.59,
+      "status": "open",
+      "road_type": "local",
+      "via": [
+        [
+          0.6,
+          3.0
+        ],
+        [
+          1.4,
+          4.4
+        ],
+        [
+          1.2,
+          5.6
+        ]
+      ]
+    }
+  ]
+}

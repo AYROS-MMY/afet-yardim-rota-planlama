@@ -20,7 +20,8 @@ from ayros.scenario import load_scenario
 from ayros.simulation import Simulation
 
 ROOT = Path(__file__).resolve().parents[1]
-NETWORKS = ('bolgesel_ag.json', 'hafta3_genis_ag.json', 'hafta8_kismi_ag.json', 'hafta7_mikro_ag.json', 'hafta2_senaryo.json')
+NETWORKS = ('bolgesel_ag.json', 'hafta3_genis_ag.json', 'hafta8_kismi_ag.json', 'hafta7_mikro_ag.json', 'hafta2_senaryo.json',
+            'egitim_kasaba.json', 'sehir_izgara.json', 'dag_koyleri.json', 'nehir_deltasi.json')
 POLICIES = (('greedy', PartialPolicy()), ('optimal', PartialPolicy()), ('greedy', PartialPolicy(True)),
             ('greedy', PartialPolicy(True, 0.5)))
 

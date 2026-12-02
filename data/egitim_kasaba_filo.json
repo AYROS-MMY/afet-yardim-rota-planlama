@@ -1,0 +1,98 @@
+{
+  "schema_version": 2,
+  "vehicles": [
+    {
+      "id": "V1",
+      "center": "H1",
+      "capacity": 150,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V2",
+      "center": "H1",
+      "capacity": 80,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V3",
+      "center": "H2",
+      "capacity": 100,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "S1",
+      "center": "H2",
+      "capacity": 1,
+      "available": true,
+      "service": "medical"
+    },
+    {
+      "id": "S2",
+      "center": "H2",
+      "capacity": 1,
+      "available": true,
+      "service": "medical"
+    },
+    {
+      "id": "K1",
+      "center": "H1",
+      "capacity": 1,
+      "available": true,
+      "service": "rescue"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A2-L",
+      "target": "A2",
+      "service": "logistics",
+      "quantity": 140,
+      "urgency": 5
+    },
+    {
+      "id": "A4-L",
+      "target": "A4",
+      "service": "logistics",
+      "quantity": 90,
+      "urgency": 5
+    },
+    {
+      "id": "A1-L",
+      "target": "A1",
+      "service": "logistics",
+      "quantity": 70,
+      "urgency": 4
+    },
+    {
+      "id": "A3-L",
+      "target": "A3",
+      "service": "logistics",
+      "quantity": 60,
+      "urgency": 3
+    },
+    {
+      "id": "A2-S",
+      "target": "A2",
+      "service": "medical",
+      "quantity": 1,
+      "urgency": 5
+    },
+    {
+      "id": "A4-S",
+      "target": "A4",
+      "service": "medical",
+      "quantity": 1,
+      "urgency": 4
+    },
+    {
+      "id": "A4-K",
+      "target": "A4",
+      "service": "rescue",
+      "quantity": 1,
+      "urgency": 5
+    }
+  ]
+}

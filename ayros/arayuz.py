@@ -13,6 +13,7 @@ durumu çizer. Uç noktalar:
   POST /api/run          sona kadar ilerlet
   POST /api/roads        {"changes": {"R178": "closed"}}
   POST /api/earthquake   {"x_km": 18, "y_km": 8, "radius_km": 5, "severity": 0.8}
+  POST /api/hazard       {"kind": "yangin", "params": {"x_km": 7, "y_km": 3.4}}  (deprem|yangin|sel|heyelan)
   POST /api/compare      aynı yol olaylarıyla dört atama politikasının sonuçları
 """
 
@@ -37,7 +38,7 @@ MAX_BODY = 64 * 1024
 class App:
     """Tek kullanıcılı oturum; istekler bir kilitle sırayla işlenir."""
 
-    def __init__(self, preset: str = 'normal'):
+    def __init__(self, preset: str = 'egitim'):
         self.lock = threading.Lock()
         self.session = SimulationSession(preset)
 
@@ -82,6 +83,12 @@ class App:
                         if key in body:
                             args[key] = body[key]
                     self.session.apply_earthquake(**args)
+                    return 200, self.session.state()
+                if method == 'POST' and path == '/api/hazard':
+                    kind, params = body.get('kind'), body.get('params', {})
+                    if not isinstance(kind, str):
+                        raise ValidationError('kind (deprem, yangin, sel, heyelan) gerekir.')
+                    self.session.apply_hazard(kind, params)
                     return 200, self.session.state()
                 if method == 'POST' and path == '/api/compare':
                     return 200, {'rows': self.session.compare(), 'events': len(self.session.history)}
@@ -133,11 +140,11 @@ class LocalServer(ThreadingHTTPServer):
     daemon_threads = True
 
 
-def create_server(port: int = DEFAULT_PORT, preset: str = 'normal') -> ThreadingHTTPServer:
+def create_server(port: int = DEFAULT_PORT, preset: str = 'egitim') -> ThreadingHTTPServer:
     return LocalServer(('127.0.0.1', port), make_handler(App(preset)))
 
 
-def bind_server(port: int | None = None, preset: str = 'normal'):
+def bind_server(port: int | None = None, preset: str = 'egitim'):
     """Sunucuyu aç. Port verilmezse 8765'ten başlayıp ilk boş portu kullan.
 
     Döner: (sunucu, kullanıcıya gösterilecek not veya None). Açılamazsa OSError
@@ -165,7 +172,7 @@ def main(argv=None):
     safe_console()
     parser = argparse.ArgumentParser(description='AYROS | Yerel simülasyon arayüzü')
     parser.add_argument('--port', type=int, help='Varsayılan 8765; doluysa sıradaki boş port denenir')
-    parser.add_argument('--preset', default='normal')
+    parser.add_argument('--preset', default='egitim')
     parser.add_argument('--no-browser', action='store_true', help='Tarayıcıyı otomatik açma')
     args = parser.parse_args(argv)
     try:

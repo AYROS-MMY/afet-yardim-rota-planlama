@@ -1,0 +1,126 @@
+{
+  "schema_version": 2,
+  "vehicles": [
+    {
+      "id": "V1",
+      "center": "H1",
+      "capacity": 150,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V2",
+      "center": "H1",
+      "capacity": 100,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V3",
+      "center": "H2",
+      "capacity": 120,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V4",
+      "center": "H2",
+      "capacity": 80,
+      "available": true,
+      "service": "logistics"
+    },
+    {
+      "id": "V5",
+      "center": "H2",
+      "capacity": 200,
+      "available": false,
+      "service": "logistics"
+    },
+    {
+      "id": "S1",
+      "center": "H1",
+      "capacity": 1,
+      "available": true,
+      "service": "medical"
+    },
+    {
+      "id": "S2",
+      "center": "H2",
+      "capacity": 1,
+      "available": true,
+      "service": "medical"
+    },
+    {
+      "id": "K1",
+      "center": "H2",
+      "capacity": 1,
+      "available": true,
+      "service": "rescue"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A2-L",
+      "target": "A2",
+      "service": "logistics",
+      "quantity": 140,
+      "urgency": 5
+    },
+    {
+      "id": "A6-L",
+      "target": "A6",
+      "service": "logistics",
+      "quantity": 40,
+      "urgency": 5
+    },
+    {
+      "id": "A3-L",
+      "target": "A3",
+      "service": "logistics",
+      "quantity": 120,
+      "urgency": 4
+    },
+    {
+      "id": "A1-L",
+      "target": "A1",
+      "service": "logistics",
+      "quantity": 90,
+      "urgency": 4
+    },
+    {
+      "id": "A4-L",
+      "target": "A4",
+      "service": "logistics",
+      "quantity": 150,
+      "urgency": 3
+    },
+    {
+      "id": "A5-L",
+      "target": "A5",
+      "service": "logistics",
+      "quantity": 60,
+      "urgency": 2
+    },
+    {
+      "id": "A2-S",
+      "target": "A2",
+      "service": "medical",
+      "quantity": 1,
+      "urgency": 5
+    },
+    {
+      "id": "A6-S",
+      "target": "A6",
+      "service": "medical",
+      "quantity": 1,
+      "urgency": 5
+    },
+    {
+      "id": "A3-K",
+      "target": "A3",
+      "service": "rescue",
+      "quantity": 1,
+      "urgency": 4
+    }
+  ]
+}

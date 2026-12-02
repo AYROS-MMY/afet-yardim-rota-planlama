@@ -45,6 +45,11 @@ NETWORK_OF = {
     'hafta8_iki_bolge.json': 'hafta8_kismi_ag.json',
     'hafta8_kismi_sonra_kapanma.json': 'hafta8_kismi_ag.json',
     'hafta8_kismi_sonra_izolasyon.json': 'hafta8_kismi_ag.json',
+    'egitim_kasaba_filo.json': 'egitim_kasaba.json',
+    'egitim_kopru_yikiliyor.json': 'egitim_kasaba.json',
+    'sehir_izgara_filo.json': 'sehir_izgara.json',
+    'dag_koyleri_filo.json': 'dag_koyleri.json',
+    'nehir_deltasi_filo.json': 'nehir_deltasi.json',
 }
 
 
