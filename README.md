@@ -131,13 +131,28 @@ py -3 -m ayros.dogrula --tam  # + bütün birim testleri
 
 Komut her kontrol için `[TAMAM]` veya `[HATA]` yazar ve sonunda kaç kontrolün geçtiğini özetler. Raporlarda geçen sayılar (örneğin 12 araçla 455 koli, köprü kapanınca S02'nin 67,79. dakikada varması, 8. haftadaki 455/440/520 koli) [docs/rapor_sayilari.json](docs/rapor_sayilari.json) dosyasında kaynaklarıyla birlikte tutulur ve uygulamadan yeniden hesaplanarak karşılaştırılır. Bir sayı bilerek değişirse hem raporu hem bu dosyayı güncelleyin. Sunum öncesi akış için [demo rehberi](docs/demo.md), ekip için [sunum notları](docs/sunum_notlari.md) hazırdır.
 
-### Simülasyon arayüzü (8. hafta)
+### Simülasyon arayüzü
+
+`baslat.bat` dosyasına çift tıklayın ya da:
 
 ```powershell
 py -3 -m ayros.arayuz
 ```
 
-Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş port kullanılır ve ekrana yazılır). Senaryo seçin, **Adım ilerlet** veya **Oynat** ile araçları izleyin; bir yola tıklayıp kapatarak araçların bulundukları düğümden yeniden rota hesaplamasını görün. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısmi teslimat ve koruma eşiği üst menüden açılır. Kısayollar: **Boşluk/→** adım, **P** oynat/duraklat, **S** sıfırla, **Esc** seçimi kaldır. **Durumu indir** düğmesi ekrandaki durumu JSON olarak kaydeder.
+Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş port kullanılır). İlk açılışta beş adımlık bir kullanım rehberi gösterilir. Ekran üç bölümdür:
+
+- **Sol:** (1) hazır senaryo kartları, (2) atama yöntemi (açgözlü/optimal), kısmi teslimat ve büyük araç koruması, (3) deprem oluşturma (yarıçap, şiddet).
+- **Orta:** teslim edilen, yolda, atanamayan yardım ve bekleyen araç kartları; araçların animasyonla hareket ettiği harita (tekerlekle yakınlaştırma, sürükleyerek kaydırma, üzerine gelince ipucu); oynat, adım, sona git ve hız düğmeleri.
+- **Sağ:** Araçlar (durum, yük, tahmini varış, seçilince rota), Görevler (afet noktası başına teslim/araçta/atanmamış çubukları ve atanmama nedeni), Olaylar ve Karşılaştır (aynı olaylarla dört yöntemin grafikli karşılaştırması).
+
+Bir yola tıklayınca açık/hasarlı/kapalı seçilir; üzerinde araç bulunan yol kilitlidir. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısayollar: **Boşluk/→** adım, **P** oynat/duraklat, **S** baştan, **D** deprem, **F** tümünü göster, **+/−** yakınlaştır, **Esc** iptal.
+
+Arayüz, isteğe bağlı bir tarayıcı testiyle uçtan uca denetlenir (23 kontrol: bütün düğmeler, senaryolar, yol kapatma, deprem, karşılaştırma, klavye, 1366×768 ekran ve konsol hatası olmaması):
+
+```powershell
+pip install playwright && py -3 -m playwright install chromium
+py -3 scripts/arayuz_tarayici_testi.py
+```
 
 ![Köprü kapanmasında S02 aracının eski ve yeni rotası](docs/arayuz_kopru.png)
 
@@ -360,7 +375,7 @@ tests/       Veri modeli, rota doğruluğu, geometri ve CLI testleri
 py -3 -m unittest discover -s tests -v
 ```
 
-**205 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
+**210 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
 
 Araç ataması için 35 yeni test; hizmet türü, görev aciliyeti, bağımsız bölge ihtiyaçları, koli/ekip birimleri, eski şema uyumluluğu, kapasite, müsaitlik, tek görev, eşitlik, erişim gerekçeleri, A*/Dijkstra uyumu, JSON/SVG eşleşmesi, girdi koruması ve açgözlü yöntemin karşı örneğini kapsar.
 
@@ -368,7 +383,7 @@ Simülasyon için 27 yeni test; zamanlı hareket, kapanmada yeniden rota, yol a�
 
 8. hafta için 24 yeni test; kısmi teslimat kuralları, büyük araç koruması ve karşı örneği, kısmi teslimattan sonra yol kapanması/izolasyonu, miktar korunumu, araç başına tek sefer, arayüz oturumunun komut satırı motoruyla aynı sonucu vermesi, HTTP uç noktaları ve hata mesajları ile yayımlanan 8. hafta deney kayıtlarının yeniden üretimini kapsar.
 
-9. hafta için 29 yeni test; deprem modelinin doğrulaması, belirlenimciliği, yalnız etki alanında ve yalnız kötüleştirerek çalışması, araç üzerindeki yolları koruması, karşılaştırmanın ekrandaki sonucu aynen tekrarlaması, Macar yönteminin 250 rastgele matriste kaba kuvvetle aynı sonucu vermesi, optimal yöntemin kuralları (tek görev, tür, kapasite, erişim) koruması ve 25 rastgele filoda açgözlüden hiç kötü olmaması, dayanıklılık kaydının yeniden üretimi ve istatistik tutarlılığı, işaret testi, doğrulama komutunun bütün kontrolleri geçmesi, rapor sayılarının uygulamadan aynen çıkması, yanlış sayının beklenen/bulunan değerle raporlanması, tanınmayan veya bozuk veri dosyası mesajları, dolu port mesajı ve sıradaki boş porta geçiş ile Windows başlatıcılarını kapsar.
+9. hafta için 34 yeni test; rastgele yol açma/kapama/hasar olaylarıyla 5 ağda ve 4 politikada yürütülen bağımsız simülasyon denetimi (her adımda kalan rotanın bağımsız Dijkstra ile en kısa olduğu, "yol yok" diyen aracın gerçekten yolsuz olduğu, miktar korunumu, kapalı yola hiç girilmemesi), A* ve Dijkstra ile aynı varış zamanları, açılan yolun başka araçlara da kısa rota vermesi (düzeltilen hata), deprem modelinin doğrulaması, belirlenimciliği, yalnız etki alanında ve yalnız kötüleştirerek çalışması, araç üzerindeki yolları koruması, karşılaştırmanın ekrandaki sonucu aynen tekrarlaması, Macar yönteminin 250 rastgele matriste kaba kuvvetle aynı sonucu vermesi, optimal yöntemin kuralları (tek görev, tür, kapasite, erişim) koruması ve 25 rastgele filoda açgözlüden hiç kötü olmaması, dayanıklılık kaydının yeniden üretimi ve istatistik tutarlılığı, işaret testi, doğrulama komutunun bütün kontrolleri geçmesi, rapor sayılarının uygulamadan aynen çıkması, yanlış sayının beklenen/bulunan değerle raporlanması, tanınmayan veya bozuk veri dosyası mesajları, dolu port mesajı ve sıradaki boş porta geçiş ile Windows başlatıcılarını kapsar.
 
 Testler her gönderimde [GitHub Actions](.github/workflows/testler.yml) ile Windows ve Linux üzerinde, Python 3.11 ve 3.13 ile otomatik çalışır.
 
@@ -388,6 +403,7 @@ Hesaplama süresi maliyet hazırlama, arama ve rota kurmayı içerir; dosya okum
 - [x] Uçtan uca doğrulama komutu, tek tıkla başlatma ve demo rehberi
 - [x] İkinci atama yöntemi (optimal eşleştirme) ve istatistiksel dayanıklılık deneyi
 - [x] Deprem merkezli hasar modeli, arayüzde deprem modu ve yöntem karşılaştırma paneli
+- [x] Bağımsız simülasyon denetimi ve yeniden tasarlanan, tarayıcıda test edilen arayüz
 - [ ] Final raporu ve ekip sunumu
 
 9. hafta final teslimine yönelik kabul ölçütleri: [Kalan haftaların planı](docs/yol_haritasi.md).

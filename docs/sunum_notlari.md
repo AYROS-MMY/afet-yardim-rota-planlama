@@ -24,9 +24,10 @@ Final kabul koşullarından biri, her ekip üyesinin kendi modülünü ve temel 
 
 ### Yusuf Öksüz — arayüz, görselleştirme, test ve doğrulama
 
-- **Yerel arayüz** (`ayros/arayuz.py`, `arayuz.html`, `oturum.py`): Sunucu yalnız bu bilgisayarda çalışır; sayfa hesap yapmaz, motorun durumunu çizer. Arayüzün son durumu komut satırı simülasyonuyla aynı olduğu testle doğrulanır.
+- **Yerel arayüz** (`ayros/arayuz.py`, `arayuz.html`, `oturum.py`): Sunucu yalnız bu bilgisayarda çalışır; sayfa hesap yapmaz, motorun durumunu çizer ve iki adım arasındaki hareketi canlandırır. Senaryo kartları, kullanım rehberi, sekmeli ayrıntı paneli, deprem aracı ve grafikli karşılaştırma vardır. Arayüzün son durumu komut satırı simülasyonuyla aynıdır (test) ve `scripts/arayuz_tarayici_testi.py` gerçek tarayıcıda 23 kontrol yapar.
 - **Görseller** (`visualize.py`, `assignment_output.py`, `docs/*.svg`): Harita koordinatları km cinsindendir; nehir ve köprüler senaryo dosyasından gelir.
-- **Testler ve doğrulama** (`tests/`, `ayros/dogrula.py`): 205 test; `dogrula` komutu veri dosyalarını, raporlardaki sayıları, arayüzü ve testleri tek seferde kontrol eder. GitHub Actions her gönderimde testleri çalıştırır.
+- **Bağımsız denetim** (`tests/test_denetim.py`): Rastgele yol olaylarıyla her adımda ayrı bir Dijkstra ile kontrol. Bir hata buldu ve düzeltildi: açılan yol, onu kullanmayan araçlara da kısa rota verebilir.
+- **Testler ve doğrulama** (`tests/`, `ayros/dogrula.py`): 210 test; `dogrula` komutu veri dosyalarını, raporlardaki sayıları, arayüzü ve testleri tek seferde kontrol eder. GitHub Actions her gönderimde testleri çalıştırır.
 
 ## Sık sorulabilecek sorular
 
@@ -45,6 +46,8 @@ Final kabul koşullarından biri, her ekip üyesinin kendi modülünü ve temel 
 **A12'ye neden hiç ulaşılamıyor?** Senaryoda A12'ye giden iki yol (R181, R182) kapalıdır. Bu, ulaşılamayan hedefin doğru raporlandığını göstermek için bilerek konmuştur.
 
 **Hasarlı yol neden 2 kat?** Bir modelleme varsayımıdır; komut satırında `--damage-factor` ile değiştirilebilir. Gerçek bir hasar ölçümüne dayanmaz.
+
+**Testleriniz hiç hata buldu mu?** Evet. Bağımsız denetim, bir yol yeniden açıldığında o yolu kullanmayan araçların eski (daha uzun) rotada kaldığını gösterdi. Düzeltildi; regresyon testi eklendi; kapanma/hasar sonuçları değişmediği için yayımlanmış sayılar aynı kaldı.
 
 **Ekrandaki sayılar ile rapordakiler aynı mı?** Evet. `py -3 -m ayros.dogrula` raporlardaki sayıları uygulamadan yeniden hesaplar; arayüz oturumu da testlerde komut satırı motoruyla karşılaştırılır.
 

@@ -86,6 +86,14 @@ Rastgele kapanmalar ağın her yerine eşit dağılır; gerçek bir depremde has
 - **En sık kopan hedefler** A10 (5 deprem), A01 (3) ve A05 (2): girişleri birbirine yakın, alternatif yolu az noktalar. Bu noktalar için yedek giriş yolu veya önceden konuşlandırılmış malzeme önerilebilir.
 - **Politikalar:** Sıralama korunur; optimal eşleştirme açgözlüden +106 koli (100 depremin 100'ünde, p < 0,001), kısmi teslimat + koruma +65 koli fazla teslim eder. Optimal yöntem daha çok yük taşıdığı için hasarda araçta kalan yükü de en yüksektir (10,8 koli); kısmi teslimat en erken teslimatı korur (ort. 20,3 dk).
 
+## 4. Bağımsız doğrulama ve bulunan hata
+
+Simülasyon, kendi kodundan bağımsız bir denetçiyle sınandı (`tests/test_denetim.py`). Beş farklı ağda, rastgele filo ve görevlerle, dört atama politikasında ve her adımda %35 olasılıkla rastgele yol kapatma, hasarlandırma veya açma olayıyla simülasyon çalıştırıldı. Her adımda ayrı yazılmış bir Dijkstra ile şunlar kontrol edildi: kavşakta bekleyen her aracın kalan rotası güncel yollarda en kısa rotadır; "yol yok" durumundaki araç için gerçekten yol yoktur; teslim + araçta + atanmamış = ihtiyaç; zaman geri gitmez; hiçbir araç kapalı yola girmez; teslim edilen koli olay kayıtlarının toplamına eşittir. Ayrıca A* ve Dijkstra her rastgele senaryoda aynı varış zamanlarını verir.
+
+**Bulunan hata:** İlk denetimde 40 senaryonun 108 adımında kalan rota en kısa değildi. Neden: bir yol değiştiğinde yalnız rotası o yoldan geçen araçlar yeniden planlanıyordu; oysa bir yol *açıldığında veya onarıldığında* o yolu kullanmayan araçlar için de daha kısa rota oluşabilir. **Düzeltme:** bir yol iyileştiğinde yoldaki bütün araçlar sıradaki kavşakta rotalarını kontrol eder ve yalnız kesin olarak daha kısa bir rota varsa değiştirir (gereksiz rota değişikliği kaydı oluşmaz). Kapanma ve hasarda davranış değişmediği için yayımlanmış bütün sonuçlar aynen korunmuştur. Düzeltmeden sonra 800 rastgele senaryoda hiçbir ihlal bulunmamıştır; hatayı yakalayan regresyon testi eklenmiştir.
+
+Ayrıca belgelerdeki 43 komutun hepsi çalıştırılmış ve arayüz gerçek bir tarayıcıda 23 kontrollük otomatik testten geçmiştir.
+
 ## Sınırlar
 
 - Rastgele kapanma deneyinde yollar düzgün rastgele seçilir; deprem modeli kümelenmeyi temsil eder ama katsayıları sismik verilere dayanmaz.
