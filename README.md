@@ -420,7 +420,7 @@ Hesaplama süresi maliyet hazırlama, arama ve rota kurmayı içerir; dosya okum
 - [x] Bağımsız simülasyon denetimi ve yeniden tasarlanan, tarayıcıda test edilen arayüz
 - [x] Dört yeni harita (kasaba, ızgara şehir, dağ köyleri, nehir deltası), yangın/sel/heyelan, sözlük ve anlatım kutusu
 - [x] Kendi senaryonu kur editörü ve tam ekran izleme modu
-- [x] Final raporu ([PDF](docs/final/AYROS_MMY_Final_Raporu.pdf), [DOCX](docs/final/AYROS_MMY_Final_Raporu.docx))
+- [x] Final raporu ([PDF](docs/final/AYROS_MMY_Final_Proje_Raporu.pdf), [DOCX](docs/final/AYROS_MMY_Final_Proje_Raporu.docx))
 - [ ] Ekip sunumu
 
 9. hafta final teslimine yönelik kabul ölçütleri: [Kalan haftaların planı](docs/yol_haritasi.md).
