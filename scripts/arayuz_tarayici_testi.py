@@ -5,9 +5,11 @@
 
 Sunucuyu boş bir portta kendisi başlatır ve şunları dener: rehber, oynat/duraklat,
 adım, araç seçimi, yola tıklayıp kapatma, üzerinde araç olan yolun kilitli olması,
-deprem modu, sekmeler, yöntem karşılaştırması, sona git, dokuz hazır senaryo,
+deprem modu, sekmeler, yöntem karşılaştırması, sona git, bütün hazır senaryolar,
 optimal/kısmi teslimat/koruma ayarları, yakınlaştırma ve sürükleme, klavye
-kısayolları, ipucu, durum indirme ve 1366×768 ekran. Tarayıcı konsolunda tek bir
+kısayolları, ipucu, durum indirme, 1366×768 ekran; ayrıca varsayılan eğitim
+haritası, “şu an ne oluyor” anlatımı, sözlük, yer adları, dört harita stili ve
+yangın/sel/heyelan araçları. Tarayıcı konsolunda tek bir
 hata bile olursa test başarısız sayılır.
 """
 
@@ -22,6 +24,20 @@ sys.path.insert(0, str(ROOT))
 
 from ayros.arayuz import create_server  # noqa: E402
 from ayros.console import safe_console  # noqa: E402
+
+
+def node_point(node):
+    return f"""(() => {{ const n = nodeIdx['{node}'], p = proj([n.x, n.y]), m = document.getElementById('map').getScreenCTM();
+        return [p[0] * m.a + m.e, p[1] * m.d + m.f]; }})()"""
+
+
+OPEN_GROUPS = "document.querySelectorAll('details.grp').forEach(d => d.open = true)"
+
+
+async def pick(page, key):
+    await page.evaluate(OPEN_GROUPS)
+    await page.click(f'.sc[data-key="{key}"]')
+    await page.wait_for_timeout(450)
 
 
 def road_point(road):
@@ -52,6 +68,18 @@ async def run(url, shots):
         ok('İlk açılışta kullanım rehberi görünür', await page.is_visible('#guide'))
         await shot(page, '01_rehber')
         await page.click('#guideClose')
+        ok('Varsayılan senaryo eğitim kasabasıdır', await page.evaluate('STATE.preset') == 'egitim')
+        ok('Anlatım kutusu planı düz cümleyle anlatır', 'Plan hazır' in await page.inner_text('#story'))
+        ok('Küçük haritada yer adları yazılıdır', 'Pazar yeri' in await page.evaluate("document.getElementById('map').textContent"))
+        ok('Senaryolar gruplanmıştır', await page.evaluate("document.querySelectorAll('details.grp').length") >= 4)
+        await page.click('.qm[data-term="koruma"]')
+        await page.wait_for_timeout(250)
+        hl = await page.evaluate("document.querySelector('#glossList .hl')?.dataset.term")
+        ok('“?” düğmesi sözlükte ilgili terimi açar', await page.is_visible('#glossary') and hl == 'koruma', hl)
+        await shot(page, '01b_sozluk')
+        await page.keyboard.press('Escape')
+        ok('Sözlük Esc ile kapanır', not await page.is_visible('#glossary'))
+        await pick(page, 'normal')
         await page.click('#playBtn')
         await page.wait_for_timeout(2500)
         await page.click('#playBtn')
@@ -104,14 +132,12 @@ async def run(url, shots):
         keys = await page.evaluate('PRESETS.map(p => p.key)')
         finished = 0
         for key in keys:
-            await page.click(f'.sc[data-key="{key}"]')
-            await page.wait_for_timeout(400)
+            await pick(page, key)
             await page.click('#runBtn')
             await page.wait_for_timeout(400)
             finished += await page.evaluate(f"STATE.preset === '{key}' && !STATE.snapshot.can_advance")
         ok('Bütün hazır senaryolar yüklenip sonuna kadar çalışır', finished == len(keys), f'{finished}/{len(keys)}')
-        await page.click('.sc[data-key="normal"]')
-        await page.wait_for_timeout(400)
+        await pick(page, 'normal')
         await page.click('#mOptimal')
         await page.wait_for_timeout(500)
         await page.click('#runBtn')
@@ -127,6 +153,8 @@ async def run(url, shots):
         await page.click('#runBtn')
         await page.wait_for_timeout(500)
         ok('Kısmi teslimat + koruma 0,5 → 520 koli', await page.evaluate('STATE.snapshot.logistics.delivered') == 520)
+        ok('Koruma ayarı örnekle açıklanır', '100 koliluk' in await page.inner_text('#ratioHint'))
+        ok('Bitince anlatım kutusu özet verir', 'Simülasyon bitti' in await page.inner_text('#story'))
         before = await page.evaluate('view.w')
         await page.click('#zin')
         await page.mouse.move(box['x'] + 400, box['y'] + 300)
@@ -152,6 +180,64 @@ async def run(url, shots):
         await page.wait_for_timeout(300)
         ok('1366×768 ekranda harita görünür', (await page.locator('#map').bounding_box())['height'] > 300)
         await shot(page, '06_1366')
+        await page.set_viewport_size({'width': 1440, 'height': 900})
+        # Afet araçları
+        await pick(page, 'egitim_yangin')
+        radii = []
+        for _ in range(4):
+            await page.click('#stepBtn')
+            await page.wait_for_timeout(900)
+            radii.append(await page.evaluate("(STATE.hazards.find(h => h.kind === 'yangin') || {}).radius_km || 0"))
+        ok('Zamanlanmış yangın çıkar ve her adımda büyür', radii[-1] > radii[1] > 0, radii)
+        await shot(page, '07_yangin')
+        await pick(page, 'egitim')
+        await page.click('#fireBtn')
+        ok('Yangın aracı seçilince yönlendirme görünür', 'Yangın' in await page.inner_text('#banner'))
+        x, y = await page.evaluate(node_point('K7'))
+        await page.mouse.click(x, y)
+        await page.wait_for_timeout(600)
+        fire = await page.evaluate("STATE.hazards.at(-1)")
+        ok('Haritaya tıklayınca yangın başlar ve yol kapatır', fire and fire['kind'] == 'yangin' and fire['closed'] > 0, fire and fire['closed'])
+        await page.click('#slideBtn')
+        x, y = await page.evaluate(node_point('A4'))
+        await page.mouse.click(x, y)
+        await page.wait_for_timeout(600)
+        slide = await page.evaluate("STATE.hazards.at(-1)")
+        ok('Heyelan seçilen yerin çevresindeki yolları kapatır', slide['kind'] == 'heyelan' and slide['closed'] > 0, slide['closed'])
+        await page.click('#runBtn')
+        await page.wait_for_timeout(600)
+        ok('Afetlerden sonra simülasyon tutarlı biter', await page.evaluate(
+            'STATE.snapshot.logistics.delivered <= STATE.snapshot.logistics.requested && !STATE.snapshot.can_advance'))
+        await shot(page, '08_yangin_heyelan')
+        await pick(page, 'sehir')
+        ok('Nehirsiz haritada sel düğmesi kilitlidir', await page.is_disabled('#floodBtn'))
+        await pick(page, 'delta')
+        await page.click('#floodBtn')
+        await page.evaluate("document.getElementById('flevel').value = '0.9'; floodText()")
+        ok('Sel seviyesi açıklaması köprüleri anlatır', 'kapanır' in await page.inner_text('#flHint'))
+        await page.click('#floodGo')
+        await page.wait_for_timeout(600)
+        flood = await page.evaluate("STATE.hazards.at(-1)")
+        bridges = await page.evaluate("MAP.roads.filter(r => r.type === 'bridge').every(r => STATE.snapshot.roads[r.id] === 'closed')")
+        ok('Sel %90: bütün köprüler kapanır', flood['kind'] == 'sel' and bridges, flood['closed'])
+        await page.click('[data-tab="compare"]')
+        await page.click('#cmpBtn')
+        await page.wait_for_selector('#cmpOut .r', timeout=60000)
+        ok('Karşılaştırma afet sonrası da çalışır', await page.evaluate("document.querySelectorAll('#cmpOut .r').length") == 20)
+        await shot(page, '09_sel')
+        backgrounds = set()
+        for name in ('acik', 'arazi', 'gece', 'kontrast'):
+            await page.evaluate(f"theme = '{name}'; drawMap()")
+            backgrounds.add(await page.evaluate("document.getElementById('map').style.background"))
+            await shot(page, f'10_stil_{name}')
+        ok('Dört harita stili farklı görünür', len(backgrounds) == 4, len(backgrounds))
+        await page.evaluate("theme = 'acik'; drawMap()")
+        await page.click('#styleBtn')
+        ok('Stil düğmesi stili değiştirir', await page.evaluate('theme') == 'arazi')
+        await page.click('#namesBtn')
+        ok('Yer adları gizlenebilir', 'Liman mahallesi' not in await page.evaluate("document.getElementById('map').textContent"))
+        await page.click('#namesBtn')
+        ok('Yer adları yeniden gösterilir', 'Liman mahallesi' in await page.evaluate("document.getElementById('map').textContent"))
         ok('Tarayıcı konsolunda hata yok', not errors, errors[:3])
         await browser.close()
     return checks

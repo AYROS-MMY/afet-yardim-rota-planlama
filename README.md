@@ -118,7 +118,7 @@ py -3 scripts/run_robustness.py            # 900 simülasyonluk rastgele yol kap
 py -3 scripts/run_earthquake.py            # 600 simülasyonluk deprem deneyi
 ```
 
-Aynı kurallar altında (araç başına tek görev, tür, kapasite, müsaitlik, erişim, bölünmez talep) Macar yöntemiyle kesin en iyi eşleştirme: 12 araçla **455 yerine 565 koli** taşınır; açgözlü yöntem optimumun **%80,5**'inde kalır. Rastgele 10/30/60 yol kapanmasında (her biri 100 tohum, eşleştirilmiş tasarım) optimal eşleştirme açgözlüden ortalama +110 koli fazla taşır (p < 0,001); kısmi teslimat + koruma ise yardımı en erken ulaştırır. Deprem modelinde hasar bir merkez etrafında kümelenir: ortalama 21 yol kapatan şiddetli bir deprem, depremlerin %16'sında en az bir afet noktasını tamamen koparır (rastgele kapanmada bunun için 60 yol gerekir). Arayüzde **Deprem modu** ile haritaya tıklayarak deprem oluşturabilir, **Yöntemleri karşılaştır** ile aynı olaylarda dört politikayı yan yana görebilirsiniz. Ayrıntılar, güven aralıkları ve sınırlar: [değerlendirme belgesi](docs/degerlendirme.md).
+Aynı kurallar altında (araç başına tek görev, tür, kapasite, müsaitlik, erişim, bölünmez talep) Macar yöntemiyle kesin en iyi eşleştirme: 12 araçla **455 yerine 565 koli** taşınır; açgözlü yöntem optimumun **%80,5**'inde kalır. Rastgele 10/30/60 yol kapanmasında (her biri 100 tohum, eşleştirilmiş tasarım) optimal eşleştirme açgözlüden ortalama +110 koli fazla taşır (p < 0,001); kısmi teslimat + koruma ise yardımı en erken ulaştırır. Deprem modelinde hasar bir merkez etrafında kümelenir: ortalama 21 yol kapatan şiddetli bir deprem, depremlerin %16'sında en az bir afet noktasını tamamen koparır (rastgele kapanmada bunun için 60 yol gerekir). Arayüzde haritaya tıklayarak **deprem, yangın, sel veya heyelan** oluşturabilir, **Yöntemleri karşılaştır** ile aynı olaylarda dört politikayı yan yana görebilirsiniz. Ayrıntılar, güven aralıkları ve sınırlar: [değerlendirme belgesi](docs/degerlendirme.md).
 
 ![Rastgele yol kapanmalarında teslim süresi](docs/dayaniklilik.svg)
 
@@ -139,22 +139,26 @@ Komut her kontrol için `[TAMAM]` veya `[HATA]` yazar ve sonunda kaç kontrolün
 py -3 -m ayros.arayuz
 ```
 
-Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş port kullanılır). İlk açılışta beş adımlık bir kullanım rehberi gösterilir. Ekran üç bölümdür:
+Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş port kullanılır). İlk açılışta beş adımlık bir kullanım rehberi gösterilir ve **Yeşilköy** adlı küçük, yer adları yazılı bir eğitim kasabası yüklenir. Ekran üç bölümdür:
 
-- **Sol:** (1) hazır senaryo kartları, (2) atama yöntemi (açgözlü/optimal), kısmi teslimat ve büyük araç koruması, (3) deprem oluşturma (yarıçap, şiddet).
-- **Orta:** teslim edilen, yolda, atanamayan yardım ve bekleyen araç kartları; araçların animasyonla hareket ettiği harita (tekerlekle yakınlaştırma, sürükleyerek kaydırma, üzerine gelince ipucu); oynat, adım, sona git ve hız düğmeleri.
-- **Sağ:** Araçlar (durum, yük, tahmini varış, seçilince rota), Görevler (afet noktası başına teslim/araçta/atanmamış çubukları ve atanmama nedeni), Olaylar ve Karşılaştır (aynı olaylarla dört yöntemin grafikli karşılaştırması).
+- **Sol:** (1) gruplanmış senaryolar: *Başlangıç* (Yeşilköy, köprü yıkılması, çarşıda yangın), *Farklı haritalar ve afetler* (ızgara şehir, dağ köyleri, nehir deltası; yangın, heyelan, taşkın), *Bölgesel ağ* (rapor senaryoları) ve *Deney ağları*; (2) araçların nasıl dağıtılacağı, düz dille: **Önce en acil (açgözlü)** / **En çok yardım (optimal)**, **Yükü böl (kısmi teslimat)** ve **Büyük aracı sakla** (seçilen eşik bir örnekle açıklanır: “%50: 100 koliluk araç, 50 koliden az kalan yük için yola çıkmaz”); (3) afet araçları: **deprem**, **yangın** (her adımda büyür), **sel** (su seviyesine göre, yalnız nehirli haritalarda) ve **heyelan**.
+- **Orta:** teslim edilen, yolda, atanamayan yardım ve mahsur araç kartları; **“şu an ne oluyor”** kutusu (son olayı düz bir cümleyle anlatır: hangi araç nerede yolunu değiştirdi, hangi afet kaç yolu kapattı); araçların animasyonla hareket ettiği harita (yakınlaştırma, kaydırma, ipucu, yer adları, dört harita stili: **Açık, Arazi, Gece, Yüksek kontrast**); oynat, adım, sona git ve hız düğmeleri.
+- **Sağ:** Araçlar, Görevler (atanmama nedeniyle), Olaylar ve Karşılaştır (aynı olaylar ve afetlerle dört yöntemin grafikli karşılaştırması; henüz gerçekleşmemiş zamanlanmış afetler de dahil).
 
-Bir yola tıklayınca açık/hasarlı/kapalı seçilir; üzerinde araç bulunan yol kilitlidir. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısayollar: **Boşluk/→** adım, **P** oynat/duraklat, **S** baştan, **D** deprem, **F** tümünü göster, **+/−** yakınlaştır, **Esc** iptal.
+Her ayarın yanındaki **?** düğmesi ve üstteki **📖 Sözlük**, terimleri (aciliyet, koli, hasarlı yol, yeni rota, koruma eşiği…) örnekle açıklar. Bir yola tıklayınca açık/hasarlı/kapalı seçilir; üzerinde araç bulunan yol kilitlidir. Hesaplar Python motorunda yapılır, sayfa yalnız durumu çizer. Kısayollar: **Boşluk/→** adım, **P** oynat/duraklat, **S** baştan, **D** deprem, **Y** yangın, **N** yer adları, **M** harita stili, **F** tümünü göster, **+/−** yakınlaştır, **Esc** iptal.
 
-Arayüz, isteğe bağlı bir tarayıcı testiyle uçtan uca denetlenir (23 kontrol: bütün düğmeler, senaryolar, yol kapatma, deprem, karşılaştırma, klavye, 1366×768 ekran ve konsol hatası olmaması):
+Arayüz, isteğe bağlı bir tarayıcı testiyle uçtan uca denetlenir (44 kontrol: bütün düğmeler ve senaryolar, yol kapatma, dört afet aracı, yangının büyümesi, selde köprülerin kapanması, sözlük, yer adları, harita stilleri, karşılaştırma, klavye, 1366×768 ekran ve konsol hatası olmaması):
 
 ```powershell
 pip install playwright && py -3 -m playwright install chromium
 py -3 scripts/arayuz_tarayici_testi.py
 ```
 
-![Köprü kapanmasında S02 aracının eski ve yeni rotası](docs/arayuz_kopru.png)
+![Yeşilköy: çarşıda büyüyen yangın ve “şu an ne oluyor” kutusu](docs/arayuz_yangin.png)
+
+![Nehir deltasında taşkın ve dört yöntemin karşılaştırması](docs/arayuz_sel.png)
+
+Yeni haritalar `py -3 scripts/harita_uret.py` ile yeniden üretilebilir; afet modellerinin kuralları ve dört haritadaki sonuçlar [değerlendirme belgesinin 5. bölümündedir](docs/degerlendirme.md#5-farklı-haritalar-ve-afet-türleri).
 
 Kısmi teslimatı komut satırında denemek ve 8. hafta deneylerini üretmek için:
 
@@ -375,7 +379,7 @@ tests/       Veri modeli, rota doğruluğu, geometri ve CLI testleri
 py -3 -m unittest discover -s tests -v
 ```
 
-**210 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
+**227 test metodu**, veri doğrulama, kapalı yollar, hasar etkisi, ulaşılamayan hedefler, yol geometrisi, köprü kapanmaları, SVG ve komut satırı davranışlarını kapsar. Önceki 48 küçük ağ sorgusu bağımsız tam yol taramasıyla kontrol edilir. A* için 12 sabit tohumlu küçük ağdaki **144 sorgu**, 40 düğümlü ağdaki **24 sorgu** ve bölgesel ağdaki **72 sorgu** bağımsız Bellman–Ford hesabıyla karşılaştırılır. Tahminin tutarlılığı, arama kayıtlarının sonuçları değiştirmemesi, SVG düğümlerinin tam kayda eşitliği, düzlemsel topoloji, köprü kapanmaları ve çoklu ağ deney dosyası ayrıca sınanır. Döngü içindeki sorgular test metodu sayısına eklenmez. Önceliklendirme için eklenen 23 test; puan hesabı, 300 bağımsız rasyonel örnek, monotonluk, doygunluk, eşitlik, erişim bağımsızlığı, JSON/SVG ve CLI hata durumlarını kapsar.
 
 Araç ataması için 35 yeni test; hizmet türü, görev aciliyeti, bağımsız bölge ihtiyaçları, koli/ekip birimleri, eski şema uyumluluğu, kapasite, müsaitlik, tek görev, eşitlik, erişim gerekçeleri, A*/Dijkstra uyumu, JSON/SVG eşleşmesi, girdi koruması ve açgözlü yöntemin karşı örneğini kapsar.
 
@@ -384,6 +388,8 @@ Simülasyon için 27 yeni test; zamanlı hareket, kapanmada yeniden rota, yol a�
 8. hafta için 24 yeni test; kısmi teslimat kuralları, büyük araç koruması ve karşı örneği, kısmi teslimattan sonra yol kapanması/izolasyonu, miktar korunumu, araç başına tek sefer, arayüz oturumunun komut satırı motoruyla aynı sonucu vermesi, HTTP uç noktaları ve hata mesajları ile yayımlanan 8. hafta deney kayıtlarının yeniden üretimini kapsar.
 
 9. hafta için 34 yeni test; rastgele yol açma/kapama/hasar olaylarıyla 5 ağda ve 4 politikada yürütülen bağımsız simülasyon denetimi (her adımda kalan rotanın bağımsız Dijkstra ile en kısa olduğu, "yol yok" diyen aracın gerçekten yolsuz olduğu, miktar korunumu, kapalı yola hiç girilmemesi), A* ve Dijkstra ile aynı varış zamanları, açılan yolun başka araçlara da kısa rota vermesi (düzeltilen hata), deprem modelinin doğrulaması, belirlenimciliği, yalnız etki alanında ve yalnız kötüleştirerek çalışması, araç üzerindeki yolları koruması, karşılaştırmanın ekrandaki sonucu aynen tekrarlaması, Macar yönteminin 250 rastgele matriste kaba kuvvetle aynı sonucu vermesi, optimal yöntemin kuralları (tek görev, tür, kapasite, erişim) koruması ve 25 rastgele filoda açgözlüden hiç kötü olmaması, dayanıklılık kaydının yeniden üretimi ve istatistik tutarlılığı, işaret testi, doğrulama komutunun bütün kontrolleri geçmesi, rapor sayılarının uygulamadan aynen çıkması, yanlış sayının beklenen/bulunan değerle raporlanması, tanınmayan veya bozuk veri dosyası mesajları, dolu port mesajı ve sıradaki boş porta geçiş ile Windows başlatıcılarını kapsar.
+
+Afet türleri için 17 yeni test; yangın/sel/heyelan girdilerinin doğrulanması, yangının büyümesi ve üst sınırı, iç bölgenin kapanıp kenarın hasarlanması, selin nehir gerektirmesi ve seviyeyle genişlemesi, yüksek seviyede bütün köprülerin kapanması, heyelanın yalnız yarıçap içinde çalışması, afetlerin yalnız kötüleştirmesi ve araç üzerindeki yolu koruması, dört yeni haritanın yüklenmesi, bütün yeni senaryoların tutarlı bitmesi, yangın büyürken hiçbir aracın kapalı yola girmemesi, karşılaştırmanın henüz gerçekleşmemiş afetleri de içermesi ve ekrandaki sonucu aynen tekrarlaması ile `/api/hazard` uç noktasını kapsar. Bağımsız simülasyon denetimi dört yeni haritayla birlikte 9 ağda çalışır.
 
 Testler her gönderimde [GitHub Actions](.github/workflows/testler.yml) ile Windows ve Linux üzerinde, Python 3.11 ve 3.13 ile otomatik çalışır.
 
@@ -404,6 +410,7 @@ Hesaplama süresi maliyet hazırlama, arama ve rota kurmayı içerir; dosya okum
 - [x] İkinci atama yöntemi (optimal eşleştirme) ve istatistiksel dayanıklılık deneyi
 - [x] Deprem merkezli hasar modeli, arayüzde deprem modu ve yöntem karşılaştırma paneli
 - [x] Bağımsız simülasyon denetimi ve yeniden tasarlanan, tarayıcıda test edilen arayüz
+- [x] Dört yeni harita (kasaba, ızgara şehir, dağ köyleri, nehir deltası), yangın/sel/heyelan, sözlük ve anlatım kutusu
 - [ ] Final raporu ve ekip sunumu
 
 9. hafta final teslimine yönelik kabul ölçütleri: [Kalan haftaların planı](docs/yol_haritasi.md).

@@ -29,7 +29,7 @@ Kabul koşulları: tek belgelenmiş başlangıç akışı; tekrarlanabilir senar
 Tamamlananlar:
 
 - **Tek başlangıç akışı:** `baslat.bat` uygun Python'u (`py -3` veya `python`, 3.11+) kendisi bulur ve arayüzü açar; Python yoksa ne yapılacağını yazar. Belgelerdeki `py -3.11` komutları, yalnız 3.12/3.13 kurulu bilgisayarlarda da çalışan `py -3` ile değiştirildi.
-- **Raporla aynı sayılar:** `python -m ayros.dogrula` ortamı, 20 veri dosyasını, raporlarda geçen 11 sayı grubunu ([rapor_sayilari.json](rapor_sayilari.json)), arayüzü ve `--tam` ile bütün testleri kontrol eder (39/39). `dogrula.bat` aynısını çift tıklamayla yapar.
+- **Raporla aynı sayılar:** `python -m ayros.dogrula` ortamı, 29 veri dosyasını, raporlarda geçen sayı gruplarını ([rapor_sayilari.json](rapor_sayilari.json)), arayüzü ve `--tam` ile bütün testleri kontrol eder (49/49). `dogrula.bat` aynısını çift tıklamayla yapar.
 - **Anlaşılır hata mesajları:** Eski Python sürümünde Türkçe uyarı; dolu port için açıklama ve port verilmezse sıradaki boş porta otomatik geçiş; tanınmayan veya bozuk veri dosyası için dosya adıyla tek satırlık mesaj.
 - **Demo ve sunum:** [Demo rehberi](demo.md) (6 dk, beklenen sayılarla ve yedek planla) ve [sunum notları](sunum_notlari.md) (her üyenin modülü, sık sorular). Arayüze klavye kısayolları, oynatma hızı ve durumu JSON olarak indirme eklendi.
 - **İkinci atama yöntemi:** Macar yöntemiyle optimal eşleştirme (`--method optimal`, arayüzde seçilebilir). Aynı kurallarla 455 yerine 565 koli; açgözlü yöntem optimumun %80,5'inde. Bedeli: küçük talepli üç görev araçsız kalır.
@@ -38,6 +38,8 @@ Tamamlananlar:
 - **Bağımsız denetim:** 800 rastgele senaryoda (5 ağ, 4 politika, rastgele yol açma/kapama/hasar) her adımda bağımsız Dijkstra ile kontrol. Bulunan hata düzeltildi: yol açılınca/onarılınca yoldaki bütün araçlar sonraki kavşakta daha kısa rota varsa ona geçer.
 - **Yeniden tasarlanan arayüz:** Senaryo kartları, kullanım rehberi, animasyonlu araç hareketi, yakınlaştırma/kaydırma, ipuçları, sekmeli ayrıntı paneli, grafikli karşılaştırma. Gerçek tarayıcıda 23 kontrollük otomatik test (`scripts/arayuz_tarayici_testi.py`).
 - 34 yeni testle toplam 210 test.
+- **Farklı haritalar ve afetler:** Yeşilköy eğitim kasabası (varsayılan, yer adları yazılı), ızgara şehir, dağ köyleri ve nehir deltası; yangın (her adımda büyür), sel (su seviyesi) ve heyelan. 9 yeni hazır senaryo, karşılaştırma panelinde henüz gerçekleşmemiş afetler de aynı adımda uygulanır. [Değerlendirme §5](degerlendirme.md).
+- **Daha anlaşılır arayüz:** Ayarlar düz dille (“Önce en acil”, “En çok yardım”, “Yükü böl”, “Büyük aracı sakla” + örnek), her terimde **?** ve sözlük, “şu an ne oluyor” anlatım kutusu, gruplanmış senaryolar, dört harita stili. Tarayıcı testi 44 kontrole çıktı; 17 yeni testle toplam 227 test.
 
 Kalanlar: final raporu, sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
 

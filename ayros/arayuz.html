@@ -153,7 +153,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 .ev.k-delivered .dot,.ev.k-team_arrived .dot{background:#16a34a}.ev.k-partially_delivered .dot{background:#65a30d}.ev.k-initialized .dot{background:#1d4ed8}
 .empty{color:var(--muted);font-size:13px;text-align:center;padding:24px 8px}
 .cmp h4{margin:14px 0 6px;font-size:13px}
-.cmp .r{display:grid;grid-template-columns:120px 1fr 64px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
+.cmp .r{display:grid;grid-template-columns:150px 1fr 60px;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}
 .cmp .r .b{height:14px;border-radius:4px;background:#cbd5e1}
 .cmp .r.best .b{background:var(--ok)}.cmp .r.cur{font-weight:700}
 .cmp .r span:last-child{text-align:right;font-variant-numeric:tabular-nums}
@@ -180,6 +180,52 @@ input[type=range]{width:100%;accent-color:var(--brand)}
 @keyframes pulse{0%{r:11;opacity:.9}100%{r:22;opacity:0}}
 .pulse{animation:pulse 1.4s ease-out infinite}
 .clock .t{white-space:nowrap}
+/* Gruplu senaryolar */
+details.grp{border-top:1px solid var(--line);padding-top:6px;margin-top:4px}
+details.grp:first-child{border-top:0;margin-top:0;padding-top:0}
+details.grp summary{cursor:pointer;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;padding:4px 2px;list-style:none;display:flex;align-items:center;gap:6px}
+details.grp summary::-webkit-details-marker{display:none}
+details.grp summary:before{content:"▸";transition:.15s}
+details.grp[open] summary:before{transform:rotate(90deg)}
+details.grp summary .c{margin-left:auto;font-weight:600;background:#e2e8f0;border-radius:99px;padding:0 7px;color:#334155}
+details.grp .items{display:flex;flex-direction:column;gap:7px;margin:4px 0 6px}
+.tag.t-yangin{background:#ffedd5;color:#9a3412}.tag.t-sel{background:#e0f2fe;color:#075985}.tag.t-hey{background:#ede9e3;color:#57534e}
+/* Açıklamalı seçenekler */
+.opt{display:flex;flex-direction:column;gap:6px}
+.ochoice{display:flex;gap:9px;align-items:flex-start;border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft);text-align:left}
+.ochoice[aria-pressed=true]{border-color:var(--brand);background:#eef3ff}
+.ochoice .ic{font-size:17px;line-height:1.2}
+.ochoice b{display:block;font-size:13px}.ochoice small{display:block;color:var(--muted);font-size:11.8px;margin-top:1px}
+.qm{border:0;background:#e2e8f0;color:#334155;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:700;line-height:18px;padding:0;flex:none;vertical-align:middle}
+.qm:hover{background:var(--brand);color:#fff}
+.example{background:#fffbeb;border:1px solid #fde68a;border-radius:9px;padding:7px 9px;font-size:12px;color:#713f12;margin-top:8px}
+.example b{color:#78350f}
+/* Afet araçları */
+.hzgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.hz{border:1.5px solid var(--line);background:var(--soft);border-radius:10px;padding:7px 8px;text-align:left;display:flex;gap:7px;align-items:flex-start}
+.hz .ic{font-size:18px;line-height:1.1}
+.hz b{display:block;font-size:12.8px}.hz small{display:block;font-size:11px;color:var(--muted);line-height:1.25}
+.hz[aria-pressed=true]{border-color:#dc2626;background:#fef2f2;box-shadow:0 0 0 2px #fecaca}
+.hz.sel{border-color:#94a3b8}
+.hz:disabled{opacity:.45;cursor:not-allowed}
+.hzopts{margin-top:8px;border:1px dashed var(--line);border-radius:10px;padding:8px 10px}
+.hzopts[hidden]{display:none}
+.hzlist{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.hzrow{font-size:12px;display:flex;gap:6px;align-items:center;background:var(--soft);border-radius:8px;padding:4px 8px}
+/* Anlatım kutusu */
+.story{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;font-size:13px;line-height:1.45}
+.story .ic{font-size:19px;line-height:1.2}
+.story b{color:var(--brand-2)}
+.story .now{color:var(--muted);font-size:12.3px;margin-top:2px}
+/* Sözlük */
+.gloss{display:grid;grid-template-columns:1fr;gap:8px;margin:8px 0}
+.gloss div{border:1px solid var(--line);border-radius:10px;padding:8px 11px;background:var(--soft)}
+.gloss div.hl{border-color:var(--brand);background:#eef3ff;box-shadow:0 0 0 3px #c7d2fe}
+.gloss dt{font-weight:700}.gloss dd{margin:2px 0 0;font-size:13px;color:#334155}
+.gloss .ex{color:#713f12;font-size:12.5px;margin-top:3px}
+.tools button.on{background:#1e3a8a;color:#fff}
+@keyframes flick{0%,100%{opacity:.55}50%{opacity:.8}}
+.flick{animation:flick 1.3s ease-in-out infinite}
 @media (max-width:1500px){.prog{display:none}}
 @media (max-width:1280px){.app{grid-template-columns:260px minmax(0,1fr) 330px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1050px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.mapcard{height:560px;flex:none}.panel{height:600px}}
@@ -191,6 +237,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   <div><h1>AYROS MMY · Afet Yardım Rota Simülatörü</h1><div class="sub">Simüle edilmiş afet bölgesinde yardım araçları için rota planlama</div></div>
   <div class="grow"></div>
   <button class="tbtn" id="saveBtn" title="Ekrandaki durumu JSON olarak indir">⬇ Durumu indir</button>
+  <button class="tbtn" id="glossBtn" title="Terimlerin anlamı">📖 Sözlük</button>
   <button class="tbtn" id="helpBtn">? Nasıl kullanılır</button>
 </header>
 
@@ -202,30 +249,60 @@ input[type=range]{width:100%;accent-color:var(--brand)}
       <div class="scen" id="scenarios" role="radiogroup" aria-label="Hazır senaryolar"></div>
     </section>
     <section class="card sec">
-      <h2><span class="num">2</span>Atama ayarları</h2>
-      <div class="lbl">Araçlar görevlere nasıl dağıtılsın?</div>
-      <div class="seg" style="margin-top:6px" role="group" aria-label="Atama yöntemi">
-        <button id="mGreedy" aria-pressed="true">Açgözlü</button>
-        <button id="mOptimal" aria-pressed="false">Optimal</button>
+      <h2><span class="num">2</span>Araçlar nasıl dağıtılsın? <button class="qm" data-term="yontem" title="Ne demek?">?</button></h2>
+      <div class="opt" role="group" aria-label="Atama yöntemi">
+        <button class="ochoice" id="mGreedy" aria-pressed="true"><span class="ic">🚨</span><span><b>Önce en acil (açgözlü)</b><small>En acil yere, ona en yakın uygun araç gider. Hızlı ve açıklaması kolay.</small></span></button>
+        <button class="ochoice" id="mOptimal" aria-pressed="false"><span class="ic">🧮</span><span><b>En çok yardım (optimal)</b><small>Bütün araç–görev eşleşmelerini birlikte hesaplar; toplam yardım en büyük olur.</small></span></button>
       </div>
-      <p class="hint" id="methodHint"></p>
-      <div class="row"><div><div class="lbl">Kısmi teslimat</div><div class="hint" style="margin:0">Bir ihtiyaç birden fazla araca bölünebilir</div></div>
-        <label class="switch"><input type="checkbox" id="partial" aria-label="Kısmi teslimat"><span></span></label></div>
-      <div class="row"><div class="lbl">Büyük araç koruması</div><div class="val" id="ratioVal">kapalı</div></div>
-      <input type="range" id="ratio" min="0" max="0.9" step="0.05" value="0" aria-label="Büyük araç koruma eşiği">
-      <p class="hint" id="ratioHint">Kalan küçük yük için büyük aracı başka bölgelere saklar. Yalnız kısmi teslimatla.</p>
+      <div class="row"><div><div class="lbl">Yükü böl (kısmi teslimat) <button class="qm" data-term="kismi" title="Ne demek?">?</button></div><div class="hint" style="margin:0">Bir aracın kapasitesi yetmiyorsa ihtiyaç birden çok araca bölünür.</div></div>
+        <label class="switch"><input type="checkbox" id="partial" aria-label="Yükü böl (kısmi teslimat)"><span></span></label></div>
+      <div class="row"><div class="lbl">Büyük aracı sakla <button class="qm" data-term="koruma" title="Ne demek?">?</button></div><div class="val" id="ratioVal">kapalı</div></div>
+      <input type="range" id="ratio" min="0" max="0.9" step="0.05" value="0" aria-label="Büyük aracı sakla eşiği">
+      <div class="example" id="ratioHint"></div>
     </section>
     <section class="card sec">
-      <h2><span class="num">3</span>Afet ve yol olayı ekleyin</h2>
-      <button class="btn danger full" id="quakeBtn" aria-pressed="false">⚡ Deprem oluştur</button>
-      <p class="hint" id="quakeHint">Düğmeye basın, sonra haritada deprem merkezine tıklayın.</p>
-      <div class="row"><div class="lbl">Etki yarıçapı</div><div class="val" id="qrVal">5 km</div></div>
-      <input type="range" id="qradius" min="2" max="10" step="1" value="5" aria-label="Deprem etki yarıçapı">
-      <div class="lbl" style="margin-top:10px">Şiddet</div>
-      <div class="seg" style="margin-top:6px" role="group" aria-label="Deprem şiddeti">
-        <button data-sev="0.5" aria-pressed="false">Orta</button><button data-sev="0.8" aria-pressed="true">Yüksek</button><button data-sev="1" aria-pressed="false">Çok yüksek</button>
+      <h2><span class="num">3</span>Afet ekleyin <button class="qm" data-term="afet" title="Ne demek?">?</button></h2>
+      <div class="hzgrid" role="group" aria-label="Afet türü">
+        <button class="hz" data-hz="deprem" id="quakeBtn" aria-pressed="false"><span class="ic">⚡</span><span><b>Deprem</b><small>Geniş alanda rastgele hasar</small></span></button>
+        <button class="hz" data-hz="yangin" id="fireBtn" aria-pressed="false"><span class="ic">🔥</span><span><b>Yangın</b><small>Bir noktada başlar, büyür</small></span></button>
+        <button class="hz" data-hz="sel" id="floodBtn" aria-pressed="false"><span class="ic">🌊</span><span><b>Sel</b><small>Nehir taşar, köprüler kapanır</small></span></button>
+        <button class="hz" data-hz="heyelan" id="slideBtn" aria-pressed="false"><span class="ic">⛰️</span><span><b>Heyelan</b><small>Küçük alanda yolları keser</small></span></button>
       </div>
-      <p class="hint">Tek bir yolu değiştirmek için haritada yola tıklayın: açık, hasarlı (süre ×2) veya kapalı.</p>
+      <div class="hzopts" id="opt-deprem">
+        <div class="row" style="margin-top:0"><div class="lbl">Etki yarıçapı</div><div class="val" id="qrVal">5 km</div></div>
+        <input type="range" id="qradius" min="1" max="10" step="1" value="5" aria-label="Deprem etki yarıçapı">
+        <div class="lbl" style="margin-top:6px">Şiddet</div>
+        <div class="seg" style="margin-top:4px" role="group" aria-label="Deprem şiddeti">
+          <button data-sev="0.5" aria-pressed="false">Orta</button><button data-sev="0.8" aria-pressed="true">Yüksek</button><button data-sev="1" aria-pressed="false">Çok yüksek</button>
+        </div>
+        <p class="hint">Merkeze yakın yolların kapanma olasılığı yüksektir; köprüler daha kırılgandır.</p>
+      </div>
+      <div class="hzopts" id="opt-yangin" hidden>
+        <div class="lbl">Yayılma hızı</div>
+        <div class="seg" style="margin-top:4px" role="group" aria-label="Yangın yayılma hızı">
+          <button data-fs="0.04" aria-pressed="false">Yavaş</button><button data-fs="0.08" aria-pressed="true">Orta</button><button data-fs="0.15" aria-pressed="false">Hızlı</button>
+        </div>
+        <div class="lbl" style="margin-top:6px">En büyük boyut</div>
+        <div class="seg" style="margin-top:4px" role="group" aria-label="Yangın en büyük yarıçap">
+          <button data-fm="1" aria-pressed="false">1 km</button><button data-fm="2" aria-pressed="true">2 km</button><button data-fm="3" aria-pressed="false">3 km</button>
+        </div>
+        <p class="hint">Yangın her adımda büyür. Alevlerin içindeki yollar kapanır, kenarındakiler duman/enkaz yüzünden hasarlı olur.</p>
+      </div>
+      <div class="hzopts" id="opt-sel" hidden>
+        <div class="row" style="margin-top:0"><div class="lbl">Su seviyesi</div><div class="val" id="flVal">%60</div></div>
+        <input type="range" id="flevel" min="0.2" max="1" step="0.1" value="0.6" aria-label="Su seviyesi">
+        <p class="hint" id="flHint"></p>
+        <button class="btn primary full" id="floodGo">🌊 Nehri taşır</button>
+      </div>
+      <div class="hzopts" id="opt-heyelan" hidden>
+        <div class="lbl">Heyelan büyüklüğü</div>
+        <div class="seg" style="margin-top:4px" role="group" aria-label="Heyelan yarıçapı">
+          <button data-hr="0.3" aria-pressed="false">Küçük</button><button data-hr="0.5" aria-pressed="true">Orta</button><button data-hr="0.8" aria-pressed="false">Büyük</button>
+        </div>
+        <p class="hint">Seçtiğiniz noktanın çevresindeki bütün yollar hemen kapanır.</p>
+      </div>
+      <div class="hzlist" id="hzlist"></div>
+      <p class="hint">🛣️ Tek bir yolu değiştirmek için haritada yola tıklayın: açık, hasarlı (süre ×2) veya kapalı.</p>
     </section>
     <p class="hint" style="padding:0 4px">Hesaplar Python motorunda yapılır; bu sayfa yalnız motorun durumunu çizer. Senaryolar sentetiktir.</p>
   </aside>
@@ -233,6 +310,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
   <!-- ORTA: özet, harita, oynatma -->
   <main class="col" aria-label="Simülasyon">
     <div class="kpis" id="kpis"></div>
+    <section class="card story" id="story" aria-live="polite"><span class="ic" id="storyIc">📍</span><div><div id="storyText"></div><div class="now" id="storyNow"></div></div></section>
     <section class="card mapcard" id="mapcard">
       <svg id="map" role="img" aria-label="Yol ağı, araçlar ve rotalar"></svg>
       <div class="maphead">
@@ -242,10 +320,12 @@ input[type=range]{width:100%;accent-color:var(--brand)}
           <button id="zout" title="Uzaklaştır (−)" aria-label="Uzaklaştır">−</button>
           <button id="zfit" title="Tümünü göster (F)" aria-label="Tümünü göster">⤢</button>
           <button id="lgd" title="Açıklamayı göster/gizle" aria-label="Açıklama">i</button>
+          <button id="namesBtn" title="Yer adlarını göster/gizle (N)" aria-label="Yer adları" style="font-size:13px">Aa</button>
+          <button id="styleBtn" title="Harita stili (M)" aria-label="Harita stili">◐</button>
         </div>
       </div>
       <div class="legend" id="legend"></div>
-      <div class="banner" id="banner">Deprem merkezini seçmek için haritaya tıklayın · Esc ile iptal</div>
+      <div class="banner" id="banner"></div>
       <div class="tip" id="tip"></div>
       <div class="pop" id="pop" role="dialog" aria-label="Yol durumu">
         <h3 id="popTitle"></h3><p id="popText"></p>
@@ -287,7 +367,7 @@ input[type=range]{width:100%;accent-color:var(--brand)}
         <div id="elist"></div>
       </div>
       <div class="pane" id="pane-compare" role="tabpanel">
-        <p style="margin:2px 0 10px;font-size:13px">Ekrandaki senaryoyu <b>aynı yol olaylarıyla</b> (zamanlanmış, elle ve deprem) dört atama yöntemiyle baştan sona çalıştırır ve sonuçları yan yana gösterir.</p>
+        <p style="margin:2px 0 10px;font-size:13px">Ekrandaki senaryoyu <b>aynı yol olayları ve afetlerle</b> (aynı dakikalarda) dört dağıtım yöntemiyle baştan sona çalıştırır ve sonuçları yan yana gösterir.</p>
         <button class="btn primary full" id="cmpBtn">Yöntemleri karşılaştır</button>
         <div class="cmp" id="cmpOut"></div>
       </div>
@@ -303,16 +383,25 @@ input[type=range]{width:100%;accent-color:var(--brand)}
       <p style="margin:6px 0 0;color:var(--muted)">Bir afet bölgesinde yardım araçlarının ihtiyaç noktalarına nasıl gönderildiğini ve yollar kapandığında nasıl yeni rota bulduklarını adım adım izleyin.</p></header>
     <div class="body">
       <ol class="steps">
-        <li><span class="num">1</span><div><b>Soldan bir senaryo seçin</b>Her senaryo farklı bir durumu gösterir: normal teslimat, köprü kapanması, kısmi teslimat, optimal atama…</div></li>
-        <li><span class="num">2</span><div><b>▶ Oynat'a basın</b>Araçlar yardım merkezlerinden (■) afet noktalarına (◯) gider. Üstteki kartlar teslim edilen yardımı anlık gösterir.</div></li>
-        <li><span class="num">3</span><div><b>Bir araca tıklayın</b>Kalan rotası haritada hareketli çizgiyle, yolda değiştirdiği eski rotası gri kesikli çizgiyle görünür.</div></li>
-        <li><span class="num">4</span><div><b>Afet ekleyin</b>Bir yola tıklayıp kapatın ya da “Deprem oluştur” ile haritada bir noktaya deprem verin. Araçlar sonraki kavşakta yeni rota hesaplar; yol kalmazsa bekler.</div></li>
-        <li><span class="num">5</span><div><b>“Karşılaştır” sekmesine geçin</b>Aynı olaylar altında dört atama yönteminin kaç koli taşıdığını ve ne kadar sürede ulaştırdığını görün.</div></li>
+        <li><span class="num">1</span><div><b>Soldan bir senaryo seçin</b>İlk kez kullanıyorsanız “Yeşilköy: ilk adım” ile başlayın: küçük bir kasaba, yerlerin adı yazılı. Diğer gruplarda şehir, dağ köyleri, nehir deltası ve yangın/sel/heyelan senaryoları var.</div></li>
+        <li><span class="num">2</span><div><b>▶ Oynat'a basın</b>Araçlar depodan (■) ihtiyaç noktalarına (◯, içindeki sayı aciliyet) gider. Haritanın üstündeki kutu “şu an ne oluyor”u düz cümleyle anlatır.</div></li>
+        <li><span class="num">3</span><div><b>Bir araca tıklayın</b>Gideceği yol hareketli çizgiyle, vazgeçtiği eski yol gri kesikli çizgiyle görünür.</div></li>
+        <li><span class="num">4</span><div><b>Afet ekleyin</b>Deprem, yangın, sel veya heyelan seçip haritada bir yere tıklayın; ya da tek bir yola tıklayıp kapatın. Araçlar bir sonraki kavşakta yeni yol bulur; yol kalmazsa bekler.</div></li>
+        <li><span class="num">5</span><div><b>“Karşılaştır” sekmesine geçin</b>Aynı afetler altında dört dağıtım yönteminden hangisinin daha çok ve daha hızlı yardım ulaştırdığını görün.</div></li>
       </ol>
-      <p class="hint">Kısayollar: Boşluk/→ adım · P oynat/duraklat · S baştan · D deprem · F tümünü göster · +/− yakınlaştır · Esc iptal</p>
+      <p class="hint">Bir terimi anlamadınız mı? Yanındaki <b>?</b> düğmesine ya da üstteki <b>📖 Sözlük</b>'e basın.</p>
+      <p class="hint">Kısayollar: Boşluk/→ adım · P oynat/duraklat · S baştan · D deprem · Y yangın · F tümünü göster · N yer adları · M harita stili · +/− yakınlaştır · Esc iptal</p>
     </div>
     <footer><label class="hint" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="noGuide"> Bir daha gösterme</label>
       <button class="btn primary" id="guideClose">Başlayalım</button></footer>
+  </div>
+</div>
+
+<div class="modal" id="glossary" role="dialog" aria-modal="true" aria-labelledby="glTitle">
+  <div class="dialog">
+    <header><h2 id="glTitle">📖 Sözlük: ekrandaki terimler ne demek?</h2></header>
+    <div class="body"><dl class="gloss" id="glossList"></dl></div>
+    <footer><span class="hint" style="margin:0">Esc ile kapatın.</span><button class="btn primary" id="glossClose">Kapat</button></footer>
   </div>
 </div>
 
@@ -328,11 +417,39 @@ const REASON = {no_matching_vehicle: 'Bu türde araç yok', unreachable: 'Hiçbi
   not_selected_by_optimum: 'Araç başka göreve verildi (optimal)'};
 const ROAD = {open: 'açık', damaged: 'hasarlı', closed: 'kapalı'};
 const $ = id => document.getElementById(id);
+const METHOD = {greedy: 'Önce en acil (açgözlü)', optimal: 'En çok yardım (optimal)'};
+const HZ = {deprem: {ic: '⚡', name: 'Deprem', click: 'Deprem merkezini seçmek için haritaya tıklayın'},
+  yangin: {ic: '🔥', name: 'Yangın', click: 'Yangının başlayacağı noktaya tıklayın'},
+  sel: {ic: '🌊', name: 'Sel'}, heyelan: {ic: '⛰️', name: 'Heyelan', click: 'Heyelanın olacağı noktaya tıklayın'}};
+const THEMES = {
+  acik: {name: 'Açık', bg: '#f3f1ea', casing: '#ffffff', road: '#b8c3cf', bridge: '#64748b', node: '#94a3b8', label: '#475569', halo: '#f3f1ea', river1: '#bfdbfe', river2: '#93c5fd', text: '#0f172a', dz: '#7f1d1d', hub: '#0f172a'},
+  arazi: {name: 'Arazi', bg: '#e4ecd9', casing: '#fbfaf5', road: '#c9b38a', bridge: '#6b5b3e', node: '#8a7d63', label: '#3f4a32', halo: '#e4ecd9', river1: '#a5d8ff', river2: '#4dabf7', text: '#1c2412', dz: '#7f1d1d', hub: '#1f2d16', terrain: true},
+  gece: {name: 'Gece', bg: '#0f172a', casing: '#1e293b', road: '#475569', bridge: '#94a3b8', node: '#64748b', label: '#cbd5e1', halo: '#0f172a', river1: '#1e3a8a', river2: '#2563eb', text: '#f1f5f9', dz: '#fecaca', hub: '#e2e8f0'},
+  kontrast: {name: 'Yüksek kontrast', bg: '#ffffff', casing: '#ffffff', road: '#111827', bridge: '#000000', node: '#111827', label: '#000000', halo: '#ffffff', river1: '#93c5fd', river2: '#1d4ed8', text: '#000000', dz: '#000000', hub: '#000000', bold: true}};
+const GLOSS = [
+  ['yontem', 'Dağıtım yöntemi', 'Hangi aracın hangi ihtiyaç noktasına gideceğine karar veren kural. Ekranda iki seçenek var: “Önce en acil” ve “En çok yardım”.'],
+  ['acgozlu', 'Önce en acil (açgözlü)', 'Görevleri aciliyete göre sıralar; her görev için o anda ona ulaşabilen en yakın uygun aracı seçer. Her karar tek cümleyle açıklanabilir, ama ilk seçimler sonrakileri kısıtlayabilir.', 'Örnek: en acil nokta 90 koli istiyor; 100 koliluk araç oraya gider, 60 koli isteyen ikinci nokta küçük araçla yetinmek zorunda kalabilir.'],
+  ['optimal', 'En çok yardım (optimal)', 'Bütün araç–görev eşleşmelerini aynı anda değerlendirir (Macar yöntemi). Amaç: aciliyet × koli toplamını en büyük yapmak, eşitlikte süreyi en kısa tutmak. Yükü bölmeyle birlikte kullanılamaz.'],
+  ['kismi', 'Yükü böl (kısmi teslimat)', 'Bir noktanın ihtiyacı tek araca sığmıyorsa birden çok araç aynı noktaya kendi kapasitesi kadar götürür. Açıkken araçlar ihtiyacın bir kısmını erkenden ulaştırır.', 'Örnek: 150 koli isteyen nokta için 100 ve 50 koliluk iki araç birlikte gönderilir.'],
+  ['koruma', 'Büyük aracı sakla (koruma eşiği)', 'Yükü bölerken, kalan küçük bir yük için büyük bir aracı harcamamak içindir. Kalan yük, aracın kapasitesinin seçilen oranından azsa o araç bu iş için gönderilmez; başka bir nokta için saklanır.', 'Örnek (%50): 100 koliluk bir araç, yalnız 30 koli kalan bir yük için gönderilmez (30 < 50). 60 koli kalsaydı gönderilirdi.'],
+  ['aciliyet', 'Aciliyet', 'Afet noktasının ne kadar acil olduğunu gösteren 1–10 arası puan; haritada noktanın içinde yazar. Yüksek puanlı noktalara önce araç verilir.'],
+  ['koli', 'Koli / ekip', 'Lojistik araçları koli (gıda, su, battaniye) taşır; sağlık ve kurtarma araçları birer ekip götürür. Kapasite = bir aracın taşıyabileceği en çok koli.'],
+  ['yol', 'Açık · hasarlı · kapalı yol', 'Açık yolda süre normaldir. Hasarlı yolda (turuncu kesikli) süre iki katına çıkar. Kapalı yoldan (kırmızı, ✕) geçilemez.'],
+  ['rota', 'Yeni rota', 'Bir yol kapanınca veya açılınca etkilenen araç, bulunduğu yolun sonundaki kavşakta en kısa yolu yeniden hesaplar (Dijkstra / A*). Eski yolu gri kesikli çizgiyle görünür.'],
+  ['bekleyen', 'Bekleyen araç', 'Hedefine hiç açık yol kalmayan araç. Kırmızı halkayla yanıp söner; bir yol açılırsa yoluna devam eder.'],
+  ['adim', 'Adım ve dakika', 'Her adımda, yolda olan araçlardan en erken kavşağa varacak olan oraya ulaşır. Saat bu varış anının dakikasını gösterir.'],
+  ['afet', 'Afet türleri', 'Deprem: merkeze yakın yolları rastgele kapatır/hasarlar. Yangın: bir noktadan başlar ve her adımda büyür. Sel: nehir kenarındaki yolları ve köprüleri kapatır (yalnız nehirli haritalarda). Heyelan: küçük bir alandaki bütün yolları keser. Üzerinde araç olan yol o an değişmez.'],
+  ['karsilastir', 'Karşılaştır', 'Ekrandaki senaryoyu aynı afetler ve yol olaylarıyla, aynı dakikalarda, dört yöntemle baştan sona yeniden çalıştırır ve sonuçları yan yana koyar.'],
+];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 const fmt = (v, d = 2) => v == null ? '–' : Number(v).toLocaleString('tr-TR', {minimumFractionDigits: 0, maximumFractionDigits: d});
 const fmtT = v => v == null ? '–' : Number(v).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
 let PRESETS = [], MAP = null, STATE = null, PREV = null, selected = null, quakeMode = false, severity = 0.8;
+let hzKind = 'deprem', armed = false, fireSpeed = 0.08, fireMax = 2, slideR = 0.5, recent = [], showNames = null;
+let theme = (() => { try { return localStorage.getItem('ayros_stil') || 'acik'; } catch { return 'acik'; } })();
+if (!THEMES[theme]) theme = 'acik';
+const nm = id => { const n = nodeIdx[id]; return n && n.name && n.name !== id ? `${id} (${n.name})` : id; };
 let speed = 1, playing = false, busy = false, anim = null, animT = null, tab = 'vehicles', vfilter = 'all', showAll = false;
 let view = null, base = null, proj = null, unproj = null, nodeIdx = {}, roadIdx = {}, pairIdx = {};
 
@@ -393,22 +510,43 @@ function drawMap() {
   const s = STATE.snapshot, k = scale(), out = [];
   const T = animT ?? s.time_min;
   out.push(`<defs><marker id="arr" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0,1 L9,5 L0,9 z" fill="#fff"/></marker></defs>`);
-  out.push(`<rect x="${base.x - base.w}" y="${base.y - base.h}" width="${base.w * 3}" height="${base.h * 3}" fill="#f3f1ea"/>`);
+  const TH = THEMES[theme];
+  $('map').style.background = TH.bg;
+  out.push(`<radialGradient id="fireG"><stop offset="0" stop-color="#f97316" stop-opacity=".75"/><stop offset=".7" stop-color="#ef4444" stop-opacity=".45"/><stop offset="1" stop-color="#f59e0b" stop-opacity=".12"/></radialGradient>`);
+  out.push(`<pattern id="slideP" width="${14 * k}" height="${14 * k}" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="${14 * k}" height="${14 * k}" fill="#a8a29e" fill-opacity=".35"/><line x1="0" y1="0" x2="0" y2="${14 * k}" stroke="#78716c" stroke-width="${5 * k}" stroke-opacity=".55"/></pattern>`);
+  out.push(`<rect x="${base.x - base.w}" y="${base.y - base.h}" width="${base.w * 3}" height="${base.h * 3}" fill="${TH.bg}"/>`);
+  if (TH.terrain) { // Arazi stili: hafif yükselti lekeleri (yalnız süs)
+    for (let i = 0; i < 9; i++) { const cx = base.x + base.w * ((i * 37 % 100) / 100), cy = base.y + base.h * (0.2 + ((i * 53) % 60) / 100), r = base.w * (0.06 + (i % 3) * 0.03);
+      out.push(`<ellipse cx="${cx}" cy="${cy}" rx="${r * 1.4}" ry="${r}" fill="#c7d9b0" opacity=".55" pointer-events="none"/><ellipse cx="${cx}" cy="${cy}" rx="${r * 0.8}" ry="${r * 0.55}" fill="#b5cc98" opacity=".5" pointer-events="none"/>`); }
+  }
+  const hz = STATE.hazards || [];
+  for (const h of hz) if (h.kind === 'sel' && MAP.river.length) { // taşkın bandı nehrin altında
+    const dmg = (0.35 + 1.1 * h.level) * 200, cls = (0.15 + 0.45 * h.level) * 200;
+    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#38bdf8" stroke-opacity=".18" stroke-width="${dmg}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`);
+    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#0284c7" stroke-opacity=".22" stroke-width="${cls}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`);
+  }
   if (MAP.river.length) {
-    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#bfdbfe" stroke-width="${70}" stroke-linecap="round" stroke-linejoin="round"/>`);
-    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="#93c5fd" stroke-width="${18}" stroke-linecap="round" opacity=".55"/>`);
+    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="${TH.river1}" stroke-width="${70}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`);
+    out.push(`<polyline points="${poly(MAP.river)}" fill="none" stroke="${TH.river2}" stroke-width="${18}" stroke-linecap="round" opacity=".55" pointer-events="none"/>`);
     const rp = proj(MAP.river[Math.floor(MAP.river.length / 2)]);
-    out.push(`<text x="${rp[0] + 12}" y="${rp[1]}" font-size="${13 * k}" fill="#1d4ed8" opacity=".7" font-style="italic">Nehir</text>`);
+    out.push(`<text x="${rp[0] + 12}" y="${rp[1]}" font-size="${13 * k}" fill="${TH.river2}" font-style="italic" pointer-events="none">Nehir</text>`);
   }
   for (const q of STATE.earthquakes || []) {
     const c = proj([q.x_km, q.y_km]), r = q.radius_km * 100;
     out.push(`<circle cx="${c[0]}" cy="${c[1]}" r="${r}" fill="#ef4444" fill-opacity=".08" stroke="#dc2626" stroke-width="${2 * k}" stroke-dasharray="${10 * k} ${7 * k}" pointer-events="none"/>`);
   }
-  const W = {main: 5.5, secondary: 4, local: 2.6, bridge: 6.5};
+  for (const h of hz) {
+    if (h.kind === 'yangin') { const c = proj([h.x_km, h.y_km]);
+      out.push(`<circle cx="${c[0]}" cy="${c[1]}" r="${h.max_radius_km * 100}" fill="none" stroke="#f97316" stroke-opacity=".5" stroke-width="${1.5 * k}" stroke-dasharray="${3 * k} ${6 * k}" pointer-events="none"/>`);
+      out.push(`<circle class="${h.active ? 'flick' : ''}" cx="${c[0]}" cy="${c[1]}" r="${h.radius_km * 100}" fill="url(#fireG)" stroke="#ea580c" stroke-width="${2 * k}" pointer-events="none"/>`); }
+    if (h.kind === 'heyelan') { const c = proj([h.x_km, h.y_km]);
+      out.push(`<circle cx="${c[0]}" cy="${c[1]}" r="${h.radius_km * 100}" fill="url(#slideP)" stroke="#57534e" stroke-width="${2 * k}" pointer-events="none"/>`); }
+  }
+  const W = TH.bold ? {main: 6.5, secondary: 5, local: 3.6, bridge: 7.5} : {main: 5.5, secondary: 4, local: 2.6, bridge: 6.5};
   for (const r of MAP.roads) {
     const st = s.roads[r.id], pts = poly(roadPts(r)), w = W[r.type] * k;
-    out.push(`<polyline points="${pts}" fill="none" stroke="#fff" stroke-width="${w + 2.4 * k}" stroke-linecap="round" stroke-linejoin="round"/>`);
-    const stroke = st === 'closed' ? `stroke="#dc2626" stroke-dasharray="${3 * k} ${4 * k}"` : st === 'damaged' ? `stroke="#f59e0b" stroke-dasharray="${9 * k} ${5 * k}"` : `stroke="${r.type === 'bridge' ? '#64748b' : '#b8c3cf'}"`;
+    out.push(`<polyline points="${pts}" fill="none" stroke="${TH.casing}" stroke-width="${w + 2.4 * k}" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>`);
+    const stroke = st === 'closed' ? `stroke="#dc2626" stroke-dasharray="${3 * k} ${4 * k}"` : st === 'damaged' ? `stroke="#f59e0b" stroke-dasharray="${9 * k} ${5 * k}"` : `stroke="${r.type === 'bridge' ? TH.bridge : TH.road}"`;
     out.push(`<polyline points="${pts}" fill="none" ${stroke} stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`);
     if (st === 'closed') { const m = proj(along(roadPts(r), 0.5)), d = 5 * k; out.push(`<path d="M${m[0] - d},${m[1] - d}L${m[0] + d},${m[1] + d}M${m[0] + d},${m[1] - d}L${m[0] - d},${m[1] + d}" stroke="#b91c1c" stroke-width="${2.6 * k}" stroke-linecap="round" pointer-events="none"/>`); }
     out.push(`<polyline class="hit" data-road="${esc(r.id)}" points="${pts}" fill="none" stroke="transparent" stroke-width="${Math.max(14 * k, w + 8 * k)}" style="cursor:pointer"/>`);
@@ -437,16 +575,21 @@ function drawMap() {
   // Düğümler
   const taskByTarget = {};
   for (const t of s.tasks) (taskByTarget[t.target] = taskByTarget[t.target] || []).push(t);
+  const names = namesOn(), halo = `paint-order="stroke" stroke="${TH.halo}" stroke-width="${3.2 * k}" stroke-linejoin="round"`;
+  const named = n => n.name && n.name !== n.id;
   for (const n of MAP.nodes) {
     const [x, y] = proj([n.x, n.y]);
     if (n.type === 'intersection') {
-      out.push(`<circle cx="${x}" cy="${y}" r="${(MAP.nodes.length < 40 ? 4 : 2.2) * k}" fill="#94a3b8" pointer-events="none"/>`);
-      if (MAP.nodes.length < 40) out.push(`<text x="${x}" y="${y - 9 * k}" font-size="${11 * k}" text-anchor="middle" fill="#475569" font-weight="600" pointer-events="none">${esc(n.id)}</text>`);
+      out.push(`<circle data-node="${esc(n.id)}" cx="${x}" cy="${y}" r="${(MAP.nodes.length < 40 ? 4 : 2.2) * k}" fill="${TH.node}"/>`);
+      if (names && named(n) && (MAP.nodes.length <= 10 || view.w < base.w * 0.6)) out.push(`<text x="${x}" y="${y - 8 * k}" font-size="${10.5 * k}" text-anchor="middle" fill="${TH.label}" font-style="italic" ${halo} pointer-events="none">${esc(n.name)}</text>`);
+      else if (!names && MAP.nodes.length < 40) out.push(`<text x="${x}" y="${y - 9 * k}" font-size="${11 * k}" text-anchor="middle" fill="${TH.label}" font-weight="600" ${halo} pointer-events="none">${esc(n.id)}</text>`);
       continue;
     }
     if (n.type === 'aid_center') {
       const r = 11 * k;
-      out.push(`<g data-node="${esc(n.id)}"><rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="${4 * k}" fill="#0f172a" stroke="#fff" stroke-width="${2 * k}"/><text x="${x}" y="${y + 4 * k}" font-size="${10.5 * k}" fill="#fff" text-anchor="middle" font-weight="700">${esc(n.id)}</text></g>`);
+      out.push(`<g data-node="${esc(n.id)}"><rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="${4 * k}" fill="${TH.hub}" stroke="${TH.halo}" stroke-width="${2 * k}"/><text x="${x}" y="${y + 4 * k}" font-size="${10.5 * k}" fill="${TH.halo}" text-anchor="middle" font-weight="700">${esc(n.id)}</text>`);
+      if (names && named(n)) out.push(`<text x="${x}" y="${y + r + 13 * k}" font-size="${11.5 * k}" text-anchor="middle" font-weight="700" fill="${TH.text}" ${halo}>${esc(n.name)}</text>`);
+      out.push('</g>');
       continue;
     }
     const ts = taskByTarget[n.id] || [];
@@ -458,8 +601,10 @@ function drawMap() {
     const r = 12 * k;
     out.push(`<g data-node="${esc(n.id)}"><circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${3.2 * k}" ${unreachable ? `stroke-dasharray="${4 * k} ${3 * k}"` : ''}/>`);
     out.push(`<text x="${x}" y="${y + 4 * k}" font-size="${10 * k}" text-anchor="middle" font-weight="700" fill="#7f1d1d">${n.urgency ?? ''}</text>`);
-    out.push(`<text x="${x}" y="${y - r - 5 * k}" font-size="${12 * k}" text-anchor="middle" font-weight="700" fill="#7f1d1d" paint-order="stroke" stroke="#f3f1ea" stroke-width="${3 * k}">${esc(n.id)}</text></g>`);
+    out.push(`<text x="${x}" y="${y - r - 5 * k}" font-size="${12 * k}" text-anchor="middle" font-weight="700" fill="${TH.dz}" ${halo}>${esc(n.id)}${names && named(n) ? ' · ' + esc(n.name) : ''}</text></g>`);
   }
+  for (const h of hz) if (h.kind === 'yangin' || h.kind === 'heyelan') { const c = proj([h.x_km, h.y_km]);
+    out.push(`<text x="${c[0]}" y="${c[1] + 8 * k}" font-size="${22 * k}" text-anchor="middle" pointer-events="none">${h.kind === 'yangin' ? '🔥' : '⛰️'}</text>`); }
   for (const q of STATE.earthquakes || []) { const c = proj([q.x_km, q.y_km]), d = 11 * k; out.push(`<path d="M${c[0] - d},${c[1] - d}L${c[0] + d},${c[1] + d}M${c[0] + d},${c[1] - d}L${c[0] - d},${c[1] + d}" stroke="#b91c1c" stroke-width="${4 * k}" stroke-linecap="round" pointer-events="none"/>`); }
   // Araçlar
   const spots = {}, spotsCount = {}, placed = [];
@@ -482,7 +627,7 @@ function drawMap() {
     if (v.status === 'blocked') out.push(`<circle class="pulse" cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#dc2626" stroke-width="${3 * k}"/>`);
     if (selected === v.id) out.push(`<circle cx="${x}" cy="${y}" r="${r + 5 * k}" fill="none" stroke="${c}" stroke-width="${2.5 * k}"/>`);
     out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${v.status === 'blocked' ? '#dc2626' : v.status === 'arrived' ? '#16a34a' : '#fff'}" stroke-width="${2.5 * k}"/>${glyph}`);
-    if (idx === 1 || selected === v.id) out.push(`<text x="${x}" y="${y + r + 11 * k}" font-size="${10.5 * k}" text-anchor="middle" font-weight="700" fill="#0f172a" paint-order="stroke" stroke="#fff" stroke-width="${3 * k}">${esc(v.id)}${idx === 1 && spotsCount[key] > 1 && selected !== v.id ? ' +' + (spotsCount[key] - 1) : ''}</text>`);
+    if (idx === 1 || selected === v.id) out.push(`<text x="${x}" y="${y + r + 11 * k}" font-size="${10.5 * k}" text-anchor="middle" font-weight="700" fill="${TH.text}" paint-order="stroke" stroke="${TH.halo}" stroke-width="${3 * k}">${esc(v.id)}${idx === 1 && spotsCount[key] > 1 && selected !== v.id ? ' +' + (spotsCount[key] - 1) : ''}</text>`);
     out.push('</g>');
   }
   $('map').innerHTML = out.join('');
@@ -495,7 +640,12 @@ function legend() {
     `<span>${line('stroke="#b8c3cf"')} Açık yol</span>`, `<span><svg width="16" height="16"><rect x="1" y="1" width="14" height="14" rx="3" fill="#0f172a"/></svg> Yardım merkezi</span>`,
     `<span>${line('stroke="#f59e0b"', 'stroke-dasharray="6 4"')} Hasarlı (×2 süre)</span>`, `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#fff" stroke="#dc2626" stroke-width="2.5"/></svg> Afet noktası (sayı: aciliyet)</span>`,
     `<span>${line('stroke="#dc2626"', 'stroke-dasharray="2 4"')} Kapalı yol</span>`, `<span>${dot('#2563eb', '<rect x="4" y="5" width="8" height="6" fill="#fff"/>')}${dot('#7c3aed', '<path d="M4 8H12M8 4V12" stroke="#fff" stroke-width="2"/>')}${dot('#0f766e', '<path d="M8 3L12 11H4Z" fill="#fff"/>')} Lojistik · Sağlık · Kurtarma</span>`,
-    `<span>${line('stroke="#334155"', 'stroke-dasharray="7 5" opacity=".5"')} Eski rota</span>`, `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/></svg> İhtiyacı karşılandı</span>`,
+    `<span>${line('stroke="#334155"', 'stroke-dasharray="7 5" opacity=".5"')} Vazgeçilen eski rota</span>`, `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/></svg> İhtiyacı karşılandı</span>`,
+    ...[...new Set((STATE?.hazards || []).map(h => h.kind))].map(kind => ({
+      deprem: `<span><svg width="16" height="16"><circle cx="8" cy="8" r="6.5" fill="#ef444422" stroke="#dc2626" stroke-dasharray="3 2"/></svg> Deprem etki alanı</span>`,
+      yangin: `<span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#f97316" fill-opacity=".6" stroke="#ea580c"/></svg> Yangın (her adımda büyür)</span>`,
+      sel: `<span><svg width="26" height="12"><rect y="1" width="26" height="10" fill="#38bdf8" fill-opacity=".35"/></svg> Taşkın alanı</span>`,
+      heyelan: `<span><svg width="16" height="16"><circle cx="8" cy="8" r="7" fill="#a8a29e" stroke="#57534e"/></svg> Heyelan (yollar kapalı)</span>`}[kind])),
   ].join('');
 }
 
@@ -510,7 +660,7 @@ function kpis() {
     card('Yolda', L.reserved, 'koli', 'Araçlara yüklenmiş, henüz ulaşmamış koli') +
     card('Atanamayan', L.unassigned, 'koli', 'Araç, kapasite veya yol yetersizliği nedeniyle araç verilemeyen koli') +
     card('Ekip varışı', teams.filter(t => t.team_arrived).length, `/ ${teams.length}`, 'Sağlık ve kurtarma ekiplerinin hedefe varışı') +
-    card('Bekleyen', blocked, '', blocked ? 'Hedefe yolu kalmayan araç sayısı' : 'Bütün araçlar ilerleyebiliyor', '', blocked ? 'alert' : '');
+    card('Mahsur araç', blocked, '', blocked ? 'Hedefe hiç açık yolu kalmayan, bekleyen araç sayısı' : 'Bütün araçlar ilerleyebiliyor', '', blocked ? 'alert' : '');
 }
 function iconFor(svc, size = 26) {
   const g = svc === 'medical' ? '<path d="M7 13H19M13 7V19" stroke="#fff" stroke-width="3"/>' : svc === 'rescue' ? '<path d="M13 6L19 18H7Z" fill="#fff"/>' : '<rect x="7.5" y="9" width="11" height="8" rx="1.5" fill="#fff"/>';
@@ -525,11 +675,11 @@ function vehicles() {
   const list = s.vehicles.filter(match);
   $('vlist').innerHTML = list.length ? list.map(v => {
     const f = MAP.fleet[v.id], t = v.task_id && tasks[v.task_id], unit = f.service === 'logistics' ? 'koli' : 'ekip';
-    const what = t ? `${esc(t.target)} · yük ${v.load}/${f.capacity} ${unit}` : `${SERVICE[f.service]} · kapasite ${f.capacity} ${unit}`;
+    const what = t ? `→ ${esc(nm(t.target))} · yük ${v.load}/${f.capacity} ${unit}` : `${SERVICE[f.service]} · kapasite ${f.capacity} ${unit}`;
     const eta = v.arrival_at != null ? `${fmtT(v.arrival_at)}. dk'da ulaştı` : v.reroute_pending ? 'sonraki kavşakta yeni rota hesaplanacak' : v.eta_min != null ? `tahmini varış ${fmtT(v.eta_min)}. dk` : v.status === 'blocked' ? 'hedefe yol yok' : '';
     const prog = v.task_id && v.eta_min ? Math.min(100, 100 * s.time_min / v.eta_min) : v.status === 'arrived' ? 100 : 0;
     return `<div class="vcard ${selected === v.id ? 'sel' : ''}" data-vid="${esc(v.id)}" tabindex="0" role="button" aria-label="${esc(v.id)} aracını seç">
-      <div class="h">${iconFor(f.available ? f.service : 'logistics')}<b>${esc(v.id)}</b><span class="d" style="margin:0">${esc(MAP.centers[v.id])} merkezi</span><span class="pill p-${v.status}">${VSTATUS[v.status]}</span></div>
+      <div class="h">${iconFor(f.available ? f.service : 'logistics')}<b>${esc(v.id)}</b><span class="d" style="margin:0">${esc(nm(MAP.centers[v.id]))}</span><span class="pill p-${v.status}">${VSTATUS[v.status]}</span></div>
       <div class="d">${what}${eta ? ' · ' + eta : ''}${v.reroutes ? ` · <b style="color:var(--warn)">${v.reroutes} kez yeni rota</b>` : ''}</div>
       ${v.task_id ? `<div class="bar"><i style="width:${prog}%;background:${v.status === 'blocked' ? 'var(--bad)' : COLOR[f.service]}"></i></div>` : ''}</div>`;
   }).join('') : '<div class="empty">Bu filtrede araç yok.</div>';
@@ -551,7 +701,7 @@ function tasksPane() {
   const order = Object.keys(by).sort((a, b) => (nodeIdx[b]?.urgency || 0) - (nodeIdx[a]?.urgency || 0) || a.localeCompare(b));
   $('tlist').innerHTML = order.map(target => {
     const n = nodeIdx[target] || {};
-    return `<div class="tgroup"><div class="gh">${esc(target)} <span class="urg">aciliyet ${n.urgency ?? '–'}</span><span class="hint" style="margin:0 0 0 auto;font-weight:400">${n.affected ?? '–'} afetzede · ${n.injured ?? '–'} yaralı</span></div>` +
+    return `<div class="tgroup"><div class="gh">${esc(nm(target))} <span class="urg">aciliyet ${n.urgency ?? '–'}</span><span class="hint" style="margin:0 0 0 auto;font-weight:400">${n.affected ?? '–'} afetzede · ${n.injured ?? '–'} yaralı</span></div>` +
       by[target].map(t => {
         const done = t.service === 'logistics' ? t.delivered : (t.team_arrived ? 1 : 0), R = Math.max(t.requested, 1);
         return `<div class="trow"><div class="l"><span>${iconFor(t.service, 18).replace('class="icon"', 'class="icon" style="display:inline-grid;vertical-align:middle;margin-right:4px"')}<b>${SERVICE[t.service]}</b> · ${t.requested} ${t.unit}</span><span class="st-${t.status}"><b>${TSTATUS[t.status] || t.status}</b></span></div>
@@ -583,9 +733,11 @@ function eventsPane() {
 function header() {
   const s = STATE.snapshot, assigned = s.vehicles.filter(v => v.task_id), arrived = assigned.filter(v => v.status === 'arrived').length;
   const sched = STATE.scheduled_events.map(e => `${e.after_step}. adımdan sonra ${Object.entries(e.changes).map(([k, v]) => k + ' ' + ROAD[v]).join(', ')}${e.applied ? ' ✓' : ''}`).join(' · ');
-  const method = STATE.method === 'optimal' ? 'Optimal atama' : 'Açgözlü atama';
-  const partial = STATE.partial.enabled ? ` · kısmi teslimat${STATE.partial.protect_ratio ? ' + koruma %' + Math.round(100 * STATE.partial.protect_ratio) : ''}` : '';
-  $('mapTitle').innerHTML = `<b>${esc(STATE.title)}</b><div>${esc(method + partial)}${sched ? ' · Olay: ' + esc(sched) : ''}</div>`;
+  const method = METHOD[STATE.method];
+  const partial = STATE.partial.enabled ? ` · yük bölünüyor${STATE.partial.protect_ratio ? ' · büyük araç saklanıyor (%' + Math.round(100 * STATE.partial.protect_ratio) + ')' : ''}` : '';
+  const pend = (PRESETS.find(x => x.key === STATE.preset)?.tags || []).filter(t => ['Yangın', 'Sel (taşkın)', 'Heyelan'].includes(t));
+  $('mapTitle').innerHTML = `<b>${esc(STATE.title)}</b><div>${esc(method + partial)}${sched ? ' · Olay: ' + esc(sched) : ''}${pend.length && !(STATE.hazards || []).length ? ' · Bu senaryoda ilk varışlardan sonra ' + esc(pend.join(', ').toLowerCase()) + ' çıkacak' : ''}</div>`;
+  story();
   $('clockT').textContent = fmtT(animT ?? s.time_min) + ' dk';
   $('clockS').textContent = `${s.step}. adım${s.can_advance ? '' : ' · simülasyon bitti'}`;
   $('progS').textContent = `Hedefe varan araç ${arrived}/${assigned.length}`;
@@ -598,14 +750,88 @@ function header() {
 function syncSettings() {
   const opt = STATE.method === 'optimal';
   $('mGreedy').setAttribute('aria-pressed', !opt); $('mOptimal').setAttribute('aria-pressed', opt);
-  $('methodHint').textContent = opt ? 'Optimal: aynı kurallarla toplam (aciliyet × talep) en büyük olacak şekilde Macar yöntemiyle eşleştirir. Kısmi teslimatla birlikte kullanılamaz.'
-                                    : 'Açgözlü: en acil görevden başlar, ona ulaşabilen en yakın uygun aracı seçer. Kararları tek cümleyle açıklanır.';
   $('partial').checked = STATE.partial.enabled; $('partial').disabled = opt;
   $('ratio').value = STATE.partial.protect_ratio; $('ratio').disabled = !STATE.partial.enabled;
-  $('ratioVal').textContent = STATE.partial.protect_ratio ? '%' + Math.round(100 * STATE.partial.protect_ratio) : 'kapalı';
-  document.querySelectorAll('.sc').forEach(b => b.setAttribute('aria-checked', b.dataset.key === STATE.preset));
+  ratioText(STATE.partial.protect_ratio);
+  const river = !!STATE.river;
+  $('floodBtn').disabled = !river; $('floodBtn').title = river ? '' : 'Bu haritada nehir yok';
+  if (!river && hzKind === 'sel') pickHazard('deprem', false);
+  hazardList();
+  document.querySelectorAll('.sc').forEach(b => { b.setAttribute('aria-checked', b.dataset.key === STATE.preset); if (b.dataset.key === STATE.preset) b.closest('details').open = true; });
 }
-function render() { if (!STATE || !MAP) return; header(); kpis(); drawMap(); if (!animT) { vehicles(); tasksPane(); eventsPane(); } }
+function namesOn() { return showNames ?? (MAP ? MAP.nodes.length <= 60 : true); }
+function ratioText(v) {
+  $('ratioVal').textContent = v ? '%' + Math.round(100 * v) : 'kapalı';
+  const pct = Math.round(100 * v);
+  $('ratioHint').innerHTML = !$('partial').checked ? 'Bu ayar yalnız <b>Yükü böl</b> açıkken çalışır.'
+    : !v ? '<b>Kapalı:</b> kalan yük ne kadar küçük olursa olsun, uygun her araç gönderilebilir.'
+    : `<b>%${pct}:</b> kalan yük aracın kapasitesinin %${pct}'inden azsa o araç bu iş için gönderilmez, başka bir nokta için saklanır.<br><b>Örnek:</b> 100 koliluk araç, ${pct} koliden az kalan bir yük için yola çıkmaz.`;
+}
+function floodText() {
+  const L = Number($('flevel').value), c = 0.15 + 0.45 * L, d = 0.35 + 1.1 * L;
+  $('flVal').textContent = '%' + Math.round(100 * L);
+  $('flHint').textContent = `Nehre ${fmt(c, 2)} km'ye kadar olan yollar kapanır, ${fmt(d, 2)} km'ye kadar olanlar hasarlanır. Köprüler: ${L >= 0.7 ? 'kapanır' : L >= 0.4 ? 'hasarlanır' : 'etkilenmez'}.`;
+}
+function pickHazard(kind, arm = true) {
+  hzKind = kind;
+  for (const k of Object.keys(HZ)) $('opt-' + k).hidden = k !== kind;
+  setArmed(arm && kind !== 'sel');
+}
+function setArmed(on) {
+  armed = on; quakeMode = on && hzKind === 'deprem';
+  document.querySelectorAll('.hz').forEach(b => { b.setAttribute('aria-pressed', on && b.dataset.hz === hzKind); b.classList.toggle('sel', b.dataset.hz === hzKind); });
+  $('map').classList.toggle('quake', on);
+  $('banner').textContent = on ? `${HZ[hzKind].ic} ${HZ[hzKind].click} · Esc ile iptal` : '';
+  $('banner').style.display = on ? 'block' : 'none';
+}
+function hazardMsg(s) {
+  const h = s.hazards[s.hazards.length - 1], none = !h.closed && !h.damaged;
+  return `${HZ[h.kind].ic} ${h.label}: ${h.closed} yol kapandı, ${h.damaged} yol hasarlandı` + (h.protected_roads ? ` (üzerinde araç olan ${h.protected_roads} yol korundu)` : '') + '.' +
+    (none ? ' Bu bölgede etkilenen yol yok; başka bir yer deneyin.' : h.kind === 'yangin' ? ' Yangın her adımda büyüyecek.' : ' Araçlar sonraki kavşakta yeni yol arayacak.');
+}
+function hazardList() {
+  const hz = STATE.hazards || [];
+  $('hzlist').innerHTML = hz.map(h => `<div class="hzrow"><span>${HZ[h.kind].ic}</span><span><b>${esc(h.label)}</b> · ${fmtT(h.time_min)}. dk · ${h.closed} kapalı, ${h.damaged} hasarlı${h.kind === 'yangin' ? ` · yarıçap ${fmt(h.radius_km, 1)} km${h.active ? ' (büyüyor)' : ''}` : ''}</span></div>`).join('');
+}
+function story() {
+  const s = STATE.snapshot, L = s.logistics, assigned = s.vehicles.filter(v => v.task_id);
+  const moving = assigned.filter(v => ['en_route', 'ready'].includes(v.status)).length, arrived = assigned.filter(v => v.status === 'arrived').length, blocked = assigned.filter(v => v.status === 'blocked').length;
+  const targetOf = id => s.tasks.find(t => t.id === id)?.target ?? id;
+  let ic = '📍', text = '';
+  const rank = {roads_changed: 6, route_blocked: 5, route_changed: 4, delivered: 3, partially_delivered: 3, team_arrived: 3, node_reached: 1, departed: 0};
+  const ev = recent.filter(e => e.kind in rank).sort((a, b) => rank[b.kind] - rank[a.kind]);
+  const e = ev[0];
+  if (!s.can_advance) {
+    ic = '🏁'; text = `<b>Simülasyon bitti (${fmtT(s.time_min)}. dk).</b> ${L.delivered}/${L.requested} koli teslim edildi.` + (L.unassigned ? ` ${L.unassigned} koliye araç verilemedi (Görevler sekmesinde nedeni yazar).` : '') +
+      (blocked ? ` ${blocked} araç yolu kapandığı için hedefe ulaşamadı.` : '') + ' Başka yöntemlerle kıyaslamak için <b>Karşılaştır</b> sekmesine geçin.';
+  } else if (!e) {
+    const top = [...s.tasks].sort((a, b) => (nodeIdx[b.target]?.urgency || 0) - (nodeIdx[a.target]?.urgency || 0))[0];
+    ic = '🚚'; text = `<b>Plan hazır:</b> ${assigned.length} araç görevlendirildi.` + (top ? ` En acil yer: <b>${esc(nm(top.target))}</b> (aciliyet ${nodeIdx[top.target]?.urgency}).` : '') + ' Başlamak için ▶ <b>Oynat</b>\'a basın.';
+  } else if (e.kind === 'roads_changed') {
+    const src = (STATE.change_log || []).filter(x => Math.abs(x.time_min - e.time_min) < 1e-6).pop()?.source;
+    const SRC = {'yangın': ['🔥', (STATE.hazards || []).some(h => h.kind === 'yangin' && h.time_min < e.time_min - 1e-6) ? 'Yangın büyüyor' : 'Yangın çıktı'],
+      'sel (taşkın)': ['🌊', 'Sel (taşkın)'], 'heyelan': ['⛰️', 'Heyelan'], 'deprem': ['⚡', 'Deprem'], 'zamanlanmış olay': ['🚧', 'Planlanmış yol olayı'], 'elle': ['🛣️', 'Elle yol değişikliği']};
+    const c = Object.values(e.changes), cl = c.filter(v => v === 'closed').length, dm = c.filter(v => v === 'damaged').length, op = c.filter(v => v === 'open').length;
+    const [sic, slabel] = SRC[src] || ['🚧', 'Yol olayı'];
+    ic = sic;
+    text = `<b>${esc(slabel)}:</b> ${[cl && cl + ' yol kapandı', dm && dm + ' yol hasarlandı', op && op + ' yol açıldı'].filter(Boolean).join(', ')}. Etkilenen araçlar bir sonraki kavşakta yeni yol arayacak.`;
+  } else if (e.kind === 'route_blocked') { ic = '⚠️'; text = `<b>${esc(e.vehicle_id)}</b>, ${esc(nm(e.node))} kavşağında durdu: hedefine giden açık yol kalmadı. Bir yol açılırsa devam eder.`; }
+  else if (e.kind === 'route_changed') { ic = '↻'; text = `<b>${esc(e.vehicle_id)}</b>, ${esc(nm(e.node))} kavşağında yolunu değiştirdi; yeni rotayla kalan süre ${fmt(e.remaining_time_min, 1)} dk.`; }
+  else if (e.kind === 'delivered' || e.kind === 'partially_delivered') { ic = '✅'; text = `<b>${esc(e.vehicle_id)}</b>, ${esc(nm(targetOf(e.task_id)))} noktasına ${e.quantity} ${e.unit} bıraktı${e.kind === 'delivered' ? '; buranın ihtiyacı karşılandı' : ' (ihtiyacın bir kısmı)'}.`; }
+  else if (e.kind === 'team_arrived') { ic = '🩺'; text = `<b>${esc(e.vehicle_id)}</b> ekibi ${esc(nm(targetOf(e.task_id)))} noktasına ulaştı.`; }
+  else { ic = '🚚'; text = `<b>${esc(e.vehicle_id)}</b>, ${esc(nm(e.node))} kavşağından geçti ve yoluna devam ediyor.`; }
+  const more = ev.filter(x => x.kind !== 'node_reached' && x.kind !== 'departed').length - (e && rank[e.kind] > 1 ? 1 : 0);
+  if (more > 0 && s.can_advance) text += ` <span style="color:var(--muted)">(+${more} olay daha: Olaylar sekmesi)</span>`;
+  const fires = (STATE.hazards || []).filter(h => h.kind === 'yangin' && h.active);
+  $('storyIc').textContent = ic; $('storyText').innerHTML = text;
+  $('storyNow').textContent = `Şu an ${fmtT(animT ?? s.time_min)}. dk · ${moving} araç yolda · ${arrived} araç hedefte` + (blocked ? ` · ${blocked} araç bekliyor` : '') + ` · ${L.delivered}/${L.requested} koli teslim` + (fires.length ? ` · 🔥 yangın büyüyor (${fmt(fires[0].radius_km, 1)} km)` : '');
+}
+function openGloss(term) {
+  $('glossary').classList.add('on');
+  document.querySelectorAll('#glossList > div').forEach(d => d.classList.toggle('hl', d.dataset.term === term));
+  const el = term && document.querySelector(`#glossList [data-term="${term}"]`); if (el) el.scrollIntoView({block: 'center'});
+}
+function render() { if (!STATE || !MAP) return; legend(); hazardList(); header(); kpis(); drawMap(); if (!animT) { vehicles(); tasksPane(); eventsPane(); } }
 
 /* ---------- Animasyon ---------- */
 function animateTo(next) {
@@ -624,8 +850,10 @@ function animateTo(next) {
   });
 }
 function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animT = null; }
-function announce(before, after) {
+function announce(before, after, quiet = false) {
   const fresh = after.snapshot.events.slice(before.events.length);
+  recent = fresh;
+  if (quiet) return;
   for (const e of fresh) {
     if (e.kind === 'delivered') toast(`✓ ${eventText(e)}`, 'ok');
     else if (e.kind === 'route_changed') toast(`↻ ${eventText(e)}`);
@@ -647,7 +875,7 @@ function stopPlay() { playing = false; if (STATE) header(); }
 /* ---------- Komutlar ---------- */
 async function reset(opts = {}) {
   stopPlay(); stopAnim();
-  const preset = opts.preset ?? STATE?.preset ?? 'normal';
+  const preset = opts.preset ?? STATE?.preset ?? 'egitim';
   const p = PRESETS.find(x => x.key === preset);
   const body = {preset, method: opts.method ?? (opts.preset ? p.method : STATE?.method)};
   body.partial = opts.partial ?? (opts.preset ? p.partial : STATE?.partial.enabled);
@@ -655,20 +883,16 @@ async function reset(opts = {}) {
   if (body.method === 'optimal') { body.partial = false; body.protect_ratio = 0; }
   if (!body.partial) body.protect_ratio = 0;
   const presetChanged = !STATE || STATE.preset !== preset;
-  STATE = await api('POST', '/api/reset', body); PREV = null;
+  STATE = await api('POST', '/api/reset', body); PREV = null; recent = [];
   if (presetChanged || !STATE.snapshot.vehicles.some(v => v.id === selected && v.task_id)) selected = null;
   MAP = await api('GET', '/api/map'); indexMap(); setViewBox(); legend(); syncSettings();
   $('cmpOut').innerHTML = ''; setQuake(false); render();
 }
 async function act(fn, okText, quiet = false) {
-  try { stopPlay(); stopAnim(); const before = STATE.snapshot; STATE = await fn(); PREV = null; if (!quiet) announce({events: before.events}, STATE); render(); if (okText) toast(typeof okText === 'function' ? okText(STATE) : okText, 'ok'); }
+  try { stopPlay(); stopAnim(); const before = STATE.snapshot; STATE = await fn(); PREV = null; announce({events: before.events}, STATE, quiet); render(); if (okText) toast(typeof okText === 'function' ? okText(STATE) : okText, 'ok'); }
   catch (err) { toast(err.message, 'err'); }
 }
-function setQuake(on) {
-  quakeMode = on; $('quakeBtn').setAttribute('aria-pressed', on);
-  $('quakeBtn').textContent = on ? '✕ Deprem modunu iptal et' : '⚡ Deprem oluştur';
-  $('map').classList.toggle('quake', on); $('banner').style.display = on ? 'block' : 'none';
-}
+function setQuake(on) { if (on) pickHazard('deprem'); else setArmed(false); }
 function select(id) { selected = selected === id ? null : id; if (selected) switchTab('vehicles'); render(); }
 function switchTab(name) {
   tab = name;
@@ -708,11 +932,12 @@ function tipFor(target) {
   if (vg) { const v = s.vehicles.find(x => x.id === vg.dataset.vehicle), f = MAP.fleet[v.id];
     return `<b>${esc(v.id)}</b> · ${SERVICE[f.service]}<div class="m">${VSTATUS[v.status]} · yük ${v.load}/${f.capacity}</div><div class="m">${v.reroute_pending ? 'Yol değişti: sonraki kavşakta yeni rota' : v.eta_min != null && v.status !== 'arrived' ? 'Tahmini varış ' + fmtT(v.eta_min) + '. dk' : v.arrival_at != null ? fmtT(v.arrival_at) + '. dk\'da ulaştı' : v.status === 'blocked' ? 'Hedefe yol yok' : ''}</div><div class="m">Tıklayın: rotayı göster</div>`; }
   if (ng) { const n = nodeIdx[ng.dataset.node];
-    if (n.type === 'aid_center') { const vs = s.vehicles.filter(v => MAP.centers[v.id] === n.id); return `<b>${esc(n.id)} · Yardım merkezi</b><div class="m">${vs.length} araç: ${vs.map(v => esc(v.id)).join(', ')}</div>`; }
+    if (n.type === 'intersection') return `<b>${esc(nm(n.id))}</b><div class="m">Kavşak</div>`;
+    if (n.type === 'aid_center') { const vs = s.vehicles.filter(v => MAP.centers[v.id] === n.id); return `<b>${esc(nm(n.id))} · Yardım merkezi (depo)</b><div class="m">${vs.length} araç: ${vs.map(v => esc(v.id)).join(', ')}</div>`; }
     const ts = s.tasks.filter(t => t.target === n.id);
-    return `<b>${esc(n.id)} · Afet noktası</b><div class="m">Aciliyet ${n.urgency} · ${n.affected} afetzede · ${n.injured} yaralı</div>` + ts.map(t => `<div>${SERVICE[t.service]}: ${t.service === 'logistics' ? `${t.delivered}/${t.requested} koli` : (t.team_arrived ? 'ekip ulaştı' : 'ekip bekleniyor')} · ${TSTATUS[t.status]}</div>`).join(''); }
+    return `<b>${esc(nm(n.id))} · Afet noktası</b><div class="m">Aciliyet ${n.urgency} · ${n.affected} afetzede · ${n.injured} yaralı</div>` + ts.map(t => `<div>${SERVICE[t.service]}: ${t.service === 'logistics' ? `${t.delivered}/${t.requested} koli` : (t.team_arrived ? 'ekip ulaştı' : 'ekip bekleniyor')} · ${TSTATUS[t.status]}</div>`).join(''); }
   if (rg) { const r = roadIdx[rg.dataset.road], st = s.roads[r.id];
-    return `<b>${esc(r.id)}</b> · ${esc(r.source)} – ${esc(r.target)}<div class="m">${ROAD[st]} · ${fmt(r.distance_km)} km · ${fmt(r.travel_time_min)} dk${st === 'damaged' ? ' (hasarla ×2)' : ''}</div><div class="m">Tıklayın: durumunu değiştir</div>`; }
+    return `<b>${esc(r.id)}</b> · ${esc(nm(r.source))} – ${esc(nm(r.target))}<div class="m">${r.type === 'bridge' ? 'köprü · ' : ''}${ROAD[st]} · ${fmt(r.distance_km)} km · ${fmt(r.travel_time_min)} dk${st === 'damaged' ? ' (hasarla ×2)' : ''}</div><div class="m">Tıklayın: durumunu değiştir</div>`; }
   return null;
 }
 function openRoadMenu(id, ev) {
@@ -747,12 +972,16 @@ window.addEventListener('pointermove', ev => {
 window.addEventListener('pointerup', ev => {
   const d = drag; drag = null; $('map').classList.remove('drag');
   if (!d || d.moved || !ev.target.closest || !ev.target.closest('#map')) return;
-  if (quakeMode) {
-    const km = unproj([svgPoint(ev).x, svgPoint(ev).y]);
-    const body = {x_km: Math.round(km[0] * 100) / 100, y_km: Math.round(km[1] * 100) / 100, radius_km: Number($('qradius').value), severity};
-    setQuake(false);
-    act(() => api('POST', '/api/earthquake', body), s => { const q = s.earthquakes[s.earthquakes.length - 1];
-      return `Deprem: ${q.closed} yol kapandı, ${q.damaged} yol hasarlandı${q.protected_roads ? ` (üzerinde araç olan ${q.protected_roads} yol korundu)` : ''}. Araçlar sonraki kavşakta yeni rota hesaplar.`; });
+  if (armed) {
+    const km = unproj([svgPoint(ev).x, svgPoint(ev).y]), x = Math.round(km[0] * 100) / 100, y = Math.round(km[1] * 100) / 100, kind = hzKind;
+    setArmed(false);
+    if (kind === 'deprem') {
+      const body = {x_km: x, y_km: y, radius_km: Number($('qradius').value), severity};
+      act(() => api('POST', '/api/earthquake', body), hazardMsg);
+    } else {
+      const params = kind === 'yangin' ? {x_km: x, y_km: y, growth_km_per_min: fireSpeed, max_radius_km: fireMax, start_radius_km: Math.min(0.5, fireMax)} : {x_km: x, y_km: y, radius_km: slideR};
+      act(() => api('POST', '/api/hazard', {kind, params}), hazardMsg);
+    }
     return;
   }
   const vg = ev.target.closest('[data-vehicle]'); if (vg) { closePop(); return select(vg.dataset.vehicle); }
@@ -776,14 +1005,26 @@ $('runBtn').onclick = () => act(() => api('POST', '/api/run'), s => {
 }, true);
 $('resetBtn').onclick = () => reset().catch(e => toast(e.message, 'err'));
 $('speed').addEventListener('click', e => { const b = e.target.closest('[data-sp]'); if (!b) return; speed = Number(b.dataset.sp); $('speed').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-$('mGreedy').onclick = () => reset({method: 'greedy'}).then(() => toast('Açgözlü atamayla baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
-$('mOptimal').onclick = () => reset({method: 'optimal', partial: false}).then(() => toast('Optimal atamayla baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
-$('partial').onchange = () => reset({partial: $('partial').checked, protect_ratio: $('partial').checked ? Number($('ratio').value) : 0}).then(() => toast(`Kısmi teslimat ${$('partial').checked ? 'açık' : 'kapalı'}; baştan başlatıldı.`)).catch(e => toast(e.message, 'err'));
-$('ratio').oninput = () => { const v = Number($('ratio').value); $('ratioVal').textContent = v ? '%' + Math.round(100 * v) : 'kapalı'; };
-$('ratio').onchange = () => reset({protect_ratio: Number($('ratio').value)}).then(() => toast('Koruma eşiği değişti; baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
+$('mGreedy').onclick = () => reset({method: 'greedy'}).then(() => toast('“Önce en acil” yöntemiyle baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
+$('mOptimal').onclick = () => reset({method: 'optimal', partial: false}).then(() => toast('“En çok yardım” yöntemiyle baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
+$('partial').onchange = () => reset({partial: $('partial').checked, protect_ratio: $('partial').checked ? Number($('ratio').value) : 0}).then(() => toast(`Yükü bölme ${$('partial').checked ? 'açık' : 'kapalı'}; baştan başlatıldı.`)).catch(e => toast(e.message, 'err'));
+$('ratio').oninput = () => ratioText(Number($('ratio').value));
+$('ratio').onchange = () => reset({protect_ratio: Number($('ratio').value)}).then(() => toast('“Büyük aracı sakla” ayarı değişti; baştan başlatıldı.')).catch(e => toast(e.message, 'err'));
 $('qradius').oninput = () => { $('qrVal').textContent = $('qradius').value + ' km'; };
 document.querySelectorAll('[data-sev]').forEach(b => b.onclick = () => { severity = Number(b.dataset.sev); document.querySelectorAll('[data-sev]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
-$('quakeBtn').onclick = () => setQuake(!quakeMode);
+document.querySelectorAll('.hz').forEach(b => b.onclick = () => { if (armed && hzKind === b.dataset.hz) setArmed(false); else pickHazard(b.dataset.hz); });
+$('floodGo').onclick = () => act(() => api('POST', '/api/hazard', {kind: 'sel', params: {level: Number($('flevel').value)}}), hazardMsg);
+$('flevel').oninput = floodText;
+document.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { fireSpeed = Number(b.dataset.fs); document.querySelectorAll('[data-fs]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+document.querySelectorAll('[data-fm]').forEach(b => b.onclick = () => { fireMax = Number(b.dataset.fm); document.querySelectorAll('[data-fm]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+document.querySelectorAll('[data-hr]').forEach(b => b.onclick = () => { slideR = Number(b.dataset.hr); document.querySelectorAll('[data-hr]').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+document.querySelectorAll('.qm').forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); openGloss(b.dataset.term); });
+$('glossBtn').onclick = () => openGloss(null);
+$('glossClose').onclick = () => $('glossary').classList.remove('on');
+$('glossary').onclick = e => { if (e.target.id === 'glossary') $('glossary').classList.remove('on'); };
+$('glossList').innerHTML = GLOSS.map(([k, t, d, ex]) => `<div data-term="${k}"><dt>${esc(t)}</dt><dd>${esc(d)}</dd>${ex ? `<dd class="ex">${esc(ex)}</dd>` : ''}</div>`).join('');
+$('namesBtn').onclick = () => { showNames = !namesOn(); $('namesBtn').classList.toggle('on', showNames); drawMap(); toast(showNames ? 'Yer adları gösteriliyor.' : 'Yer adları gizlendi.'); };
+$('styleBtn').onclick = () => { const keys = Object.keys(THEMES); theme = keys[(keys.indexOf(theme) + 1) % keys.length]; try { localStorage.setItem('ayros_stil', theme); } catch {} drawMap(); toast('Harita stili: ' + THEMES[theme].name); };
 $('cmpBtn').onclick = compare;
 $('evAll').onclick = () => { showAll = !showAll; $('evAll').setAttribute('aria-pressed', showAll); eventsPane(); };
 document.querySelector('.tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) switchTab(b.dataset.tab); });
@@ -794,7 +1035,7 @@ $('vdetail').addEventListener('click', e => { if (e.target.id === 'unsel') { sel
 $('scenarios').addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) reset({preset: b.dataset.key}).then(() => toast(`“${b.querySelector('b').textContent}” yüklendi.`)).catch(err => toast(err.message, 'err')); });
 $('saveBtn').onclick = () => {
   const s = STATE.snapshot, name = `ayros_${STATE.preset}_adim${s.step}.json`;
-  const blob = new Blob([JSON.stringify({senaryo: STATE.title, atama: STATE.method, kismi_teslimat: STATE.partial, depremler: STATE.earthquakes, kaydedildi: new Date().toISOString(), durum: s}, null, 2)], {type: 'application/json'});
+  const blob = new Blob([JSON.stringify({senaryo: STATE.title, atama: STATE.method, kismi_teslimat: STATE.partial, afetler: STATE.hazards, kaydedildi: new Date().toISOString(), durum: s}, null, 2)], {type: 'application/json'});
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(name + ' indirildi.', 'ok');
 };
 const openGuide = () => $('guide').classList.add('on');
@@ -802,25 +1043,33 @@ $('helpBtn').onclick = openGuide;
 $('guideClose').onclick = () => { $('guide').classList.remove('on'); if ($('noGuide').checked) { try { localStorage.setItem('ayros_rehber', '1'); } catch {} } };
 document.addEventListener('keydown', e => {
   if ($('guide').classList.contains('on')) { if (e.key === 'Escape' || e.key === 'Enter') $('guideClose').click(); return; }
+  if ($('glossary').classList.contains('on')) { if (e.key === 'Escape') $('glossClose').click(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   const k = e.key.toLowerCase();
   if (k === ' ' || k === 'arrowright') { e.preventDefault(); if (!$('stepBtn').disabled && !playing) stepOnce(); }
   else if (k === 'p') $('playBtn').click();
   else if (k === 's') $('resetBtn').click();
   else if (k === 'd') setQuake(!quakeMode);
+  else if (k === 'y') { if (armed && hzKind === 'yangin') setArmed(false); else pickHazard('yangin'); }
+  else if (k === 'n') $('namesBtn').click();
+  else if (k === 'm') $('styleBtn').click();
   else if (k === 'f') $('zfit').click();
   else if (k === '+' || k === '=') zoom(1 / 1.35);
   else if (k === '-') zoom(1.35);
-  else if (k === 'escape') { setQuake(false); closePop(); selected = null; render(); }
+  else if (k === 'escape') { setArmed(false); closePop(); selected = null; render(); }
 });
 window.addEventListener('resize', () => drawMap());
 
 (async () => {
   try {
     const p = await api('GET', '/api/presets'); PRESETS = p.presets;
-    const tagClass = t => t === 'Yol olayı' ? 't-yol' : t === 'Optimal' ? 't-opt' : t === 'Kısmi teslimat' ? 't-kis' : t === 'Koruma' ? 't-kor' : '';
-    $('scenarios').innerHTML = PRESETS.map(x => `<button class="sc" role="radio" aria-checked="false" data-key="${esc(x.key)}"><b>${esc(x.title)}</b><small>${esc(x.description)}</small><span class="tags">${x.tags.map(t => `<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join('')}</span></button>`).join('');
-    STATE = await api('GET', '/api/state'); MAP = await api('GET', '/api/map'); indexMap(); setViewBox(); legend(); syncSettings();
+    const tagClass = t => t === 'Yol olayı' ? 't-yol' : t === 'Optimal' ? 't-opt' : t === 'Kısmi teslimat' ? 't-kis' : t === 'Koruma' ? 't-kor' : t === 'Yangın' ? 't-yangin' : t === 'Sel (taşkın)' ? 't-sel' : t === 'Heyelan' ? 't-hey' : '';
+    STATE = await api('GET', '/api/state'); MAP = await api('GET', '/api/map'); indexMap();
+    const groups = [];
+    for (const x of PRESETS) { let g = groups.find(g => g.name === x.group); if (!g) groups.push(g = {name: x.group, items: []}); g.items.push(x); }
+    const card = x => `<button class="sc" role="radio" aria-checked="false" data-key="${esc(x.key)}"><b>${esc(x.title)}</b><small>${esc(x.description)}</small><span class="tags">${x.tags.map(t => `<span class="tag ${tagClass(t)}">${esc(t)}</span>`).join('')}</span></button>`;
+    $('scenarios').innerHTML = groups.map((g, i) => `<details class="grp"${i === 0 || g.items.some(x => x.key === STATE.preset) ? ' open' : ''}><summary>${esc(g.name)}<span class="c">${g.items.length}</span></summary><div class="items">${g.items.map(card).join('')}</div></details>`).join('');
+    setViewBox(); legend(); syncSettings(); floodText(); pickHazard('deprem', false);
     const wanted = new URLSearchParams(location.search).get('arac');
     if (wanted && STATE.snapshot.vehicles.some(v => v.id === wanted)) selected = wanted;
     render();
