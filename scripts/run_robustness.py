@@ -52,10 +52,11 @@ def _load():
 
 
 def _run(graph, fleet, policy, closed):
+    """closed: kapatılacak yol listesi veya {yol: durum} sözlüğü (ilk varıştan sonra uygulanır)."""
     sim = Simulation(graph, fleet, **POLICIES[policy][1])
     state = sim.step() if sim.snapshot()['can_advance'] else sim.snapshot()
     if closed:
-        state = sim.change_roads({road: 'closed' for road in closed})
+        state = sim.change_roads(dict(closed) if isinstance(closed, dict) else {road: 'closed' for road in closed})
     while state['can_advance']:
         state = sim.step()
     weighted = [(e['time_min'], e['quantity']) for e in state['events'] if e['kind'] in ('delivered', 'partially_delivered')]

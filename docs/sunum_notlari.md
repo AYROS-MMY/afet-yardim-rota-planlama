@@ -19,13 +19,14 @@ Final kabul koşullarından biri, her ekip üyesinin kendi modülünü ve temel 
 - **İhtiyaç puanı** (`priority.py`, `data/oncelik_politikasi.json`): Aciliyet, yaralı ve afetzede sayısının ağırlıklı ve doygunluklu toplamıdır. Ağırlıklar bir politika dosyasındadır; puan erişimden bağımsızdır.
 - **Deney tasarımı** (`scripts/run_week8_experiments.py`): Aynı senaryo ve kurallar, yalnız politika değişir. D1–D5 sonuçları: tek bölgede ilk yardım 10 → 2 dk; iki bölgede koruma 100 → 190 koli; bölgesel ağda 455 / 440 / 520 koli.
 - **Dayanıklılık deneyi** (9. hafta, `scripts/run_robustness.py`): 10/30/60 rastgele yol kapanması, her biri 100 tohum; aynı kapanmalar üç politikaya uygulanır (eşleştirilmiş tasarım). Ortalama, %95 güven aralığı ve işaret testi raporlanır.
+- **Deprem modeli ve deneyi** (9. hafta, `ayros/deprem.py`, `scripts/run_earthquake.py`): Hasar merkezden uzaklıkla azalır; iki şiddet × 100 deprem. Bulgu: şiddetli depremlerin %16'sında bir afet noktası tamamen kopar; en kırılgan noktalar A10, A01, A05.
 - **Koruma eşiği duyarlılığı:** 0 → 440, 0,25 → 485, 0,5 ve 0,75 → 520 koli. Eşik bir deney parametresidir, saha standardı değildir.
 
 ### Yusuf Öksüz — arayüz, görselleştirme, test ve doğrulama
 
 - **Yerel arayüz** (`ayros/arayuz.py`, `arayuz.html`, `oturum.py`): Sunucu yalnız bu bilgisayarda çalışır; sayfa hesap yapmaz, motorun durumunu çizer. Arayüzün son durumu komut satırı simülasyonuyla aynı olduğu testle doğrulanır.
 - **Görseller** (`visualize.py`, `assignment_output.py`, `docs/*.svg`): Harita koordinatları km cinsindendir; nehir ve köprüler senaryo dosyasından gelir.
-- **Testler ve doğrulama** (`tests/`, `ayros/dogrula.py`): 196 test; `dogrula` komutu veri dosyalarını, raporlardaki sayıları, arayüzü ve testleri tek seferde kontrol eder. GitHub Actions her gönderimde testleri çalıştırır.
+- **Testler ve doğrulama** (`tests/`, `ayros/dogrula.py`): 205 test; `dogrula` komutu veri dosyalarını, raporlardaki sayıları, arayüzü ve testleri tek seferde kontrol eder. GitHub Actions her gönderimde testleri çalıştırır.
 
 ## Sık sorulabilecek sorular
 
@@ -34,6 +35,8 @@ Final kabul koşullarından biri, her ekip üyesinin kendi modülünü ve temel 
 **Optimal yöntem daha iyiyse neden varsayılan değil?** Toplam taşınan koli için daha iyidir (565 / 455) ama bedeli vardır: küçük talepli A01, A04 ve A06 hiç araç almaz (hakkaniyet ödünleşimi) ve bir aracın neden başka göreve verildiği tek görevin içinden açıklanamaz. Açgözlü yöntem her kararı tek cümleyle açıklar. İkisi de seçilebilir; karar kullanıcıya bırakılır.
 
 **Rastgele yol kapanmalarında ne oldu?** Ağ yedekli: 30 yol kapansa bile hiçbir araç mahsur kalmadı, yalnız rotalar uzadı. 60 yolda koşuların %4–5'inde bir araç bekledi. Optimal eşleştirme her kapanma düzeyinde en çok koliyi, kısmi teslimat + koruma en erken teslimatı sağladı.
+
+**Deprem modeli gerçekçi mi?** Uzaklıkla azalan hasar ve köprülerin daha kırılgan olması gerçekçi varsayımlardır, ama katsayılar sismik verilerden gelmez. Amaç mutlak sayı değil, rastgele hasarla kümelenmiş hasarın farkını göstermektir: 21 kümelenmiş kapanma, 60 rastgele kapanmadan daha çok aksama yaratır.
 
 **A* daha az düğüm incelediği hâlde neden daha hızlı değil?** Ağ küçük (180 düğüm); sezgi hesabı ve öncelik kuyruğu işlemleri, kazanılan düğüm farkından daha pahalı. Düğüm sayısı kesin, süre makineye bağlıdır.
 

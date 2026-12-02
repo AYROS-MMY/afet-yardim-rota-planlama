@@ -1,10 +1,11 @@
-# 9. hafta — Optimuma uzaklık ve dayanıklılık değerlendirmesi
+# 9. hafta — Optimuma uzaklık, dayanıklılık ve deprem değerlendirmesi
 
-Bu belge iki soruyu yanıtlar: (1) Açgözlü atama, aynı kurallar altındaki en iyi atamadan ne kadar uzak? (2) Atama politikaları rastgele yol kapanmalarına karşı ne kadar dayanıklı? Bütün sayılar aşağıdaki komutlarla yeniden üretilir ve testlerde yayımlanan kayıtlarla karşılaştırılır.
+Bu belge üç soruyu yanıtlar: (1) Açgözlü atama, aynı kurallar altındaki en iyi atamadan ne kadar uzak? (2) Atama politikaları rastgele yol kapanmalarına karşı ne kadar dayanıklı? (3) Hasar bir deprem merkezinde kümelendiğinde ne değişir? Bütün sayılar aşağıdaki komutlarla yeniden üretilir ve testlerde yayımlanan kayıtlarla karşılaştırılır.
 
 ```powershell
 py -3 scripts/compare_optimal.py     # docs/deneyler/eniyi_karsilastirma.json
 py -3 scripts/run_robustness.py      # docs/deneyler/dayaniklilik_sonuclar.json, docs/dayaniklilik.svg (~1-2 dk)
+py -3 scripts/run_earthquake.py      # docs/deneyler/deprem_sonuclar.json, docs/deprem.svg (~1 dk)
 py -3 -m ayros.simulate --method optimal
 py -3 -m ayros.dispatch --method optimal
 ```
@@ -62,9 +63,32 @@ Eşleştirilmiş karşılaştırma (60 yol kapalı): optimal eşleştirme açgö
 - **Politikalar farklı şeyleri iyileştirir:** Optimal eşleştirme en çok koliyi taşır; kısmi teslimat + koruma ise yardımı en erken ulaştırır (koli ağırlıklı ortalama teslim süresi açgözlünün yaklaşık yarısı) ve yol kapanmalarından en az etkilenir (60 yolda +4,6 dk; açgözlüde +8,7 dk). Hiçbiri her ölçütte üstün değildir.
 - **Sıralama dayanıklıdır:** Üç politikanın teslim edilen koli sıralaması (optimal > kısmi+koruma > açgözlü) bütün kapanma düzeylerinde korunur.
 
+## 3. Deprem senaryosu (mekânsal olarak kümelenmiş hasar)
+
+Rastgele kapanmalar ağın her yerine eşit dağılır; gerçek bir depremde hasar merkez çevresinde yoğunlaşır. `ayros/deprem.py` her yol için deprem merkezine en yakın noktasının uzaklığından yakınlık t = 1 − uzaklık/yarıçap hesaplar; kapanma olasılığı şiddet × t² (köprülerde × 1,5), hasar olasılığı 1,5 × şiddet × t'dir. Hasar yalnız kötüleştirir ve tohumla belirlenir. Katsayılar modelleme varsayımıdır, sismik bir hesap değildir.
+
+**Arayüzde:** "Deprem modu" açılıp haritaya tıklanınca o nokta merkez olur; seçilen yarıçap ve şiddetle hasar o anda uygulanır (üzerinde araç olan yollar korunur), araçlar sonraki düğümde yeniden rota alır. "Yöntemleri karşılaştır" düğmesi aynı yol olaylarını (zamanlanmış, elle, deprem) aynı dakikalarda dört politikaya uygulayıp sonuçları yan yana gösterir.
+
+**Deney** (`py -3 scripts/run_earthquake.py`, ~1 dk): her şiddet için ağın sınır kutusunda düzgün rastgele 100 deprem merkezi; hasar ilk varış adımından sonra; aynı hasar üç politikaya (eşleştirilmiş).
+
+![Deprem senaryolarında teslim edilen koli](deprem.svg)
+
+| Şiddet | Ort. kapanan / hasarlanan yol | Hedefi kopan deprem | Politika | Teslim edilen koli (%95 GA) | Araçta kalan | Bekleyen araçlı deprem |
+|---|---|---|---|---|---|---|
+| Orta (4 km, 0,6) | 5,6 / 8,0 | %0 | Açgözlü / Optimal / Kısmi+koruma | 455 / 565 / 520 | 0 | %0 |
+| Şiddetli (7 km, 0,9) | 20,7 / 29,8 | %16 | Açgözlü | 448,1 (444,1–452,0) | 7,0 | %12 |
+| | | | Optimal | 554,2 (548,8–559,6) | 10,8 | %14 |
+| | | | Kısmi + koruma | 512,9 (508,4–517,4) | 7,1 | %10 |
+
+**Yorum.**
+
+- **Kümelenme etkisi:** Şiddetli bir deprem ortalama yalnız 21 yolu kapatır, ama depremlerin %16'sında en az bir afet noktasını bütünüyle koparır ve %10–14'ünde araçlar yolda bekler. Rastgele kapanmada aynı aksama için 60 yol gerekmişti (%4–5). Yani hasarın *nerede* olduğu, *kaç yol* olduğundan daha belirleyicidir; değerlendirme yalnız rastgele kapanmayla yapılsaydı risk olduğundan düşük görünürdü.
+- **En sık kopan hedefler** A10 (5 deprem), A01 (3) ve A05 (2): girişleri birbirine yakın, alternatif yolu az noktalar. Bu noktalar için yedek giriş yolu veya önceden konuşlandırılmış malzeme önerilebilir.
+- **Politikalar:** Sıralama korunur; optimal eşleştirme açgözlüden +106 koli (100 depremin 100'ünde, p < 0,001), kısmi teslimat + koruma +65 koli fazla teslim eder. Optimal yöntem daha çok yük taşıdığı için hasarda araçta kalan yükü de en yüksektir (10,8 koli); kısmi teslimat en erken teslimatı korur (ort. 20,3 dk).
+
 ## Sınırlar
 
-- Kapanmalar düzgün rastgele seçilir; gerçek afetlerde hasar mekânsal olarak kümelenir (ör. aynı mahalledeki yollar). Kümelenmiş hasar modeli kapsam dışıdır.
+- Rastgele kapanma deneyinde yollar düzgün rastgele seçilir; deprem modeli kümelenmeyi temsil eder ama katsayıları sismik verilere dayanmaz.
 - Güven aralıkları normal yaklaşımıyla hesaplanır (n = 100); dağılımın uçları için bootstrap kullanılmamıştır.
 - Bütün senaryolar sentetiktir; sonuçlar yöntemlerin göreli davranışını gösterir, gerçek afet performansını göstermez.
 

@@ -34,7 +34,8 @@ Tamamlananlar:
 - **Demo ve sunum:** [Demo rehberi](demo.md) (6 dk, beklenen sayılarla ve yedek planla) ve [sunum notları](sunum_notlari.md) (her üyenin modülü, sık sorular). Arayüze klavye kısayolları, oynatma hızı ve durumu JSON olarak indirme eklendi.
 - **İkinci atama yöntemi:** Macar yöntemiyle optimal eşleştirme (`--method optimal`, arayüzde seçilebilir). Aynı kurallarla 455 yerine 565 koli; açgözlü yöntem optimumun %80,5'inde. Bedeli: küçük talepli üç görev araçsız kalır.
 - **Dayanıklılık deneyi:** 10/30/60 rastgele yol kapanması × 100 tohum × 3 politika (900 simülasyon, eşleştirilmiş tasarım, %95 GA, işaret testi). 30 yol kapansa bile hiçbir araç mahsur kalmaz; 60 yolda koşuların %4–5'inde bekleyen araç olur. [Değerlendirme](degerlendirme.md).
-- 20 yeni testle toplam 196 test.
+- **Deprem modeli:** Hasar merkez etrafında kümelenir (`ayros/deprem.py`); arayüzde haritaya tıklayarak deprem, tek tıkla dört politikanın aynı olaylarla karşılaştırması. 200 depremlik deney: şiddetli depremlerin %16'sında bir afet noktası tamamen kopar.
+- 29 yeni testle toplam 205 test.
 
 Kalanlar: final raporu, sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
 

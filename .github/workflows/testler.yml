@@ -30,5 +30,7 @@ jobs:
         run: python scripts/compare_optimal.py --output output/ci
       - name: Dayanıklılık deneyi (kısa)
         run: python scripts/run_robustness.py --seeds 10 --output output/ci
+      - name: Deprem deneyi (kısa)
+        run: python scripts/run_earthquake.py --quakes 10 --output output/ci
       - name: Uçtan uca doğrulama
         run: python -m ayros.dogrula

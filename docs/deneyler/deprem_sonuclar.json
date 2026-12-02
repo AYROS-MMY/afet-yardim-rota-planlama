@@ -1,0 +1,7333 @@
+{
+ "schema_version": 1,
+ "senaryo": "data/bolgesel_ag.json",
+ "filo": "data/gorev_senaryosu_12_arac.json",
+ "deprem_sayisi": 100,
+ "temel_tohum": 2026,
+ "politikalar": {
+  "acgozlu": "Açgözlü",
+  "optimal": "Optimal eşleştirme",
+  "kismi_koruma": "Kısmi teslimat + koruma 0,5"
+ },
+ "model": "ayros/deprem.py: kapanma olasılığı şiddet×t², hasar olasılığı 1,5×şiddet×t, t = 1 − uzaklık/yarıçap; köprülerde kapanma ×1,5. Modelleme varsayımıdır.",
+ "kapanmasiz": {
+  "acgozlu": {
+   "teslim_koli": 455,
+   "aracta_kalan_koli": 0,
+   "ekip_varisi": 4,
+   "bekleyen_arac": 0,
+   "yeniden_rota_alan_arac": 0,
+   "ortalama_teslim_dk": 33.232
+  },
+  "optimal": {
+   "teslim_koli": 565,
+   "aracta_kalan_koli": 0,
+   "ekip_varisi": 4,
+   "bekleyen_arac": 0,
+   "yeniden_rota_alan_arac": 0,
+   "ortalama_teslim_dk": 26.401
+  },
+  "kismi_koruma": {
+   "teslim_koli": 520,
+   "aracta_kalan_koli": 0,
+   "ekip_varisi": 4,
+   "bekleyen_arac": 0,
+   "yeniden_rota_alan_arac": 0,
+   "ortalama_teslim_dk": 17.098
+  }
+ },
+ "ozet": [
+  {
+   "siddet": "orta",
+   "etiket": "Orta (4 km, 0,6)",
+   "yaricap_km": 4.0,
+   "siddet_katsayisi": 0.6,
+   "kapanan_yol_ort": 5.62,
+   "hasarlanan_yol_ort": 7.97,
+   "en_az_bir_hedef_ulasilamaz_yuzde": 0.0,
+   "politikalar": {
+    "acgozlu": {
+     "teslim_koli": {
+      "n": 100,
+      "ortalama": 455,
+      "std": 0.0,
+      "ga95": [
+       455.0,
+       455.0
+      ],
+      "min": 455,
+      "max": 455
+     },
+     "aracta_kalan_koli_ort": 0,
+     "ekip_varisi_ort": 4,
+     "en_az_bir_arac_bekledi_yuzde": 0.0,
+     "ortalama_teslim_dk": {
+      "n": 100,
+      "ortalama": 34.776,
+      "std": 1.81,
+      "ga95": [
+       34.421,
+       35.13
+      ],
+      "min": 33.232,
+      "max": 40.409
+     },
+     "kayip_koli_ort": 0
+    },
+    "optimal": {
+     "teslim_koli": {
+      "n": 100,
+      "ortalama": 565,
+      "std": 0.0,
+      "ga95": [
+       565.0,
+       565.0
+      ],
+      "min": 565,
+      "max": 565
+     },
+     "aracta_kalan_koli_ort": 0,
+     "ekip_varisi_ort": 4,
+     "en_az_bir_arac_bekledi_yuzde": 0.0,
+     "ortalama_teslim_dk": {
+      "n": 100,
+      "ortalama": 27.599,
+      "std": 1.39,
+      "ga95": [
+       27.327,
+       27.872
+      ],
+      "min": 26.401,
+      "max": 32.732
+     },
+     "kayip_koli_ort": 0,
+     "acgozluye_gore": {
+      "fark_koli": {
+       "n": 100,
+       "ortalama": 110,
+       "std": 0.0,
+       "ga95": [
+        110.0,
+        110.0
+       ],
+       "min": 110,
+       "max": 110
+      },
+      "kazanma": 100,
+      "esitlik": 0,
+      "kaybetme": 0,
+      "isaret_testi_p": 0.0
+     }
+    },
+    "kismi_koruma": {
+     "teslim_koli": {
+      "n": 100,
+      "ortalama": 520,
+      "std": 0.0,
+      "ga95": [
+       520.0,
+       520.0
+      ],
+      "min": 520,
+      "max": 520
+     },
+     "aracta_kalan_koli_ort": 0,
+     "ekip_varisi_ort": 4,
+     "en_az_bir_arac_bekledi_yuzde": 0.0,
+     "ortalama_teslim_dk": {
+      "n": 100,
+      "ortalama": 17.72,
+      "std": 0.903,
+      "ga95": [
+       17.543,
+       17.897
+      ],
+      "min": 17.098,
+      "max": 21.205
+     },
+     "kayip_koli_ort": 0,
+     "acgozluye_gore": {
+      "fark_koli": {
+       "n": 100,
+       "ortalama": 65,
+       "std": 0.0,
+       "ga95": [
+        65.0,
+        65.0
+       ],
+       "min": 65,
+       "max": 65
+      },
+      "kazanma": 100,
+      "esitlik": 0,
+      "kaybetme": 0,
+      "isaret_testi_p": 0.0
+     }
+    }
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "etiket": "Şiddetli (7 km, 0,9)",
+   "yaricap_km": 7.0,
+   "siddet_katsayisi": 0.9,
+   "kapanan_yol_ort": 20.71,
+   "hasarlanan_yol_ort": 29.83,
+   "en_az_bir_hedef_ulasilamaz_yuzde": 16.0,
+   "politikalar": {
+    "acgozlu": {
+     "teslim_koli": {
+      "n": 100,
+      "ortalama": 448.05,
+      "std": 20.324,
+      "ga95": [
+       444.067,
+       452.033
+      ],
+      "min": 335,
+      "max": 455
+     },
+     "aracta_kalan_koli_ort": 6.95,
+     "ekip_varisi_ort": 3.91,
+     "en_az_bir_arac_bekledi_yuzde": 12.0,
+     "ortalama_teslim_dk": {
+      "n": 100,
+      "ortalama": 38.853,
+      "std": 4.809,
+      "ga95": [
+       37.91,
+       39.796
+      ],
+      "min": 33.232,
+      "max": 62.63
+     },
+     "kayip_koli_ort": 6.95
+    },
+    "optimal": {
+     "teslim_koli": {
+      "n": 100,
+      "ortalama": 554.2,
+      "std": 27.522,
+      "ga95": [
+       548.806,
+       559.594
+      ],
+      "min": 445,
+      "max": 565
+     },
+     "aracta_kalan_koli_ort": 10.8,
+     "ekip_varisi_ort": 3.91,
+     "en_az_bir_arac_bekledi_yuzde": 14.0,
+     "ortalama_teslim_dk": {
+      "n": 100,
+      "ortalama": 31.585,
+      "std": 4.368,
+      "ga95": [
+       30.729,
+       32.441
+      ],
+      "min": 25.939,
+      "max": 48.354
+     },
+     "kayip_koli_ort": 10.8,
+     "acgozluye_gore": {
+      "fark_koli": {
+       "n": 100,
+       "ortalama": 106.15,
+       "std": 23.633,
+       "ga95": [
+        101.518,
+        110.782
+       ],
+       "min": 25,
+       "max": 160
+      },
+      "kazanma": 100,
+      "esitlik": 0,
+      "kaybetme": 0,
+      "isaret_testi_p": 0.0
+     }
+    },
+    "kismi_koruma": {
+     "teslim_koli": {
+      "n": 100,
+      "ortalama": 512.9,
+      "std": 22.931,
+      "ga95": [
+       508.406,
+       517.394
+      ],
+      "min": 420,
+      "max": 520
+     },
+     "aracta_kalan_koli_ort": 7.1,
+     "ekip_varisi_ort": 3.91,
+     "en_az_bir_arac_bekledi_yuzde": 10.0,
+     "ortalama_teslim_dk": {
+      "n": 100,
+      "ortalama": 20.278,
+      "std": 6.62,
+      "ga95": [
+       18.98,
+       21.575
+      ],
+      "min": 13.639,
+      "max": 67.252
+     },
+     "kayip_koli_ort": 7.1,
+     "acgozluye_gore": {
+      "fark_koli": {
+       "n": 100,
+       "ortalama": 64.85,
+       "std": 12.153,
+       "ga95": [
+        62.468,
+        67.232
+       ],
+       "min": 15,
+       "max": 130
+      },
+      "kazanma": 100,
+      "esitlik": 0,
+      "kaybetme": 0,
+      "isaret_testi_p": 0.0
+     }
+    }
+   }
+  }
+ ],
+ "kosular": [
+  {
+   "siddet": "orta",
+   "deprem": 0,
+   "merkez_km": [
+    12.84,
+    8.23
+   ],
+   "kapanan_yol": 1,
+   "hasarlanan_yol": 2,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 1,
+   "merkez_km": [
+    10.16,
+    3.28
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 10,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.914
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 2,
+   "merkez_km": [
+    25.16,
+    0.55
+   ],
+   "kapanan_yol": 0,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 34.956
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.636
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.952
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 3,
+   "merkez_km": [
+    1.06,
+    10.8
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.788
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.584
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 4,
+   "merkez_km": [
+    15.0,
+    14.37
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 34.759
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.88
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 5,
+   "merkez_km": [
+    19.21,
+    10.92
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.894
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.535
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 6,
+   "merkez_km": [
+    4.45,
+    13.8
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.653
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 7,
+   "merkez_km": [
+    2.43,
+    1.89
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.264
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.125
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 8,
+   "merkez_km": [
+    18.84,
+    15.24
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.806
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 27.136
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 9,
+   "merkez_km": [
+    0.76,
+    3.91
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 1,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.237
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.102
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 10,
+   "merkez_km": [
+    21.31,
+    2.11
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.119
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 30.324
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 20.921
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 11,
+   "merkez_km": [
+    16.27,
+    7.58
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.64
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 12,
+   "merkez_km": [
+    1.88,
+    4.68
+   ],
+   "kapanan_yol": 12,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 35.684
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 28.773
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.243
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 13,
+   "merkez_km": [
+    19.47,
+    8.72
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 37.726
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 28.568
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 14,
+   "merkez_km": [
+    15.88,
+    1.58
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 15,
+   "merkez_km": [
+    25.07,
+    6.08
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 11,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.993
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 29.416
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 18.731
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 16,
+   "merkez_km": [
+    1.44,
+    5.34
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 34.004
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 27.756
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.773
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 17,
+   "merkez_km": [
+    20.93,
+    12.01
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 14,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.196
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 26.724
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.374
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 18,
+   "merkez_km": [
+    12.86,
+    6.33
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 19,
+   "merkez_km": [
+    23.33,
+    5.54
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 14,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 38.914
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 29.696
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 18.109
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 20,
+   "merkez_km": [
+    23.56,
+    3.56
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.21
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 28.305
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.113
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 21,
+   "merkez_km": [
+    18.8,
+    9.64
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 10,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.841
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 22,
+   "merkez_km": [
+    9.62,
+    1.84
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.965
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 23,
+   "merkez_km": [
+    10.47,
+    11.07
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.881
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.518
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.312
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 24,
+   "merkez_km": [
+    8.37,
+    1.7
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.796
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 25,
+   "merkez_km": [
+    9.75,
+    15.32
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.607
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.703
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.425
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 26,
+   "merkez_km": [
+    16.78,
+    14.63
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 34.228
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 27.619
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 27,
+   "merkez_km": [
+    7.5,
+    10.75
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 33.729
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.763
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.365
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 28,
+   "merkez_km": [
+    12.11,
+    2.25
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 29,
+   "merkez_km": [
+    12.56,
+    1.85
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 30,
+   "merkez_km": [
+    1.25,
+    10.94
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 3,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.28
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.14
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 31,
+   "merkez_km": [
+    9.32,
+    13.47
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 11,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.909
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.841
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 19.749
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 32,
+   "merkez_km": [
+    16.2,
+    6.45
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.687
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 33,
+   "merkez_km": [
+    20.05,
+    11.26
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 10,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 33.414
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.424
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 34,
+   "merkez_km": [
+    12.56,
+    15.11
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 3,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.746
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.854
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.59
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 35,
+   "merkez_km": [
+    10.61,
+    11.21
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.355
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.736
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.549
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 36,
+   "merkez_km": [
+    24.46,
+    10.39
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 3,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.799
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 37,
+   "merkez_km": [
+    7.81,
+    11.4
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.144
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.98
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.813
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 38,
+   "merkez_km": [
+    23.8,
+    4.35
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 11,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 40.409
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 31.023
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 19.738
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 39,
+   "merkez_km": [
+    20.11,
+    11.73
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 33.57
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 26.669
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.799
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 40,
+   "merkez_km": [
+    8.38,
+    13.41
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 13,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.587
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.188
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.953
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 41,
+   "merkez_km": [
+    18.1,
+    13.35
+   ],
+   "kapanan_yol": 8,
+   "hasarlanan_yol": 12,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 35.443
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 27.107
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 42,
+   "merkez_km": [
+    7.47,
+    13.98
+   ],
+   "kapanan_yol": 8,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.716
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.311
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.086
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 43,
+   "merkez_km": [
+    2.64,
+    9.26
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 11,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 34.683
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 29.105
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.133
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 44,
+   "merkez_km": [
+    11.55,
+    8.54
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 45,
+   "merkez_km": [
+    0.62,
+    8.54
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 33.78
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.472
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.577
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 46,
+   "merkez_km": [
+    15.13,
+    6.61
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.684
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 47,
+   "merkez_km": [
+    5.74,
+    4.4
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 13,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 33.576
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 27.502
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.174
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 48,
+   "merkez_km": [
+    9.24,
+    13.35
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.094
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 28.17
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.77
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 49,
+   "merkez_km": [
+    14.16,
+    4.73
+   ],
+   "kapanan_yol": 1,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 50,
+   "merkez_km": [
+    21.7,
+    14.0
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 33.535
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 26.636
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.424
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 51,
+   "merkez_km": [
+    20.55,
+    5.05
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.271
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 29.85
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.119
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 52,
+   "merkez_km": [
+    15.72,
+    10.89
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 12,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 35.638
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 53,
+   "merkez_km": [
+    11.64,
+    0.56
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 54,
+   "merkez_km": [
+    21.14,
+    3.65
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 19,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 37.968
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 29.488
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.073
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 55,
+   "merkez_km": [
+    6.92,
+    12.18
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 11,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.146
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 29.202
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.815
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 56,
+   "merkez_km": [
+    10.89,
+    6.12
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.619
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 57,
+   "merkez_km": [
+    8.1,
+    1.81
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 3,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.525
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 58,
+   "merkez_km": [
+    22.04,
+    8.29
+   ],
+   "kapanan_yol": 8,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.869
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 29.269
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.119
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 59,
+   "merkez_km": [
+    25.05,
+    2.9
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 4,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 39.647
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 30.41
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 19.072
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 60,
+   "merkez_km": [
+    3.37,
+    4.93
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 13,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.327
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 28.082
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.803
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 61,
+   "merkez_km": [
+    23.72,
+    5.21
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 13,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 38.563
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 29.39
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.728
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 62,
+   "merkez_km": [
+    7.64,
+    3.45
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.712
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 63,
+   "merkez_km": [
+    23.31,
+    6.49
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 10,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 38.115
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 29.291
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 18.473
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 64,
+   "merkez_km": [
+    13.48,
+    1.32
+   ],
+   "kapanan_yol": 1,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 65,
+   "merkez_km": [
+    11.51,
+    0.66
+   ],
+   "kapanan_yol": 1,
+   "hasarlanan_yol": 3,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 66,
+   "merkez_km": [
+    2.57,
+    7.03
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.172
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 32.242
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 20.136
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 67,
+   "merkez_km": [
+    17.89,
+    8.84
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 13,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 34.097
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.535
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 68,
+   "merkez_km": [
+    13.34,
+    3.76
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 4,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 69,
+   "merkez_km": [
+    8.48,
+    7.4
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 70,
+   "merkez_km": [
+    7.85,
+    15.3
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 71,
+   "merkez_km": [
+    10.58,
+    13.93
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 4,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.935
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 72,
+   "merkez_km": [
+    5.78,
+    8.93
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 11,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.227
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 30.22
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 19.19
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 73,
+   "merkez_km": [
+    21.36,
+    7.73
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 13,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.885
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.726
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.119
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 74,
+   "merkez_km": [
+    20.43,
+    5.8
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 12,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.729
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 29.463
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.119
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 75,
+   "merkez_km": [
+    4.13,
+    6.55
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.32
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 28.658
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.825
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 76,
+   "merkez_km": [
+    16.36,
+    5.35
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.746
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 77,
+   "merkez_km": [
+    11.83,
+    7.74
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 78,
+   "merkez_km": [
+    14.99,
+    11.29
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 34.804
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.605
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 79,
+   "merkez_km": [
+    20.11,
+    7.66
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.918
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.806
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.119
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 80,
+   "merkez_km": [
+    11.48,
+    13.43
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 4,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.841
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.736
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.549
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 81,
+   "merkez_km": [
+    20.8,
+    9.89
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 36.787
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 28.397
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 19.071
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 82,
+   "merkez_km": [
+    1.08,
+    4.41
+   ],
+   "kapanan_yol": 2,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 33.672
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 27.533
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.482
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 83,
+   "merkez_km": [
+    3.18,
+    13.88
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 35.373
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 18.971
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 84,
+   "merkez_km": [
+    2.0,
+    13.36
+   ],
+   "kapanan_yol": 7,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 36.025
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 19.542
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 85,
+   "merkez_km": [
+    13.45,
+    11.59
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 7,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.37
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.04
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.792
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 86,
+   "merkez_km": [
+    22.78,
+    7.87
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 12,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.068
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.551
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.687
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 87,
+   "merkez_km": [
+    18.52,
+    0.53
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.149
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.957
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 88,
+   "merkez_km": [
+    0.92,
+    1.98
+   ],
+   "kapanan_yol": 5,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.264
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.125
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 89,
+   "merkez_km": [
+    22.95,
+    1.14
+   ],
+   "kapanan_yol": 8,
+   "hasarlanan_yol": 4,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.425
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.69
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.48
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 90,
+   "merkez_km": [
+    14.82,
+    8.14
+   ],
+   "kapanan_yol": 3,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.552
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 91,
+   "merkez_km": [
+    17.0,
+    4.67
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 30.594
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 92,
+   "merkez_km": [
+    4.23,
+    8.13
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 10,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 38.395
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 32.732
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 21.205
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 93,
+   "merkez_km": [
+    18.22,
+    12.05
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 10,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 35.827
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 26.752
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.424
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 94,
+   "merkez_km": [
+    9.36,
+    2.87
+   ],
+   "kapanan_yol": 15,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.913
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 95,
+   "merkez_km": [
+    11.05,
+    1.93
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 8,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.716
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 96,
+   "merkez_km": [
+    10.14,
+    8.7
+   ],
+   "kapanan_yol": 4,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.97
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.138
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.899
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 97,
+   "merkez_km": [
+    12.73,
+    2.91
+   ],
+   "kapanan_yol": 1,
+   "hasarlanan_yol": 3,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 26.401
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 98,
+   "merkez_km": [
+    18.94,
+    6.39
+   ],
+   "kapanan_yol": 8,
+   "hasarlanan_yol": 5,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.825
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.849
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "orta",
+   "deprem": 99,
+   "merkez_km": [
+    3.34,
+    2.11
+   ],
+   "kapanan_yol": 6,
+   "hasarlanan_yol": 9,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.264
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.788
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.125
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 0,
+   "merkez_km": [
+    1.69,
+    6.98
+   ],
+   "kapanan_yol": 15,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 41.765
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.08
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 24.099
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 1,
+   "merkez_km": [
+    20.34,
+    10.23
+   ],
+   "kapanan_yol": 22,
+   "hasarlanan_yol": 48,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 48.354
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 35.928
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.231
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 2,
+   "merkez_km": [
+    4.1,
+    0.42
+   ],
+   "kapanan_yol": 14,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 36.711
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.796
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 20.142
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 3,
+   "merkez_km": [
+    21.79,
+    6.23
+   ],
+   "kapanan_yol": 20,
+   "hasarlanan_yol": 39,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 44.873
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.109
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 19.988
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 4,
+   "merkez_km": [
+    19.76,
+    8.15
+   ],
+   "kapanan_yol": 22,
+   "hasarlanan_yol": 44,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 47.871
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 36.881
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 21.257
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 5,
+   "merkez_km": [
+    4.34,
+    14.34
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 34.215
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.288
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.885
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 6,
+   "merkez_km": [
+    16.59,
+    5.76
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 34,
+   "ulasilamayan_hedefler": [
+    "A10"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 36.645
+   },
+   "optimal": {
+    "teslim_koli": 480,
+    "aracta_kalan_koli": 85,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 28.338
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.696
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 7,
+   "merkez_km": [
+    13.24,
+    3.64
+   ],
+   "kapanan_yol": 12,
+   "hasarlanan_yol": 27,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.208
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 8,
+   "merkez_km": [
+    17.35,
+    13.88
+   ],
+   "kapanan_yol": 20,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [
+    "A07"
+   ],
+   "acgozlu": {
+    "teslim_koli": 390,
+    "aracta_kalan_koli": 65,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 34.509
+   },
+   "optimal": {
+    "teslim_koli": 500,
+    "aracta_kalan_koli": 65,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 27.974
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 20.985
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 9,
+   "merkez_km": [
+    15.63,
+    4.39
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 22,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 31.849
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.386
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 10,
+   "merkez_km": [
+    13.65,
+    2.85
+   ],
+   "kapanan_yol": 12,
+   "hasarlanan_yol": 32,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.267
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 11,
+   "merkez_km": [
+    17.08,
+    7.59
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [
+    "A10"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 36.376
+   },
+   "optimal": {
+    "teslim_koli": 480,
+    "aracta_kalan_koli": 85,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 28.088
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 18.045
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 12,
+   "merkez_km": [
+    20.03,
+    4.18
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 38,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 41.511
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 41.336
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.594
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 13,
+   "merkez_km": [
+    19.9,
+    4.64
+   ],
+   "kapanan_yol": 27,
+   "hasarlanan_yol": 30,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 39.846
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 32.543
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.534
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 14,
+   "merkez_km": [
+    17.27,
+    14.72
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 23,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 38.989
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 28.471
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.634
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 15,
+   "merkez_km": [
+    6.75,
+    8.94
+   ],
+   "kapanan_yol": 32,
+   "hasarlanan_yol": 41,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 41.146
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.767
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 21.134
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 16,
+   "merkez_km": [
+    12.75,
+    10.26
+   ],
+   "kapanan_yol": 15,
+   "hasarlanan_yol": 24,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.829
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 27.673
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.792
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 17,
+   "merkez_km": [
+    18.55,
+    0.77
+   ],
+   "kapanan_yol": 15,
+   "hasarlanan_yol": 21,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 36.133
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 30.056
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 21.832
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 18,
+   "merkez_km": [
+    23.67,
+    4.21
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 23,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 45.398
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.95
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 22.999
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 19,
+   "merkez_km": [
+    24.18,
+    3.66
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 25,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 48.059
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.269
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 23.205
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 20,
+   "merkez_km": [
+    0.77,
+    4.41
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 22,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.64
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 31.598
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 20.73
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 21,
+   "merkez_km": [
+    21.29,
+    13.14
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 34,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.557
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 27.93
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 20.886
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 22,
+   "merkez_km": [
+    12.19,
+    14.52
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 22,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.178
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.495
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 19.373
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 23,
+   "merkez_km": [
+    10.19,
+    2.15
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 21,
+   "ulasilamayan_hedefler": [
+    "A05"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.374
+   },
+   "optimal": {
+    "teslim_koli": 495,
+    "aracta_kalan_koli": 70,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 25.939
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.222
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 24,
+   "merkez_km": [
+    22.15,
+    7.27
+   ],
+   "kapanan_yol": 30,
+   "hasarlanan_yol": 29,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 62.63
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 48.354
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 28.251
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 25,
+   "merkez_km": [
+    2.81,
+    14.52
+   ],
+   "kapanan_yol": 15,
+   "hasarlanan_yol": 20,
+   "ulasilamayan_hedefler": [
+    "A01"
+   ],
+   "acgozlu": {
+    "teslim_koli": 410,
+    "aracta_kalan_koli": 45,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 35.57
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.283
+   },
+   "kismi_koruma": {
+    "teslim_koli": 475,
+    "aracta_kalan_koli": 45,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.33
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 26,
+   "merkez_km": [
+    16.61,
+    2.54
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 22,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.781
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 38.381
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 27,
+   "merkez_km": [
+    17.46,
+    4.54
+   ],
+   "kapanan_yol": 22,
+   "hasarlanan_yol": 37,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.665
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.081
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.957
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 28,
+   "merkez_km": [
+    19.44,
+    5.14
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 30,
+   "ulasilamayan_hedefler": [
+    "A10"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 39.534
+   },
+   "optimal": {
+    "teslim_koli": 480,
+    "aracta_kalan_koli": 85,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 30.322
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 20.277
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 29,
+   "merkez_km": [
+    8.54,
+    0.95
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 25,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.374
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.796
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.222
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 30,
+   "merkez_km": [
+    5.51,
+    0.87
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 23,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.949
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.293
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.725
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 31,
+   "merkez_km": [
+    3.24,
+    15.47
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 18,
+   "ulasilamayan_hedefler": [
+    "A01"
+   ],
+   "acgozlu": {
+    "teslim_koli": 410,
+    "aracta_kalan_koli": 45,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 34.796
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.63
+   },
+   "kismi_koruma": {
+    "teslim_koli": 475,
+    "aracta_kalan_koli": 45,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 16.919
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 32,
+   "merkez_km": [
+    22.75,
+    11.95
+   ],
+   "kapanan_yol": 19,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 405,
+    "aracta_kalan_koli": 50,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 40.138
+   },
+   "optimal": {
+    "teslim_koli": 500,
+    "aracta_kalan_koli": 65,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.209
+   },
+   "kismi_koruma": {
+    "teslim_koli": 420,
+    "aracta_kalan_koli": 100,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.534
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 33,
+   "merkez_km": [
+    8.84,
+    15.22
+   ],
+   "kapanan_yol": 14,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.26
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.879
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 19.79
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 34,
+   "merkez_km": [
+    12.06,
+    10.19
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 26,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 37.903
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 28.019
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.549
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 35,
+   "merkez_km": [
+    2.63,
+    11.83
+   ],
+   "kapanan_yol": 22,
+   "hasarlanan_yol": 26,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 41.812
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 30.532
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 24.035
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 36,
+   "merkez_km": [
+    4.17,
+    6.14
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 37,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 41.725
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 33.363
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 20.352
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 37,
+   "merkez_km": [
+    2.08,
+    10.48
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 47.564
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 44.106
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 28.58
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 38,
+   "merkez_km": [
+    17.3,
+    12.51
+   ],
+   "kapanan_yol": 26,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 41.965
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 28.686
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 20.538
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 39,
+   "merkez_km": [
+    2.18,
+    15.38
+   ],
+   "kapanan_yol": 8,
+   "hasarlanan_yol": 16,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 35.808
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.63
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 19.352
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 40,
+   "merkez_km": [
+    23.39,
+    6.24
+   ],
+   "kapanan_yol": 19,
+   "hasarlanan_yol": 31,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 53.018
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 41.109
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 24.76
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 41,
+   "merkez_km": [
+    3.52,
+    3.61
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 35.809
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 29.442
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.352
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 42,
+   "merkez_km": [
+    19.94,
+    7.21
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 46,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 41.758
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 33.029
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 19.1
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 43,
+   "merkez_km": [
+    16.49,
+    11.89
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 34,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 38.562
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 27.852
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 18.19
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 44,
+   "merkez_km": [
+    4.71,
+    5.16
+   ],
+   "kapanan_yol": 20,
+   "hasarlanan_yol": 40,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 38.83
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 30.59
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 21.587
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 45,
+   "merkez_km": [
+    4.53,
+    7.01
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 48,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 42.253
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.356
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 21.342
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 46,
+   "merkez_km": [
+    4.05,
+    6.46
+   ],
+   "kapanan_yol": 29,
+   "hasarlanan_yol": 36,
+   "ulasilamayan_hedefler": [
+    "A04"
+   ],
+   "acgozlu": {
+    "teslim_koli": 405,
+    "aracta_kalan_koli": 50,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.017
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 33.529
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 20.373
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 47,
+   "merkez_km": [
+    8.76,
+    7.85
+   ],
+   "kapanan_yol": 33,
+   "hasarlanan_yol": 31,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 40.73
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.878
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 20.894
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 48,
+   "merkez_km": [
+    8.11,
+    3.27
+   ],
+   "kapanan_yol": 29,
+   "hasarlanan_yol": 19,
+   "ulasilamayan_hedefler": [
+    "A05"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 33.669
+   },
+   "optimal": {
+    "teslim_koli": 495,
+    "aracta_kalan_koli": 70,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 26.019
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.408
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 49,
+   "merkez_km": [
+    21.33,
+    12.95
+   ],
+   "kapanan_yol": 26,
+   "hasarlanan_yol": 29,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 38.37
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 29.544
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 31.357
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 50,
+   "merkez_km": [
+    10.54,
+    2.97
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 29.389
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 51,
+   "merkez_km": [
+    17.4,
+    5.45
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 34,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 37.872
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 38.445
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.407
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 52,
+   "merkez_km": [
+    14.36,
+    12.26
+   ],
+   "kapanan_yol": 20,
+   "hasarlanan_yol": 29,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 39.569
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 30.364
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 18.549
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 53,
+   "merkez_km": [
+    16.48,
+    5.91
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 31,
+   "ulasilamayan_hedefler": [
+    "A10"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 38.198
+   },
+   "optimal": {
+    "teslim_koli": 480,
+    "aracta_kalan_koli": 85,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 29.453
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.119
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 54,
+   "merkez_km": [
+    15.16,
+    5.53
+   ],
+   "kapanan_yol": 14,
+   "hasarlanan_yol": 32,
+   "ulasilamayan_hedefler": [
+    "A10"
+   ],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.243
+   },
+   "optimal": {
+    "teslim_koli": 480,
+    "aracta_kalan_koli": 85,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 26.797
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 55,
+   "merkez_km": [
+    10.16,
+    9.64
+   ],
+   "kapanan_yol": 25,
+   "hasarlanan_yol": 30,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 40.447
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 31.005
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 20.775
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 56,
+   "merkez_km": [
+    21.75,
+    15.15
+   ],
+   "kapanan_yol": 19,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 405,
+    "aracta_kalan_koli": 50,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 38.081
+   },
+   "optimal": {
+    "teslim_koli": 500,
+    "aracta_kalan_koli": 65,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 32.671
+   },
+   "kismi_koruma": {
+    "teslim_koli": 420,
+    "aracta_kalan_koli": 100,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.278
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 57,
+   "merkez_km": [
+    20.2,
+    4.13
+   ],
+   "kapanan_yol": 24,
+   "hasarlanan_yol": 42,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 41.946
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 35.754
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 21.895
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 58,
+   "merkez_km": [
+    19.98,
+    3.97
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 39.287
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 36.31
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 55.791
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 59,
+   "merkez_km": [
+    24.12,
+    3.97
+   ],
+   "kapanan_yol": 20,
+   "hasarlanan_yol": 23,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 47.058
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 36.34
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 23.189
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 60,
+   "merkez_km": [
+    9.41,
+    2.05
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 22,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.264
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.875
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.125
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 61,
+   "merkez_km": [
+    19.8,
+    9.9
+   ],
+   "kapanan_yol": 25,
+   "hasarlanan_yol": 39,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 41.178
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 30.829
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.33
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 62,
+   "merkez_km": [
+    16.61,
+    7.88
+   ],
+   "kapanan_yol": 20,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 38.713
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 30.565
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 0,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 63,
+   "merkez_km": [
+    21.08,
+    10.39
+   ],
+   "kapanan_yol": 33,
+   "hasarlanan_yol": 40,
+   "ulasilamayan_hedefler": [
+    "A08"
+   ],
+   "acgozlu": {
+    "teslim_koli": 335,
+    "aracta_kalan_koli": 120,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 41.576
+   },
+   "optimal": {
+    "teslim_koli": 445,
+    "aracta_kalan_koli": 120,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 27.391
+   },
+   "kismi_koruma": {
+    "teslim_koli": 420,
+    "aracta_kalan_koli": 100,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.165
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 64,
+   "merkez_km": [
+    17.52,
+    4.02
+   ],
+   "kapanan_yol": 23,
+   "hasarlanan_yol": 34,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 38.686
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 38.47
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 67.252
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 65,
+   "merkez_km": [
+    11.25,
+    15.01
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 24,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 37.398
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 28.648
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 19.222
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 66,
+   "merkez_km": [
+    15.9,
+    10.96
+   ],
+   "kapanan_yol": 31,
+   "hasarlanan_yol": 30,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 40.476
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 7,
+    "ortalama_teslim_dk": 28.341
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 17.79
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 67,
+   "merkez_km": [
+    6.72,
+    6.04
+   ],
+   "kapanan_yol": 25,
+   "hasarlanan_yol": 44,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.341
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.155
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.804
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 68,
+   "merkez_km": [
+    0.52,
+    9.79
+   ],
+   "kapanan_yol": 9,
+   "hasarlanan_yol": 21,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.334
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 31.721
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.876
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 69,
+   "merkez_km": [
+    18.75,
+    7.97
+   ],
+   "kapanan_yol": 24,
+   "hasarlanan_yol": 45,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 40.375
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 31.27
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 18.555
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 70,
+   "merkez_km": [
+    5.73,
+    12.97
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 38.157
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.733
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 20.377
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 71,
+   "merkez_km": [
+    7.9,
+    7.25
+   ],
+   "kapanan_yol": 27,
+   "hasarlanan_yol": 47,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.051
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 31.215
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.805
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 72,
+   "merkez_km": [
+    13.59,
+    1.64
+   ],
+   "kapanan_yol": 14,
+   "hasarlanan_yol": 18,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.356
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 73,
+   "merkez_km": [
+    6.72,
+    1.02
+   ],
+   "kapanan_yol": 22,
+   "hasarlanan_yol": 17,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.433
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.805
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.274
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 74,
+   "merkez_km": [
+    3.36,
+    7.65
+   ],
+   "kapanan_yol": 27,
+   "hasarlanan_yol": 31,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 46.907
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.764
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 26.23
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 75,
+   "merkez_km": [
+    19.0,
+    14.59
+   ],
+   "kapanan_yol": 29,
+   "hasarlanan_yol": 25,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 41.238
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 35.452
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.308
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 76,
+   "merkez_km": [
+    16.27,
+    4.68
+   ],
+   "kapanan_yol": 17,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.708
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 32.545
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.957
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 77,
+   "merkez_km": [
+    1.05,
+    14.87
+   ],
+   "kapanan_yol": 12,
+   "hasarlanan_yol": 6,
+   "ulasilamayan_hedefler": [
+    "A01"
+   ],
+   "acgozlu": {
+    "teslim_koli": 410,
+    "aracta_kalan_koli": 45,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 34.796
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 26.685
+   },
+   "kismi_koruma": {
+    "teslim_koli": 475,
+    "aracta_kalan_koli": 45,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 16.919
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 78,
+   "merkez_km": [
+    14.02,
+    10.02
+   ],
+   "kapanan_yol": 19,
+   "hasarlanan_yol": 26,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 37.873
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.177
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.72
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 79,
+   "merkez_km": [
+    9.55,
+    1.86
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 22,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 33.374
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 28.42
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.222
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 80,
+   "merkez_km": [
+    14.79,
+    11.82
+   ],
+   "kapanan_yol": 24,
+   "hasarlanan_yol": 32,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 41.593
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 29.691
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 17.792
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 81,
+   "merkez_km": [
+    7.99,
+    6.93
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 42,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 38.168
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 31.83
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.414
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 82,
+   "merkez_km": [
+    17.67,
+    13.19
+   ],
+   "kapanan_yol": 21,
+   "hasarlanan_yol": 36,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 43.127
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 29.543
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.563
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 83,
+   "merkez_km": [
+    8.44,
+    12.68
+   ],
+   "kapanan_yol": 30,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [
+    "A03"
+   ],
+   "acgozlu": {
+    "teslim_koli": 375,
+    "aracta_kalan_koli": 80,
+    "ekip_varisi": 3,
+    "bekleyen_arac": 2,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 36.272
+   },
+   "optimal": {
+    "teslim_koli": 485,
+    "aracta_kalan_koli": 80,
+    "ekip_varisi": 3,
+    "bekleyen_arac": 2,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 30.74
+   },
+   "kismi_koruma": {
+    "teslim_koli": 440,
+    "aracta_kalan_koli": 80,
+    "ekip_varisi": 3,
+    "bekleyen_arac": 2,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 13.639
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 84,
+   "merkez_km": [
+    16.41,
+    9.24
+   ],
+   "kapanan_yol": 25,
+   "hasarlanan_yol": 28,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 38.588
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 27.411
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.445
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 85,
+   "merkez_km": [
+    16.62,
+    9.97
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 32,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 39.892
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 27.758
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 17.485
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 86,
+   "merkez_km": [
+    3.28,
+    2.38
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 18,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 36.336
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 28.442
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 19.742
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 87,
+   "merkez_km": [
+    6.89,
+    3.54
+   ],
+   "kapanan_yol": 30,
+   "hasarlanan_yol": 30,
+   "ulasilamayan_hedefler": [
+    "A06"
+   ],
+   "acgozlu": {
+    "teslim_koli": 415,
+    "aracta_kalan_koli": 40,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.206
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 36.514
+   },
+   "kismi_koruma": {
+    "teslim_koli": 480,
+    "aracta_kalan_koli": 40,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 16.927
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 88,
+   "merkez_km": [
+    15.35,
+    5.37
+   ],
+   "kapanan_yol": 10,
+   "hasarlanan_yol": 36,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 33.824
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 28.434
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 89,
+   "merkez_km": [
+    5.23,
+    10.81
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 39.215
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 33.682
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 20.92
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 90,
+   "merkez_km": [
+    2.7,
+    9.21
+   ],
+   "kapanan_yol": 19,
+   "hasarlanan_yol": 35,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 39.024
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 34.434
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 20.889
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 91,
+   "merkez_km": [
+    6.98,
+    8.55
+   ],
+   "kapanan_yol": 33,
+   "hasarlanan_yol": 44,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 42.183
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 33.299
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 20.989
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 92,
+   "merkez_km": [
+    24.52,
+    9.54
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 20,
+   "ulasilamayan_hedefler": [
+    "A09"
+   ],
+   "acgozlu": {
+    "teslim_koli": 400,
+    "aracta_kalan_koli": 55,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 37.467
+   },
+   "optimal": {
+    "teslim_koli": 510,
+    "aracta_kalan_koli": 55,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 28.14
+   },
+   "kismi_koruma": {
+    "teslim_koli": 465,
+    "aracta_kalan_koli": 55,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 1,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 17.826
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 93,
+   "merkez_km": [
+    20.59,
+    12.89
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 34,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 405,
+    "aracta_kalan_koli": 50,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 42.973
+   },
+   "optimal": {
+    "teslim_koli": 500,
+    "aracta_kalan_koli": 65,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 34.186
+   },
+   "kismi_koruma": {
+    "teslim_koli": 420,
+    "aracta_kalan_koli": 100,
+    "ekip_varisi": 2,
+    "bekleyen_arac": 3,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 18.278
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 94,
+   "merkez_km": [
+    14.51,
+    4.17
+   ],
+   "kapanan_yol": 15,
+   "hasarlanan_yol": 32,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 34.395
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 27.964
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 95,
+   "merkez_km": [
+    13.03,
+    3.89
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 30,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 26.934
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 96,
+   "merkez_km": [
+    11.01,
+    2.75
+   ],
+   "kapanan_yol": 11,
+   "hasarlanan_yol": 33,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 33.232
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 2,
+    "ortalama_teslim_dk": 27.569
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 1,
+    "ortalama_teslim_dk": 17.098
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 97,
+   "merkez_km": [
+    18.21,
+    3.86
+   ],
+   "kapanan_yol": 18,
+   "hasarlanan_yol": 35,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 38.663
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 36.702
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 18.036
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 98,
+   "merkez_km": [
+    2.99,
+    10.54
+   ],
+   "kapanan_yol": 26,
+   "hasarlanan_yol": 26,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 47.03
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 3,
+    "ortalama_teslim_dk": 35.996
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 4,
+    "ortalama_teslim_dk": 27.758
+   }
+  },
+  {
+   "siddet": "siddetli",
+   "deprem": 99,
+   "merkez_km": [
+    16.98,
+    13.31
+   ],
+   "kapanan_yol": 28,
+   "hasarlanan_yol": 27,
+   "ulasilamayan_hedefler": [],
+   "acgozlu": {
+    "teslim_koli": 455,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 6,
+    "ortalama_teslim_dk": 41.684
+   },
+   "optimal": {
+    "teslim_koli": 565,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 35.509
+   },
+   "kismi_koruma": {
+    "teslim_koli": 520,
+    "aracta_kalan_koli": 0,
+    "ekip_varisi": 4,
+    "bekleyen_arac": 0,
+    "yeniden_rota_alan_arac": 5,
+    "ortalama_teslim_dk": 19.632
+   }
+  }
+ ]
+}

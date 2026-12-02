@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="510" viewBox="0 0 1000 510" role="img" aria-labelledby="t d">
+<title id="t">Deprem senaryolarında teslim edilen koli</title>
+<desc id="d">Her şiddet için 100 rastgele deprem merkezi; ortalama ve %95 güven aralığı. Değerler simülasyon motoru çıktısıdır.</desc>
+<rect width="1000" height="510" fill="#fff"/>
+<style>text{font-family:Arial,sans-serif;fill:#172033}.h{font-size:19px;font-weight:700}.s{font-size:13px;fill:#475569}.b{font-size:14px}.v{font-size:12.5px;font-weight:700}.k{font-size:12px;fill:#334155}</style>
+<text x="20" y="32" class="h">Deprem senaryolarında teslim edilen koli (her şiddet için 100 deprem, ortalama ve %95 GA)</text>
+<line x1="90" y1="360.0" x2="960" y2="360.0" stroke="#e2e8f0"/><text x="80" y="364.0" class="s" text-anchor="end">0</text>
+<line x1="90" y1="311.7" x2="960" y2="311.7" stroke="#e2e8f0"/><text x="80" y="315.7" class="s" text-anchor="end">100</text>
+<line x1="90" y1="263.3" x2="960" y2="263.3" stroke="#e2e8f0"/><text x="80" y="267.3" class="s" text-anchor="end">200</text>
+<line x1="90" y1="215.0" x2="960" y2="215.0" stroke="#e2e8f0"/><text x="80" y="219.0" class="s" text-anchor="end">300</text>
+<line x1="90" y1="166.7" x2="960" y2="166.7" stroke="#e2e8f0"/><text x="80" y="170.7" class="s" text-anchor="end">400</text>
+<line x1="90" y1="118.3" x2="960" y2="118.3" stroke="#e2e8f0"/><text x="80" y="122.3" class="s" text-anchor="end">500</text>
+<line x1="90" y1="70.0" x2="960" y2="70.0" stroke="#e2e8f0"/><text x="80" y="74.0" class="s" text-anchor="end">600</text>
+<rect x="142.0" y="140.1" width="54" height="219.9" fill="#94a3b8"/>
+<text x="169.0" y="134.1" class="v" text-anchor="middle">455</text>
+<rect x="208.0" y="86.9" width="54" height="273.1" fill="#2563eb"/>
+<text x="235.0" y="80.9" class="v" text-anchor="middle">565</text>
+<rect x="274.0" y="108.7" width="54" height="251.3" fill="#0f766e"/>
+<text x="301.0" y="102.7" class="v" text-anchor="middle">520</text>
+<text x="235.0" y="402" class="b" text-anchor="middle">Deprem yok</text>
+<rect x="432.0" y="140.1" width="54" height="219.9" fill="#94a3b8"/>
+<path d="M459.0,140.1V140.1M452.0,140.1H466.0M452.0,140.1H466.0" stroke="#111827" stroke-width="1.6"/>
+<text x="459.0" y="134.1" class="v" text-anchor="middle">455</text>
+<text x="459.0" y="378" class="k" text-anchor="middle">%0</text>
+<rect x="498.0" y="86.9" width="54" height="273.1" fill="#2563eb"/>
+<path d="M525.0,86.9V86.9M518.0,86.9H532.0M518.0,86.9H532.0" stroke="#111827" stroke-width="1.6"/>
+<text x="525.0" y="80.9" class="v" text-anchor="middle">565</text>
+<text x="525.0" y="378" class="k" text-anchor="middle">%0</text>
+<rect x="564.0" y="108.7" width="54" height="251.3" fill="#0f766e"/>
+<path d="M591.0,108.7V108.7M584.0,108.7H598.0M584.0,108.7H598.0" stroke="#111827" stroke-width="1.6"/>
+<text x="591.0" y="102.7" class="v" text-anchor="middle">520</text>
+<text x="591.0" y="378" class="k" text-anchor="middle">%0</text>
+<text x="525.0" y="402" class="b" text-anchor="middle">Orta (4 km, 0,6)</text>
+<text x="525.0" y="420" class="s" text-anchor="middle">ort. 5,62 yol kapalı, 7,97 hasarlı</text>
+<text x="525.0" y="437" class="s" text-anchor="middle">hedefi kopan deprem: %0</text>
+<rect x="722.0" y="143.4" width="54" height="216.6" fill="#94a3b8"/>
+<path d="M749.0,145.4V141.5M742.0,145.4H756.0M742.0,141.5H756.0" stroke="#111827" stroke-width="1.6"/>
+<text x="749.0" y="135.5" class="v" text-anchor="middle">448</text>
+<text x="749.0" y="378" class="k" text-anchor="middle">%12</text>
+<rect x="788.0" y="92.1" width="54" height="267.9" fill="#2563eb"/>
+<path d="M815.0,94.7V89.5M808.0,94.7H822.0M808.0,89.5H822.0" stroke="#111827" stroke-width="1.6"/>
+<text x="815.0" y="83.5" class="v" text-anchor="middle">554</text>
+<text x="815.0" y="378" class="k" text-anchor="middle">%14</text>
+<rect x="854.0" y="112.1" width="54" height="247.9" fill="#0f766e"/>
+<path d="M881.0,114.3V109.9M874.0,114.3H888.0M874.0,109.9H888.0" stroke="#111827" stroke-width="1.6"/>
+<text x="881.0" y="103.9" class="v" text-anchor="middle">513</text>
+<text x="881.0" y="378" class="k" text-anchor="middle">%10</text>
+<text x="815.0" y="402" class="b" text-anchor="middle">Şiddetli (7 km, 0,9)</text>
+<text x="815.0" y="420" class="s" text-anchor="middle">ort. 20,71 yol kapalı, 29,83 hasarlı</text>
+<text x="815.0" y="437" class="s" text-anchor="middle">hedefi kopan deprem: %16</text>
+<line x1="90" y1="360" x2="960" y2="360" stroke="#64748b"/>
+<text x="80" y="378" class="k" text-anchor="end">bekleyen:</text>
+<rect x="90" y="466" width="16" height="16" fill="#94a3b8"/><text x="112" y="479" class="b">Açgözlü</text>
+<rect x="370" y="466" width="16" height="16" fill="#2563eb"/><text x="392" y="479" class="b">Optimal eşleştirme</text>
+<rect x="650" y="466" width="16" height="16" fill="#0f766e"/><text x="672" y="479" class="b">Kısmi teslimat + koruma 0,5</text>
+<text x="20" y="502" class="s">Çubuk: ortalama teslim edilen koli (930 içinde); çizgi: %95 güven aralığı; alttaki yüzde: en az bir aracın yolda beklediği depremler.</text>
+</svg>
