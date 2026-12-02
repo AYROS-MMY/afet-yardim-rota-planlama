@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "aciklama": "Haftalık raporlarda geçen sayılar. python -m ayros.dogrula bunları uygulamadan yeniden hesaplayıp karşılaştırır. Bir sayı bilerek değişirse hem raporu hem bu dosyayı güncelleyin.",
+  "kontroller": [
+    {
+      "id": "h6_12_arac",
+      "kaynak": "6. hafta raporu",
+      "aciklama": "12 araçla 16 görevin 11'i atanır, 930 kolinin 455'i planlanır",
+      "beklenen": {
+        "atanan_gorev": 11,
+        "toplam_gorev": 16,
+        "planlanan_koli": 455,
+        "toplam_koli": 930
+      }
+    },
+    {
+      "id": "h6_9_arac",
+      "kaynak": "6. hafta raporu",
+      "aciklama": "9 araçla 8 görev ve 340 koli planlanır",
+      "beklenen": {
+        "atanan_gorev": 8,
+        "toplam_gorev": 16,
+        "planlanan_koli": 340,
+        "toplam_koli": 930
+      }
+    },
+    {
+      "id": "h6_a08_lojistik",
+      "kaynak": "6. hafta raporu",
+      "aciklama": "A08 lojistik görevine V03 seçilir, rota 30,585 dk",
+      "beklenen": {
+        "arac": "V03",
+        "sure_dk": 30.585
+      }
+    },
+    {
+      "id": "h7_normal",
+      "kaynak": "7. ve 8. hafta",
+      "aciklama": "Normal teslimatta 11 araç hedefe ulaşır, 455 koli teslim edilir",
+      "beklenen": {
+        "ulasan_arac": 11,
+        "teslim_koli": 455
+      }
+    },
+    {
+      "id": "h7_kopru_kapanmasi",
+      "kaynak": "7. ve 8. hafta",
+      "aciklama": "R178 kapanınca S02 bir kez yeniden rota alır, 67,79. dk'da varır",
+      "beklenen": {
+        "s02_varis_dk": 67.79,
+        "s02_yeniden_rota": 1
+      }
+    },
+    {
+      "id": "h7_tum_kopruler_kapali",
+      "kaynak": "7. ve 8. hafta",
+      "aciklama": "Üç köprü kapanınca S02 ve V04 bekler; 405 koli teslim, 50 koli araçta",
+      "beklenen": {
+        "bekleyen_araclar": [
+          "S02",
+          "V04"
+        ],
+        "teslim_koli": 405,
+        "aracta_kalan_koli": 50
+      }
+    },
+    {
+      "id": "h8_d1_ilk_yardim_dk",
+      "kaynak": "8. hafta raporu, Tablo 2",
+      "aciklama": "D1 ortalama ilk yardım: kapalı 10, açık 2, koruma 2 dk",
+      "beklenen": {
+        "kapali": 10,
+        "acik": 2,
+        "koruma": 2
+      }
+    },
+    {
+      "id": "h8_d2_teslim_koli",
+      "kaynak": "8. hafta raporu, Tablo 2",
+      "aciklama": "D2 teslim: 100 / 100 / 190 koli",
+      "beklenen": {
+        "kapali": 100,
+        "acik": 100,
+        "koruma": 190
+      }
+    },
+    {
+      "id": "h8_d4_teslim_koli",
+      "kaynak": "8. hafta raporu, Şekil 4",
+      "aciklama": "Bölgesel ağ teslim: 455 / 440 / 520 koli",
+      "beklenen": {
+        "kapali": 455,
+        "acik": 440,
+        "koruma": 520
+      }
+    },
+    {
+      "id": "h8_yayimlanan_kayit_ayni",
+      "kaynak": "8. hafta deney kaydı",
+      "aciklama": "docs/deneyler/hafta8_sonuclar.json yeniden üretilen sonuçla aynı",
+      "beklenen": true
+    },
+    {
+      "id": "h8_astar_dugum",
+      "kaynak": "8. hafta raporu, Şekil 5",
+      "aciklama": "36 sorgunun 33'ü erişilebilir; A* %33,3 daha az düğüm",
+      "beklenen": {
+        "erisilebilir_sorgu": 33,
+        "toplam_sorgu": 36,
+        "azalma_yuzde": 33.3
+      }
+    }
+  ]
+}

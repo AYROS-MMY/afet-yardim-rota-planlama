@@ -71,7 +71,10 @@ svg text{font-family:Arial,Helvetica,sans-serif}
     <button id="step">Adım ilerlet</button>
     <button id="play">Oynat</button>
     <button id="run">Sona kadar</button>
+    <label class="check">Hız <select id="speed" aria-label="Oynatma hızı"><option value="1200">Yavaş</option><option value="700" selected>Normal</option><option value="300">Hızlı</option></select></label>
+    <button id="save" title="Ekrandaki durumu JSON dosyası olarak indir">Durumu indir</button>
   </div>
+  <p class="sub" style="margin-top:6px">Kısayollar: <b>Boşluk</b> veya <b>→</b> adım · <b>P</b> oynat/duraklat · <b>S</b> sıfırla · <b>Esc</b> seçimi kaldır</p>
   <div id="desc"></div>
   <div id="msg" role="status" aria-live="polite"></div>
 </header>
@@ -303,8 +306,23 @@ $('run').onclick = () => { stopPlay(); act(() => api('POST', '/api/run')); };
 $('play').onclick = () => {
   if (timer) return stopPlay();
   $('play').textContent = 'Duraklat';
-  timer = setInterval(() => { if (STATE.snapshot.can_advance) act(() => api('POST', '/api/step')); else stopPlay(); }, 700);
+  timer = setInterval(() => { if (STATE.snapshot.can_advance) act(() => api('POST', '/api/step')); else stopPlay(); }, Number($('speed').value));
 };
+$('speed').onchange = () => { if (timer) { stopPlay(); $('play').click(); } };
+$('save').onclick = () => {
+  const s = STATE.snapshot, name = `ayros_${STATE.preset}_adim${s.step}.json`;
+  const blob = new Blob([JSON.stringify({senaryo: STATE.title, kismi_teslimat: STATE.partial, kaydedildi: new Date().toISOString(), durum: s}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); message(`${name} indirildi.`);
+};
+document.addEventListener('keydown', e => {
+  if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'SELECT', 'TEXTAREA', 'BUTTON'].includes(e.target.tagName) && e.key !== 'Escape') return;
+  const k = e.key.toLowerCase();
+  if ((k === ' ' || k === 'arrowright') && !$('step').disabled) { e.preventDefault(); $('step').click(); }
+  else if (k === 'p' && !$('play').disabled) $('play').click();
+  else if (k === 's') $('reset').click();
+  else if (k === 'escape') { selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; render(); }
+});
 $('verbose').onchange = drawLog;
 $('clearSel').onclick = () => { selected = null; render(); };
 $('vehicles').addEventListener('click', e => { const d = e.target.closest('[data-vid]'); if (d) { selected = selected === d.dataset.vid ? null : d.dataset.vid; render(); } });

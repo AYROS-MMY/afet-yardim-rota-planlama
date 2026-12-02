@@ -26,3 +26,5 @@ jobs:
         run: python scripts/analyze_road_criticality.py --output output/ci
       - name: 8. hafta deneyleri
         run: python scripts/run_week8_experiments.py --output output/ci --skip-timing
+      - name: Uçtan uca doğrulama
+        run: python -m ayros.dogrula

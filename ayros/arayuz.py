@@ -15,6 +15,7 @@ durumu çizer. Uç noktalar:
 """
 
 import argparse
+import errno
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
@@ -27,6 +28,7 @@ from .model import ValidationError
 from .oturum import SimulationSession, presets_payload
 
 PAGE = Path(__file__).with_name('arayuz.html')
+DEFAULT_PORT = 8765
 MAX_BODY = 64 * 1024
 
 
@@ -108,22 +110,54 @@ def make_handler(app: App):
     return Handler
 
 
-def create_server(port: int = 8765, preset: str = 'normal') -> ThreadingHTTPServer:
-    return ThreadingHTTPServer(('127.0.0.1', port), make_handler(App(preset)))
+class LocalServer(ThreadingHTTPServer):
+    # Windows'ta SO_REUSEADDR dolu bir portu sessizce paylaştırır; orada kapalı tutulur.
+    allow_reuse_address = sys.platform != 'win32'
+    daemon_threads = True
+
+
+def create_server(port: int = DEFAULT_PORT, preset: str = 'normal') -> ThreadingHTTPServer:
+    return LocalServer(('127.0.0.1', port), make_handler(App(preset)))
+
+
+def bind_server(port: int | None = None, preset: str = 'normal'):
+    """Sunucuyu aç. Port verilmezse 8765'ten başlayıp ilk boş portu kullan.
+
+    Döner: (sunucu, kullanıcıya gösterilecek not veya None). Açılamazsa OSError
+    yerine anlaşılır Türkçe mesajlı OSError fırlatır.
+    """
+    ports = [port] if port is not None else list(range(DEFAULT_PORT, DEFAULT_PORT + 10))
+    for candidate in ports:
+        try:
+            server = create_server(candidate, preset)
+        except OSError as error:
+            if error.errno in (errno.EADDRINUSE, errno.EACCES, 10048, 10013):
+                continue
+            raise OSError(f'sunucu başlatılamadı: {error}') from error
+        note = None
+        if port is None and candidate != DEFAULT_PORT:
+            note = f'{DEFAULT_PORT} portu kullanımda olduğu için {candidate} kullanıldı.'
+        return server, note
+    if port is not None:
+        raise OSError(f'{port} portu kullanımda. Arayüz zaten açık olabilir: http://127.0.0.1:{port}/ '
+                      'adresini deneyin ya da --port ile başka bir port seçin.')
+    raise OSError(f'{ports[0]}-{ports[-1]} portlarının hepsi kullanımda. --port ile başka bir port seçin.')
 
 
 def main(argv=None):
     safe_console()
     parser = argparse.ArgumentParser(description='AYROS | Yerel simülasyon arayüzü')
-    parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--port', type=int, help='Varsayılan 8765; doluysa sıradaki boş port denenir')
     parser.add_argument('--preset', default='normal')
     parser.add_argument('--no-browser', action='store_true', help='Tarayıcıyı otomatik açma')
     args = parser.parse_args(argv)
     try:
-        server = create_server(args.port, args.preset)
+        server, note = bind_server(args.port, args.preset)
     except (ValidationError, OSError) as error:
         print(f'Hata: {error}', file=sys.stderr)
         return 1
+    if note:
+        print(note)
     url = f'http://127.0.0.1:{server.server_address[1]}/'
     print(f'AYROS arayüzü: {url}  (durdurmak için Ctrl+C)')
     if not args.no_browser:
