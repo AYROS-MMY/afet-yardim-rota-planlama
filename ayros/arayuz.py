@@ -13,6 +13,8 @@ durumu çizer. Uç noktalar:
   POST /api/run          sona kadar ilerlet
   POST /api/roads        {"changes": {"R178": "closed"}}
   POST /api/earthquake   {"x_km": 18, "y_km": 8, "radius_km": 5, "severity": 0.8}
+  GET  /api/custom       son kurulan senaryo taslağı
+  POST /api/custom       {"draft": {...}}  kullanıcının kurduğu senaryoyla başlat (ayros/ozel.py)
   POST /api/hazard       {"kind": "yangin", "params": {"x_km": 7, "y_km": 3.4}}  (deprem|yangin|sel|heyelan)
   POST /api/compare      aynı yol olaylarıyla dört atama politikasının sonuçları
 """
@@ -40,6 +42,7 @@ class App:
 
     def __init__(self, preset: str = 'egitim'):
         self.lock = threading.Lock()
+        self.custom = None     # kullanıcının son kurduğu senaryo taslağı
         self.session = SimulationSession(preset)
 
     def handle(self, method: str, path: str, body: dict) -> tuple[int, dict]:
@@ -60,7 +63,15 @@ class App:
                         raise ValidationError('partial true/false olmalıdır.')
                     if method is not None and method not in ('greedy', 'optimal'):
                         raise ValidationError('method greedy veya optimal olmalıdır.')
-                    self.session = SimulationSession(preset, partial=partial, protect_ratio=ratio, method=method)
+                    self.session = SimulationSession(preset, partial=partial, protect_ratio=ratio, method=method,
+                                                     custom=self.custom)
+                    return 200, self.session.state()
+                if method == 'GET' and path == '/api/custom':
+                    return 200, {'draft': self.custom}
+                if method == 'POST' and path == '/api/custom':
+                    draft = body.get('draft')
+                    session = SimulationSession('ozel', custom=draft)  # önce doğrula, sonra değiştir
+                    self.custom, self.session = draft, session
                     return 200, self.session.state()
                 if method == 'POST' and path == '/api/step':
                     self.session.step()

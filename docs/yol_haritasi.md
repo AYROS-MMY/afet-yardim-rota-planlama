@@ -40,6 +40,7 @@ Tamamlananlar:
 - 34 yeni testle toplam 210 test.
 - **Farklı haritalar ve afetler:** Yeşilköy eğitim kasabası (varsayılan, yer adları yazılı), ızgara şehir, dağ köyleri ve nehir deltası; yangın (her adımda büyür), sel (su seviyesi) ve heyelan. 9 yeni hazır senaryo, karşılaştırma panelinde henüz gerçekleşmemiş afetler de aynı adımda uygulanır. [Değerlendirme §5](degerlendirme.md).
 - **Daha anlaşılır arayüz:** Ayarlar düz dille (“Önce en acil”, “En çok yardım”, “Yükü böl”, “Büyük aracı sakla” + örnek), her terimde **?** ve sözlük, “şu an ne oluyor” anlatım kutusu, gruplanmış senaryolar, dört harita stili. Tarayıcı testi 44 kontrole çıktı; 17 yeni testle toplam 227 test.
+- **Kendi senaryonu kur ve tam ekran:** Boş haritaya depo, afet noktası, kavşak, yol ve araç yerleştirilen editör (kontrol listesi, JSON kaydet/yükle); F ile harita odaklı tam ekran. Hızlı senaryo değiştirip oynatınca donma hatası düzeltildi (stres testi). 7 yeni testle 234 test, tarayıcı testi 60 kontrol.
 
 Kalanlar: final raporu, sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
 

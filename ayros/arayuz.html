@@ -226,6 +226,44 @@ details.grp .items{display:flex;flex-direction:column;gap:7px;margin:4px 0 6px}
 .tools button.on{background:#1e3a8a;color:#fff}
 @keyframes flick{0%,100%{opacity:.55}50%{opacity:.8}}
 .flick{animation:flick 1.3s ease-in-out infinite}
+/* Tam ekran (odak) modu */
+body.focus .top{display:none}
+body.focus .app{grid-template-columns:minmax(0,1fr) 360px;height:100vh;padding:10px;gap:10px}
+body.focus aside.side{display:none}
+body.focus .kpis{gap:8px}
+body.focus .kpi{padding:5px 10px}
+body.focus .kpi .v{font-size:17px}
+body.focus .story{padding:6px 12px;font-size:12.5px}
+body.focus main.col{gap:8px}
+.tools button.fs{font-size:15px}
+.fsexit{display:none}
+body.focus .fsexit{display:block;position:absolute;right:56px;top:10px;pointer-events:auto}
+/* Senaryo editörü */
+#edRoadType[hidden]{display:none}
+.editcard{display:none}
+body.editing .editcard{display:block}
+body.editing aside.side > section:not(.editcard), body.editing aside.side > p.hint{display:none}
+body.editing .app{grid-template-columns:330px minmax(0,1fr)}
+body.editing .app > aside:last-child, body.editing #legend, body.editing #kpis, body.editing #story, body.editing .player{display:none}
+.newsc{width:100%;border:2px dashed #93c5fd;background:#eff6ff;border-radius:10px;padding:10px 11px;text-align:left;margin-bottom:8px}
+.newsc:hover{background:#dbeafe}
+.newsc b{display:block;font-size:13.5px;color:var(--brand-2)}.newsc small{color:var(--muted);font-size:12px}
+.edtools{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.edtools button{border:1.5px solid var(--line);background:var(--soft);border-radius:9px;padding:6px 4px;font-size:12px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.edtools button span{font-size:16px;line-height:1.1}
+.edtools button[aria-pressed=true]{border-color:var(--brand);background:#eef3ff;color:var(--brand-2)}
+.edprops{margin-top:10px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff}
+.edprops h3{margin:0 0 6px;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.edprops label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;margin:5px 0}
+.edprops input[type=text],.edprops input[type=number]{width:120px;border:1px solid var(--line);border-radius:7px;padding:4px 7px}
+.edprops input.wide{width:100%}
+.vrow{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 0;border-top:1px solid #eef2f6}
+.vrow button{margin-left:auto;border:0;background:none;color:#b91c1c;font-weight:700}
+.addv{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.addv button{border:1px solid var(--line);background:var(--soft);border-radius:8px;padding:4px 7px;font-size:12px}
+.check{list-style:none;padding:0;margin:8px 0 0;font-size:12.5px}
+.check li{padding:2px 0}.check .ok{color:var(--ok)}.check .no{color:var(--bad)}.check .warn{color:var(--amber)}
+.edbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
 @media (max-width:1500px){.prog{display:none}}
 @media (max-width:1280px){.app{grid-template-columns:260px minmax(0,1fr) 330px}.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:1050px){body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.mapcard{height:560px;flex:none}.panel{height:600px}}
@@ -244,8 +282,38 @@ details.grp .items{display:flex;flex-direction:column;gap:7px;margin:4px 0 6px}
 <div class="app">
   <!-- SOL: senaryo ve ayarlar -->
   <aside class="col side" aria-label="Senaryo ve ayarlar">
+    <section class="card sec editcard" id="editor" aria-label="Senaryo editörü">
+      <h2>✏️ Kendi senaryonu kur <button class="qm" data-term="editor" title="Nasıl?">?</button></h2>
+      <label class="lbl" for="edName">Senaryo adı</label>
+      <input type="text" id="edName" class="wide" maxlength="80" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;margin:4px 0 10px">
+      <div class="lbl">Ne eklemek istiyorsunuz?</div>
+      <div class="edtools" role="group" aria-label="Editör aracı" id="edTools" style="margin-top:6px">
+        <button data-et="sec" aria-pressed="true"><span>✋</span>Seç / taşı</button>
+        <button data-et="hub" aria-pressed="false"><span>■</span>Depo</button>
+        <button data-et="area" aria-pressed="false"><span>⭕</span>Afet noktası</button>
+        <button data-et="junction" aria-pressed="false"><span>•</span>Kavşak</button>
+        <button data-et="road" aria-pressed="false"><span>➖</span>Yol</button>
+        <button data-et="del" aria-pressed="false"><span>🗑️</span>Sil</button>
+      </div>
+      <p class="hint" id="edHint"></p>
+      <div id="edRoadType" class="seg" style="margin-top:6px" role="group" aria-label="Yeni yol türü">
+        <button data-rt="main" aria-pressed="false">Ana yol</button><button data-rt="secondary" aria-pressed="true">Ara yol</button><button data-rt="local" aria-pressed="false">Sokak</button><button data-rt="bridge" aria-pressed="false">Köprü</button>
+      </div>
+      <div class="edprops" id="edProps"></div>
+      <ul class="check" id="edCheck"></ul>
+      <button class="btn primary full" id="edStart" style="margin-top:10px">▶ Simülasyonu başlat</button>
+      <div class="edbtns">
+        <button class="btn" id="edSample">Örnek yükle</button>
+        <button class="btn" id="edClear">Temizle</button>
+        <button class="btn" id="edSave">⬇ Dosyaya kaydet</button>
+        <button class="btn" id="edLoad">⬆ Dosyadan yükle</button>
+      </div>
+      <button class="btn full" id="edCancel" style="margin-top:6px">Vazgeç, hazır senaryolara dön</button>
+      <input type="file" id="edFile" accept=".json,application/json" hidden>
+    </section>
     <section class="card sec">
       <h2><span class="num">1</span>Senaryo seçin</h2>
+      <button class="newsc" id="newScen"><b>✏️ Kendi senaryonu kur</b><small>Boş haritaya depo, afet noktası, yol ve araç yerleştirip kendi simülasyonunu çalıştır.</small></button>
       <div class="scen" id="scenarios" role="radiogroup" aria-label="Hazır senaryolar"></div>
     </section>
     <section class="card sec">
@@ -315,10 +383,12 @@ details.grp .items{display:flex;flex-direction:column;gap:7px;margin:4px 0 6px}
       <svg id="map" role="img" aria-label="Yol ağı, araçlar ve rotalar"></svg>
       <div class="maphead">
         <div class="title" id="mapTitle"></div>
+        <button class="btn fsexit" id="fsExit" title="Tam ekrandan çık (F / Esc)">✕ Tam ekrandan çık</button>
         <div class="tools">
           <button id="zin" title="Yakınlaştır (+)" aria-label="Yakınlaştır">+</button>
           <button id="zout" title="Uzaklaştır (−)" aria-label="Uzaklaştır">−</button>
-          <button id="zfit" title="Tümünü göster (F)" aria-label="Tümünü göster">⤢</button>
+          <button id="fsBtn" class="fs" title="Tam ekran (F)" aria-label="Tam ekran">⛶</button>
+          <button id="zfit" title="Tümünü göster (0)" aria-label="Tümünü göster">⤢</button>
           <button id="lgd" title="Açıklamayı göster/gizle" aria-label="Açıklama">i</button>
           <button id="namesBtn" title="Yer adlarını göster/gizle (N)" aria-label="Yer adları" style="font-size:13px">Aa</button>
           <button id="styleBtn" title="Harita stili (M)" aria-label="Harita stili">◐</button>
@@ -388,9 +458,10 @@ details.grp .items{display:flex;flex-direction:column;gap:7px;margin:4px 0 6px}
         <li><span class="num">3</span><div><b>Bir araca tıklayın</b>Gideceği yol hareketli çizgiyle, vazgeçtiği eski yol gri kesikli çizgiyle görünür.</div></li>
         <li><span class="num">4</span><div><b>Afet ekleyin</b>Deprem, yangın, sel veya heyelan seçip haritada bir yere tıklayın; ya da tek bir yola tıklayıp kapatın. Araçlar bir sonraki kavşakta yeni yol bulur; yol kalmazsa bekler.</div></li>
         <li><span class="num">5</span><div><b>“Karşılaştır” sekmesine geçin</b>Aynı afetler altında dört dağıtım yönteminden hangisinin daha çok ve daha hızlı yardım ulaştırdığını görün.</div></li>
+        <li><span class="num">6</span><div><b>Kendinizinkini kurun, tam ekranda izleyin</b>“✏️ Kendi senaryonu kur” ile boş haritaya depo, afet noktası, yol ve araç yerleştirin. İzlerken <b>F</b> tuşu haritayı tam ekran yapar.</div></li>
       </ol>
       <p class="hint">Bir terimi anlamadınız mı? Yanındaki <b>?</b> düğmesine ya da üstteki <b>📖 Sözlük</b>'e basın.</p>
-      <p class="hint">Kısayollar: Boşluk/→ adım · P oynat/duraklat · S baştan · D deprem · Y yangın · F tümünü göster · N yer adları · M harita stili · +/− yakınlaştır · Esc iptal</p>
+      <p class="hint">Kısayollar: Boşluk/→ adım · P oynat/duraklat · S baştan · D deprem · Y yangın · F tam ekran · 0 tümünü göster · N yer adları · M harita stili · +/− yakınlaştır · Esc iptal</p>
     </div>
     <footer><label class="hint" style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" id="noGuide"> Bir daha gösterme</label>
       <button class="btn primary" id="guideClose">Başlayalım</button></footer>
@@ -439,6 +510,7 @@ const GLOSS = [
   ['bekleyen', 'Bekleyen araç', 'Hedefine hiç açık yol kalmayan araç. Kırmızı halkayla yanıp söner; bir yol açılırsa yoluna devam eder.'],
   ['adim', 'Adım ve dakika', 'Her adımda, yolda olan araçlardan en erken kavşağa varacak olan oraya ulaşır. Saat bu varış anının dakikasını gösterir.'],
   ['afet', 'Afet türleri', 'Deprem: merkeze yakın yolları rastgele kapatır/hasarlar. Yangın: bir noktadan başlar ve her adımda büyür. Sel: nehir kenarındaki yolları ve köprüleri kapatır (yalnız nehirli haritalarda). Heyelan: küçük bir alandaki bütün yolları keser. Üzerinde araç olan yol o an değişmez.'],
+  ['editor', 'Kendi senaryonu kur', 'Boş bir haritaya depo (araçların çıktığı yer), afet noktası (yardım gereken yer) ve kavşak ekleyip bunları yollarla bağlarsınız. Depoya araç koyar, afet noktalarına aciliyet ve ihtiyaç girersiniz. “Simülasyonu başlat” ile hazır senaryolarla aynı motor çalışır; afet ekleme, yöntem seçme ve karşılaştırma da kullanılabilir. Çiziminiz tarayıcıda saklanır ve dosyaya kaydedilebilir.', 'Kısayollar: 1 seç · 2 depo · 3 afet noktası · 4 kavşak · 5 yol · 6 sil · Delete seçileni sil · Esc iptal.'],
   ['karsilastir', 'Karşılaştır', 'Ekrandaki senaryoyu aynı afetler ve yol olaylarıyla, aynı dakikalarda, dört yöntemle baştan sona yeniden çalıştırır ve sonuçları yan yana koyar.'],
 ];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
@@ -454,12 +526,21 @@ let speed = 1, playing = false, busy = false, anim = null, animT = null, tab = '
 let view = null, base = null, proj = null, unproj = null, nodeIdx = {}, roadIdx = {}, pairIdx = {};
 
 /* ---------- Ağ yardımcıları ---------- */
-async function api(method, path, body) {
-  const res = await fetch(path, {method, headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
-  let data; try { data = await res.json(); } catch { throw new Error('Sunucudan geçersiz yanıt.'); }
-  if (!res.ok) throw new Error(data.error || 'İstek başarısız');
-  return data;
+// İstekler sırayla gönderilir: hızlı tıklamalarda bir senaryonun yanıtı başka senaryonun ekranına karışmaz.
+let apiQueue = Promise.resolve();
+function api(method, path, body) {
+  const run = async () => {
+    const res = await fetch(path, {method, headers: {'Content-Type': 'application/json'}, body: body ? JSON.stringify(body) : undefined});
+    let data; try { data = await res.json(); } catch { throw new Error('Sunucudan geçersiz yanıt.'); }
+    if (!res.ok) throw new Error(data.error || 'İstek başarısız');
+    return data;
+  };
+  const p = apiQueue.then(run, run);
+  apiQueue = p.catch(() => {});
+  return p;
 }
+// Her senaryo değişikliği/komut yeni bir "kuşak" başlatır; eski kuşaktan gelen yanıtlar yok sayılır.
+let gen = 0, loopId = 0, animDone = null;
 function toast(text, kind = '') {
   const el = document.createElement('div'); el.className = 'toast ' + kind; el.textContent = text; $('toasts').appendChild(el);
   setTimeout(() => el.remove(), kind === 'err' ? 6000 : 3800);
@@ -506,6 +587,7 @@ function setViewBox() { $('map').setAttribute('viewBox', `${view.x} ${view.y} ${
 function scale() { const r = $('map').getBoundingClientRect(); return Math.max(view.w / Math.max(r.width, 1), view.h / Math.max(r.height, 1)); }
 
 function drawMap() {
+  if (editing) return drawEditor();
   if (!MAP || !STATE) return;
   const s = STATE.snapshot, k = scale(), out = [];
   const T = animT ?? s.time_min;
@@ -736,7 +818,7 @@ function header() {
   const method = METHOD[STATE.method];
   const partial = STATE.partial.enabled ? ` · yük bölünüyor${STATE.partial.protect_ratio ? ' · büyük araç saklanıyor (%' + Math.round(100 * STATE.partial.protect_ratio) + ')' : ''}` : '';
   const pend = (PRESETS.find(x => x.key === STATE.preset)?.tags || []).filter(t => ['Yangın', 'Sel (taşkın)', 'Heyelan'].includes(t));
-  $('mapTitle').innerHTML = `<b>${esc(STATE.title)}</b><div>${esc(method + partial)}${sched ? ' · Olay: ' + esc(sched) : ''}${pend.length && !(STATE.hazards || []).length ? ' · Bu senaryoda ilk varışlardan sonra ' + esc(pend.join(', ').toLowerCase()) + ' çıkacak' : ''}</div>`;
+  $('mapTitle').innerHTML = `<b>${esc(STATE.title)}</b>${STATE.preset === 'ozel' ? ' <button class="chip" id="editBtn" style="pointer-events:auto">✏️ Düzenle</button>' : ''}<div>${esc(method + partial)}${sched ? ' · Olay: ' + esc(sched) : ''}${pend.length && !(STATE.hazards || []).length ? ' · Bu senaryoda ilk varışlardan sonra ' + esc(pend.join(', ').toLowerCase()) + ' çıkacak' : ''}</div>`;
   story();
   $('clockT').textContent = fmtT(animT ?? s.time_min) + ' dk';
   $('clockS').textContent = `${s.step}. adım${s.can_advance ? '' : ' · simülasyon bitti'}`;
@@ -831,7 +913,7 @@ function openGloss(term) {
   document.querySelectorAll('#glossList > div').forEach(d => d.classList.toggle('hl', d.dataset.term === term));
   const el = term && document.querySelector(`#glossList [data-term="${term}"]`); if (el) el.scrollIntoView({block: 'center'});
 }
-function render() { if (!STATE || !MAP) return; legend(); hazardList(); header(); kpis(); drawMap(); if (!animT) { vehicles(); tasksPane(); eventsPane(); } }
+function render() { if (editing) return drawEditor(); if (!STATE || !MAP) return; legend(); hazardList(); header(); kpis(); drawMap(); if (!animT) { vehicles(); tasksPane(); eventsPane(); } }
 
 /* ---------- Animasyon ---------- */
 function animateTo(next) {
@@ -840,16 +922,21 @@ function animateTo(next) {
   const dur = Math.max(160, Math.min(1400, (t1 - t0) * 260 / speed));
   return new Promise(resolve => {
     const start = performance.now();
+    animDone = resolve; // stopAnim() yarıda kesse bile bekleyen adım serbest kalır
+    const finish = () => { animT = null; anim = null; animDone = null; resolve(); };
     const frame = now => {
-      const f = Math.min(1, (now - start) / dur);
-      animT = t0 + (t1 - t0) * (f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
-      header(); drawMap();
-      if (f < 1) anim = requestAnimationFrame(frame); else { animT = null; anim = null; render(); resolve(); }
+      try {
+        const f = Math.min(1, (now - start) / dur);
+        animT = t0 + (t1 - t0) * (f < .5 ? 2 * f * f : 1 - Math.pow(-2 * f + 2, 2) / 2);
+        header(); drawMap();
+        if (f < 1) { anim = requestAnimationFrame(frame); return; }
+        finish(); render();
+      } catch (err) { finish(); console.warn(err); }
     };
     anim = requestAnimationFrame(frame);
   });
 }
-function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animT = null; }
+function stopAnim() { if (anim) cancelAnimationFrame(anim); anim = null; animT = null; const d = animDone; animDone = null; if (d) d(); }
 function announce(before, after, quiet = false) {
   const fresh = after.snapshot.events.slice(before.events.length);
   recent = fresh;
@@ -862,19 +949,25 @@ function announce(before, after, quiet = false) {
 }
 async function stepOnce() {
   if (busy) return; busy = true;
-  try { const before = STATE.snapshot, next = await api('POST', '/api/step'); announce(before, next); await animateTo(next); }
-  catch (err) { toast(err.message, 'err'); stopPlay(); }
-  finally { busy = false; header(); }
+  const g = gen;
+  try {
+    const before = STATE.snapshot, next = await api('POST', '/api/step');
+    if (g !== gen) return; // bu arada senaryo değişti: eski yanıtı çizme
+    announce(before, next); await animateTo(next);
+  }
+  catch (err) { if (g === gen) { toast(err.message, 'err'); stopPlay(); } }
+  finally { busy = false; if (STATE) header(); }
 }
 async function playLoop() {
-  while (playing && STATE.snapshot.can_advance) { await stepOnce(); await new Promise(r => setTimeout(r, 60 / speed)); }
-  stopPlay();
+  const me = ++loopId, g = gen;
+  while (playing && me === loopId && g === gen && STATE.snapshot.can_advance) { await stepOnce(); await new Promise(r => setTimeout(r, 60 / speed)); }
+  if (me === loopId) stopPlay();
 }
 function stopPlay() { playing = false; if (STATE) header(); }
 
 /* ---------- Komutlar ---------- */
 async function reset(opts = {}) {
-  stopPlay(); stopAnim();
+  stopPlay(); stopAnim(); const g = ++gen; busy = false;
   const preset = opts.preset ?? STATE?.preset ?? 'egitim';
   const p = PRESETS.find(x => x.key === preset);
   const body = {preset, method: opts.method ?? (opts.preset ? p.method : STATE?.method)};
@@ -883,14 +976,17 @@ async function reset(opts = {}) {
   if (body.method === 'optimal') { body.partial = false; body.protect_ratio = 0; }
   if (!body.partial) body.protect_ratio = 0;
   const presetChanged = !STATE || STATE.preset !== preset;
-  STATE = await api('POST', '/api/reset', body); PREV = null; recent = [];
+  const st = await api('POST', '/api/reset', body), mp = await api('GET', '/api/map');
+  if (g !== gen) return; // daha yeni bir tıklama var
+  STATE = st; MAP = mp; PREV = null; recent = [];
   if (presetChanged || !STATE.snapshot.vehicles.some(v => v.id === selected && v.task_id)) selected = null;
-  MAP = await api('GET', '/api/map'); indexMap(); setViewBox(); legend(); syncSettings();
+  indexMap(); setViewBox(); legend(); syncSettings();
   $('cmpOut').innerHTML = ''; setQuake(false); render();
 }
 async function act(fn, okText, quiet = false) {
-  try { stopPlay(); stopAnim(); const before = STATE.snapshot; STATE = await fn(); PREV = null; announce({events: before.events}, STATE, quiet); render(); if (okText) toast(typeof okText === 'function' ? okText(STATE) : okText, 'ok'); }
-  catch (err) { toast(err.message, 'err'); }
+  const g = ++gen;
+  try { stopPlay(); stopAnim(); const before = STATE.snapshot, next = await fn(); if (g !== gen) return; STATE = next; PREV = null; announce({events: before.events}, STATE, quiet); render(); if (okText) toast(typeof okText === 'function' ? okText(STATE) : okText, 'ok'); }
+  catch (err) { if (g === gen) toast(err.message, 'err'); }
 }
 function setQuake(on) { if (on) pickHazard('deprem'); else setArmed(false); }
 function select(id) { selected = selected === id ? null : id; if (selected) switchTab('vehicles'); render(); }
@@ -927,6 +1023,7 @@ function showTip(html, ev) {
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
 function tipFor(target) {
+  if (editing) return null;
   const s = STATE.snapshot;
   const vg = target.closest('[data-vehicle]'), ng = target.closest('[data-node]'), rg = target.closest('[data-road]');
   if (vg) { const v = s.vehicles.find(x => x.id === vg.dataset.vehicle), f = MAP.fleet[v.id];
@@ -960,8 +1057,16 @@ function zoom(f, cx, cy) {
 }
 function svgPoint(ev) { const svg = $('map'), pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY; return pt.matrixTransform(svg.getScreenCTM().inverse()); }
 $('map').addEventListener('wheel', ev => { ev.preventDefault(); const p = svgPoint(ev); zoom(ev.deltaY > 0 ? 1.15 : 1 / 1.15, p.x, p.y); }, {passive: false});
-$('map').addEventListener('pointerdown', ev => { drag = {x: ev.clientX, y: ev.clientY, v: {...view}, moved: false}; });
+$('map').addEventListener('pointerdown', ev => {
+  if (editing && edTool === 'sec') { const g = ev.target.closest('[data-enode]'); if (g) { edDrag = {id: g.dataset.enode, x: ev.clientX, y: ev.clientY, moved: false}; return; } }
+  drag = {x: ev.clientX, y: ev.clientY, v: {...view}, moved: false};
+});
 window.addEventListener('pointermove', ev => {
+  if (edDrag) {
+    if (Math.hypot(ev.clientX - edDrag.x, ev.clientY - edDrag.y) > 3) { edDrag.moved = true; const n = edNode(edDrag.id), [x, y] = edPoint(ev); n.x = x; n.y = y; edSel = {node: n.id}; drawEditor(); }
+    return;
+  }
+  if (editing && edPending && !drag?.moved && ev.target.closest && ev.target.closest('#map')) { edCursor = unproj([svgPoint(ev).x, svgPoint(ev).y]); drawEditor(); }
   if (drag) {
     const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y;
     if (Math.hypot(dx, dy) > 4) { drag.moved = true; $('map').classList.add('drag'); const k = scale(); view = {...drag.v, x: drag.v.x - dx * k, y: drag.v.y - dy * k}; setViewBox(); $('tip').style.display = 'none'; return; }
@@ -970,8 +1075,10 @@ window.addEventListener('pointermove', ev => {
   else $('tip').style.display = 'none';
 });
 window.addEventListener('pointerup', ev => {
+  if (edDrag) { const e2 = edDrag; edDrag = null; if (e2.moved) edRefresh(); else edClick(ev); return; }
   const d = drag; drag = null; $('map').classList.remove('drag');
   if (!d || d.moved || !ev.target.closest || !ev.target.closest('#map')) return;
+  if (editing) return edClick(ev);
   if (armed) {
     const km = unproj([svgPoint(ev).x, svgPoint(ev).y]), x = Math.round(km[0] * 100) / 100, y = Math.round(km[1] * 100) / 100, kind = hzKind;
     setArmed(false);
@@ -992,6 +1099,271 @@ document.querySelectorAll('#pop [data-st]').forEach(b => b.onclick = () => {
   const id = $('pop').dataset.road, st = b.dataset.st; closePop();
   act(() => api('POST', '/api/roads', {changes: {[id]: st}}), `${id} artık ${ROAD[st]}. Etkilenen araçlar sonraki kavşakta rotalarını günceller.`);
 });
+
+/* ---------- Kendi senaryonu kur (editör) ---------- */
+const ED_W = 12, ED_H = 8, SPEED_KMH = {main: 60, secondary: 40, local: 25, bridge: 30};
+const RT = {main: 'Ana yol', secondary: 'Ara yol', local: 'Sokak', bridge: 'Köprü'};
+const EHINT = {
+  sec: 'Bir noktaya veya yola tıklayıp özelliklerini değiştirin. Noktaları sürükleyerek taşıyın.',
+  hub: 'Boş bir yere tıklayın: araçların çıkacağı depo eklenir (içine 1 lojistik aracı konur). Depoyu seçip başka araçlar da ekleyebilirsiniz.',
+  area: 'Yardım gereken yere tıklayın. Sonra aciliyetini ve ihtiyacını (koli, sağlık ekibi, kurtarma ekibi) girin.',
+  junction: 'Yolların birleştiği kavşakları ekleyin. İsteğe bağlıdır; yol aracı da boş yere tıklayınca kavşak ekler.',
+  road: 'Bir noktaya, sonra ikincisine tıklayın: aralarına yol çizilir ve çizim ikinci noktadan devam eder. Boş yere tıklarsanız oraya kavşak eklenip bağlanır. Bitirmek için Esc.',
+  del: 'Silmek istediğiniz noktaya veya yola tıklayın. Nokta silinince ona bağlı yollar ve araçlar da silinir.'};
+let editing = false, ed = null, edTool = 'sec', edSel = null, edPending = null, edRoadType = 'secondary', edCursor = null, edDrag = null;
+
+function emptyDraft() { return {name: 'Benim senaryom', nodes: [], roads: [], vehicles: []}; }
+function sampleDraft() {
+  const A = (id, name, x, y, urgency, koli, medical, rescue, affected = 200, injured = 20) => ({id, type: 'area', name, x, y, urgency, affected, injured, koli, medical, rescue});
+  const J = (id, x, y, name = 'Kavşak ' + id.slice(1)) => ({id, type: 'junction', name, x, y});
+  return {name: 'Örnek: iki depo, dört mahalle',
+    nodes: [{id: 'H1', type: 'hub', name: 'Merkez depo', x: 1, y: 1.5}, {id: 'H2', type: 'hub', name: 'Hastane', x: 10.5, y: 6.5},
+      J('K1', 4, 1.5), J('K2', 4, 4.5), J('K3', 7.5, 4.5), J('K4', 7.5, 1.5), J('K5', 10.5, 3.5),
+      A('A1', 'Okul', 2, 6.5, 4, 70, true, false), A('A2', 'Çarşı', 6, 3, 5, 120, true, true, 400, 60),
+      A('A3', 'Liman', 9.5, 0.8, 3, 60, false, false), A('A4', 'Yamaç köyü', 6.5, 7, 4, 50, false, true, 150, 25)],
+    roads: [['H1', 'K1', 'main'], ['K1', 'K2', 'secondary'], ['K2', 'A1', 'local'], ['K1', 'K4', 'main'], ['K2', 'K3', 'secondary'],
+      ['K2', 'A2', 'local'], ['A2', 'K4', 'local'], ['K4', 'A3', 'secondary'], ['K4', 'K5', 'secondary'], ['K5', 'H2', 'main'],
+      ['K3', 'A4', 'local'], ['K3', 'K5', 'secondary'], ['K3', 'H2', 'secondary', 'damaged']].map(([a, b, type, status = 'open']) => ({a, b, type, status})),
+    vehicles: [{center: 'H1', service: 'logistics', capacity: 120}, {center: 'H1', service: 'logistics', capacity: 80}, {center: 'H1', service: 'medical', capacity: 1},
+      {center: 'H2', service: 'logistics', capacity: 60}, {center: 'H2', service: 'medical', capacity: 1}, {center: 'H2', service: 'rescue', capacity: 1}]};
+}
+function edStore() { try { localStorage.setItem('ayros_ozel', JSON.stringify(ed)); } catch {} }
+function edRestore() { try { const d = JSON.parse(localStorage.getItem('ayros_ozel')); if (d && Array.isArray(d.nodes) && Array.isArray(d.roads) && Array.isArray(d.vehicles)) return d; } catch {} return null; }
+const edNode = id => ed.nodes.find(n => n.id === id);
+function nextId(prefix) { let i = 1; while (ed.nodes.some(n => n.id === prefix + i)) i++; return prefix + i; }
+const roadKm = r => { const a = edNode(r.a), b = edNode(r.b); return Math.max(0.05, Math.hypot(a.x - b.x, a.y - b.y)); };
+function edView() {
+  const pad = 0.5, S = 100;
+  proj = p => [(p[0] + pad) * S, (ED_H - p[1] + pad) * S];
+  unproj = p => [p[0] / S - pad, ED_H + pad - p[1] / S];
+  base = {x: 0, y: 0, w: (ED_W + 2 * pad) * S, h: (ED_H + 2 * pad) * S}; view = {...base}; setViewBox();
+}
+function edPoint(ev) {
+  const [x, y] = unproj([svgPoint(ev).x, svgPoint(ev).y]);
+  return [Math.round(Math.min(ED_W, Math.max(0, x)) * 10) / 10, Math.round(Math.min(ED_H, Math.max(0, y)) * 10) / 10];
+}
+
+function drawEditor() {
+  const k = scale(), TH = THEMES[theme], out = [], P2 = p => proj(p).map(v => v.toFixed(1));
+  $('map').style.background = TH.bg;
+  out.push(`<rect x="${base.x - base.w}" y="${base.y - base.h}" width="${base.w * 3}" height="${base.h * 3}" fill="${TH.bg}"/>`);
+  for (let x = 0; x <= ED_W; x++) { const [a, b] = P2([x, 0]), [, d] = P2([x, ED_H]); out.push(`<line x1="${a}" y1="${b}" x2="${a}" y2="${d}" stroke="${TH.node}" stroke-opacity=".22" stroke-width="${k}"/>`); out.push(`<text x="${a}" y="${Number(b) + 16 * k}" font-size="${10 * k}" fill="${TH.label}" text-anchor="middle" opacity=".7">${x}</text>`); }
+  for (let y = 0; y <= ED_H; y++) { const [a, b] = P2([0, y]), [c] = P2([ED_W, y]); out.push(`<line x1="${a}" y1="${b}" x2="${c}" y2="${b}" stroke="${TH.node}" stroke-opacity=".22" stroke-width="${k}"/>`); out.push(`<text x="${Number(a) - 8 * k}" y="${Number(b) + 3 * k}" font-size="${10 * k}" fill="${TH.label}" text-anchor="end" opacity=".7">${y}</text>`); }
+  const [gx, gy] = P2([ED_W, 0]); out.push(`<text x="${gx}" y="${Number(gy) + 30 * k}" font-size="${10.5 * k}" fill="${TH.label}" text-anchor="end">km (1 kare = 1 km)</text>`);
+  if (ed.river?.length) out.push(`<polyline points="${ed.river.map(p => P2(p).join(',')).join(' ')}" fill="none" stroke="${TH.river1}" stroke-width="60" stroke-linecap="round" stroke-linejoin="round"/>`);
+  const W = {main: 6, secondary: 4.5, local: 3, bridge: 7};
+  ed.roads.forEach((r, i) => {
+    const a = P2([edNode(r.a).x, edNode(r.a).y]), b = P2([edNode(r.b).x, edNode(r.b).y]), w = W[r.type] * k, sel = edSel?.road === i;
+    if (sel) out.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#60a5fa" stroke-width="${w + 9 * k}" stroke-linecap="round" opacity=".55"/>`);
+    out.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="${TH.casing}" stroke-width="${w + 2.4 * k}" stroke-linecap="round"/>`);
+    const st = r.status === 'closed' ? `stroke="#dc2626" stroke-dasharray="${3 * k} ${4 * k}"` : r.status === 'damaged' ? `stroke="#f59e0b" stroke-dasharray="${9 * k} ${5 * k}"` : `stroke="${r.type === 'bridge' ? TH.bridge : TH.road}"`;
+    out.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" ${st} stroke-width="${w}" stroke-linecap="round"/>`);
+    out.push(`<line data-eroad="${i}" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="transparent" stroke-width="${16 * k}" style="cursor:pointer"/>`);
+  });
+  if (edPending && edCursor) { const a = P2([edNode(edPending).x, edNode(edPending).y]), b = P2(edCursor);
+    out.push(`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="#2563eb" stroke-width="${3 * k}" stroke-dasharray="${8 * k} ${6 * k}" pointer-events="none"/>`); }
+  const halo = `paint-order="stroke" stroke="${TH.halo}" stroke-width="${3.2 * k}" stroke-linejoin="round"`;
+  for (const n of ed.nodes) {
+    const [x, y] = proj([n.x, n.y]), sel = edSel?.node === n.id || edPending === n.id;
+    out.push(`<g data-enode="${esc(n.id)}" style="cursor:${edTool === 'sec' ? 'grab' : 'pointer'}">`);
+    if (sel) out.push(`<circle cx="${x}" cy="${y}" r="${19 * k}" fill="#60a5fa" opacity=".35"/>`);
+    if (n.type === 'hub') {
+      const r = 12 * k, vs = ed.vehicles.filter(v => v.center === n.id);
+      out.push(`<rect x="${x - r}" y="${y - r}" width="${2 * r}" height="${2 * r}" rx="${4 * k}" fill="${TH.hub}" stroke="${TH.halo}" stroke-width="${2 * k}"/><text x="${x}" y="${y + 4 * k}" font-size="${10.5 * k}" fill="${TH.halo}" text-anchor="middle" font-weight="700">${esc(n.id)}</text>`);
+      vs.forEach((v, i) => out.push(`<circle cx="${x - (vs.length - 1) * 6 * k + i * 12 * k}" cy="${y + r + 9 * k}" r="${5 * k}" fill="${COLOR[v.service]}" stroke="${TH.halo}" stroke-width="${1.2 * k}"/>`));
+      out.push(`<text x="${x}" y="${y - r - 6 * k}" font-size="${11.5 * k}" text-anchor="middle" font-weight="700" fill="${TH.text}" ${halo}>${esc(n.name)}${vs.length ? '' : ' (araç yok)'}</text>`);
+    } else if (n.type === 'area') {
+      const r = 13 * k, need = [n.koli ? n.koli + ' koli' : '', n.medical ? 'sağlık' : '', n.rescue ? 'kurtarma' : ''].filter(Boolean).join(' + ') || 'ihtiyaç girilmedi';
+      out.push(`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#dc2626" stroke-width="${3.2 * k}"/><text x="${x}" y="${y + 4 * k}" font-size="${10.5 * k}" text-anchor="middle" font-weight="700" fill="#7f1d1d">${n.urgency}</text>`);
+      out.push(`<text x="${x}" y="${y - r - 6 * k}" font-size="${11.5 * k}" text-anchor="middle" font-weight="700" fill="${TH.dz}" ${halo}>${esc(n.id)} · ${esc(n.name)}</text>`);
+      out.push(`<text x="${x}" y="${y + r + 13 * k}" font-size="${10 * k}" text-anchor="middle" fill="${TH.label}" ${halo}>${esc(need)}</text>`);
+    } else {
+      out.push(`<circle cx="${x}" cy="${y}" r="${6 * k}" fill="${TH.node}" stroke="${TH.halo}" stroke-width="${1.5 * k}"/>`);
+    }
+    out.push('</g>');
+  }
+  if (!ed.nodes.length) { const [cx, cy] = P2([ED_W / 2, ED_H / 2]);
+    out.push(`<text x="${cx}" y="${cy}" font-size="${17 * k}" text-anchor="middle" fill="${TH.label}" pointer-events="none">Boş harita. Soldan “Depo”yu seçip buraya tıklayarak başlayın</text>`);
+    out.push(`<text x="${cx}" y="${Number(cy) + 24 * k}" font-size="${13 * k}" text-anchor="middle" fill="${TH.label}" opacity=".8" pointer-events="none">ya da “Örnek yükle” ile hazır bir örnekten başlayın.</text>`); }
+  $('map').innerHTML = out.join('');
+}
+function edSetTool(t) {
+  edTool = t; edPending = null; edCursor = null;
+  document.querySelectorAll('#edTools [data-et]').forEach(b => b.setAttribute('aria-pressed', b.dataset.et === t));
+  $('edHint').textContent = EHINT[t]; $('edRoadType').hidden = t !== 'road';
+  if (editing) drawEditor();
+}
+function edDeleteNode(id) {
+  ed.nodes = ed.nodes.filter(n => n.id !== id); ed.roads = ed.roads.filter(r => r.a !== id && r.b !== id); ed.vehicles = ed.vehicles.filter(v => v.center !== id);
+  if (edSel?.node === id) edSel = null; if (edPending === id) edPending = null; edSel = edSel?.road != null ? null : edSel;
+}
+function edAddNode(type, x, y) {
+  const prefix = {hub: 'H', area: 'A', junction: 'K'}[type], id = nextId(prefix), no = id.slice(1);
+  const n = {id, type, name: {hub: 'Depo ' + no, area: 'Afet noktası ' + no, junction: 'Kavşak ' + no}[type], x, y};
+  if (type === 'area') Object.assign(n, {urgency: 3, affected: 200, injured: 20, koli: 50, medical: false, rescue: false});
+  ed.nodes.push(n);
+  if (type === 'hub') ed.vehicles.push({center: id, service: 'logistics', capacity: 100});
+  return n;
+}
+function edConnect(a, b) {
+  if (a === b) return false;
+  if (ed.roads.some(r => (r.a === a && r.b === b) || (r.a === b && r.b === a))) { toast(`${a} ile ${b} zaten bağlı.`); return false; }
+  ed.roads.push({a, b, type: edRoadType, status: 'open'}); return true;
+}
+function edClick(ev) {
+  const ng = ev.target.closest('[data-enode]'), rg = ev.target.closest('[data-eroad]'), id = ng?.dataset.enode;
+  const [x, y] = edPoint(ev), near = !ng && ed.nodes.find(n => Math.hypot(n.x - x, n.y - y) < 0.25);
+  const nodeId = id || near?.id;
+  if (edTool === 'del') {
+    if (nodeId) edDeleteNode(nodeId);
+    else if (rg) { ed.roads.splice(Number(rg.dataset.eroad), 1); edSel = null; }
+  } else if (edTool === 'road') {
+    if (nodeId) { if (!edPending || edPending === nodeId) edPending = edPending === nodeId ? null : nodeId; else { edConnect(edPending, nodeId); edPending = nodeId; } }
+    else { const n = edAddNode('junction', x, y); if (edPending) edConnect(edPending, n.id); edPending = n.id; }
+  } else if (edTool === 'sec') {
+    edSel = nodeId ? {node: nodeId} : rg ? {road: Number(rg.dataset.eroad)} : null;
+  } else {
+    if (nodeId) edSel = {node: nodeId};
+    else { const n = edAddNode(edTool, x, y); edSel = {node: n.id}; }
+  }
+  edRefresh();
+}
+function edProps() {
+  const box = $('edProps');
+  if (edSel?.road != null && ed.roads[edSel.road]) {
+    const r = ed.roads[edSel.road], km = roadKm(r), seg = (name, opts, cur) => `<div class="seg" style="margin:4px 0 6px">${Object.entries(opts).map(([k2, l]) => `<button data-${name}="${k2}" aria-pressed="${k2 === cur}">${l}</button>`).join('')}</div>`;
+    box.innerHTML = `<h3>➖ Yol: ${esc(r.a)} – ${esc(r.b)}</h3><div class="hint" style="margin:0 0 4px">${fmt(km, 2)} km · ${RT[r.type]} (${SPEED_KMH[r.type]} km/sa) → ${fmt(km / SPEED_KMH[r.type] * 60 * (r.status === 'damaged' ? 2 : 1), 1)} dk${r.status === 'closed' ? ' · geçilemez' : ''}</div>
+      <div class="lbl">Tür</div>${seg('prt', RT, r.type)}<div class="lbl">Durum (başlangıçta)</div>${seg('pst', {open: 'Açık', damaged: 'Hasarlı ×2', closed: 'Kapalı'}, r.status)}`;
+    return;
+  }
+  const n = edSel?.node && edNode(edSel.node);
+  if (!n) { box.innerHTML = `<div class="hint" style="margin:0">Bir öğe seçilmedi. “✋ Seç / taşı” ile bir noktaya veya yola tıklayın.</div>`; return; }
+  const name = `<label>Ad <input type="text" data-p="name" value="${esc(n.name)}" maxlength="60" style="width:170px"></label>`;
+  if (n.type === 'area') {
+    box.innerHTML = `<h3>⭕ Afet noktası ${esc(n.id)}</h3>${name}
+      <div class="lbl" style="margin-top:6px">Aciliyet (5 en acil)</div><div class="seg" style="margin:4px 0">${[1, 2, 3, 4, 5].map(u => `<button data-urg="${u}" aria-pressed="${u === n.urgency}">${u}</button>`).join('')}</div>
+      <label>Afetzede sayısı <input type="number" data-p="affected" min="1" value="${n.affected}"></label>
+      <label>Yaralı sayısı <input type="number" data-p="injured" min="0" value="${n.injured}"></label>
+      <label>Koli ihtiyacı <input type="number" data-p="koli" min="0" value="${n.koli}"></label>
+      <label>Sağlık ekibi gerekli <input type="checkbox" data-p="medical" ${n.medical ? 'checked' : ''}></label>
+      <label>Kurtarma ekibi gerekli <input type="checkbox" data-p="rescue" ${n.rescue ? 'checked' : ''}></label>`;
+  } else if (n.type === 'hub') {
+    const vs = ed.vehicles.map((v, i) => [v, i]).filter(([v]) => v.center === n.id);
+    box.innerHTML = `<h3>■ Depo ${esc(n.id)}</h3>${name}<div class="lbl" style="margin-top:6px">Bu depodaki araçlar (${vs.length})</div>` +
+      (vs.map(([v, i]) => `<div class="vrow">${iconFor(v.service, 18)} ${SERVICE[v.service]}${v.service === 'logistics' ? ` · <input type="number" data-vcap="${i}" min="1" value="${v.capacity}" style="width:70px;border:1px solid var(--line);border-radius:6px;padding:2px 5px"> koli` : ' · 1 ekip'}<button data-vdel="${i}" title="Aracı sil">✕</button></div>`).join('') || '<div class="hint">Henüz araç yok.</div>') +
+      `<div class="addv"><button data-vadd="logistics">+ Lojistik aracı</button><button data-vadd="medical">+ Sağlık ekibi</button><button data-vadd="rescue">+ Kurtarma ekibi</button></div>`;
+  } else box.innerHTML = `<h3>• Kavşak ${esc(n.id)}</h3>${name}<div class="hint">Kavşaklar yalnız yolları birleştirir; ihtiyaçları yoktur.</div>`;
+}
+function edReach() {
+  const adj = {}; for (const r of ed.roads) if (r.status !== 'closed') { (adj[r.a] ||= []).push(r.b); (adj[r.b] ||= []).push(r.a); }
+  const seen = new Set(ed.nodes.filter(n => n.type === 'hub').map(n => n.id)), q = [...seen];
+  while (q.length) for (const m of adj[q.pop()] || []) if (!seen.has(m)) { seen.add(m); q.push(m); }
+  return seen;
+}
+function edCheck() {
+  const hubs = ed.nodes.filter(n => n.type === 'hub'), areas = ed.nodes.filter(n => n.type === 'area'), needy = areas.filter(n => n.koli > 0 || n.medical || n.rescue);
+  const reach = edReach(), cut = needy.filter(n => !reach.has(n.id));
+  const koli = needy.reduce((a, n) => a + (n.koli || 0), 0), cap = ed.vehicles.filter(v => v.service === 'logistics').reduce((a, v) => a + v.capacity, 0);
+  const items = [[hubs.length > 0, 'En az bir depo', true], [needy.length > 0, 'En az bir afet noktası ve ihtiyacı', true], [ed.vehicles.length > 0, 'En az bir araç (depoya)', true]];
+  if (needy.length && hubs.length) items.push([!cut.length, cut.length ? `Depodan yolu olmayan nokta: ${cut.map(n => n.id).join(', ')} (bu noktalara araç gidemez)` : 'Her afet noktasına depodan yol var', false]);
+  if (koli) items.push([cap >= koli, `Koli: ihtiyaç ${koli}, lojistik kapasitesi ${cap}${cap < koli ? ' (bir kısmı karşılanamaz)' : ''}`, false]);
+  const maxCap = Math.max(0, ...ed.vehicles.filter(v => v.service === 'logistics').map(v => v.capacity)), big = needy.filter(n => n.koli > maxCap);
+  if (big.length && maxCap) items.push([false, `${big.map(n => n.id).join(', ')}: koli ihtiyacı en büyük araçtan (${maxCap}) fazla; tek araca sığmaz. Simülasyonda “Yükü böl”ü açın ya da daha büyük araç ekleyin.`, false]);
+  if (needy.some(n => n.medical) && !ed.vehicles.some(v => v.service === 'medical')) items.push([false, 'Sağlık ekibi isteyen nokta var ama sağlık aracı yok', false]);
+  if (needy.some(n => n.rescue) && !ed.vehicles.some(v => v.service === 'rescue')) items.push([false, 'Kurtarma ekibi isteyen nokta var ama kurtarma aracı yok', false]);
+  $('edCheck').innerHTML = items.map(([ok2, t, must]) => `<li class="${ok2 ? 'ok' : must ? 'no' : 'warn'}">${ok2 ? '✓' : must ? '✗' : '⚠'} ${esc(t)}</li>`).join('');
+  $('edStart').disabled = !items.filter(i => i[2]).every(i => i[0]);
+}
+function edRefresh() {
+  drawEditor(); edProps(); edCheck(); edStore();
+  $('mapTitle').innerHTML = `<b>✏️ Düzenleme: ${esc(ed.name || 'Benim senaryom')}</b><div>${ed.nodes.filter(n => n.type === 'hub').length} depo · ${ed.nodes.filter(n => n.type === 'area').length} afet noktası · ${ed.roads.length} yol · ${ed.vehicles.length} araç</div>`;
+}
+function enterEditor() {
+  if (document.body.classList.contains('focus')) setFocus(false);
+  stopPlay(); stopAnim(); ++gen; setArmed(false); closePop(); $('tip').style.display = 'none';
+  ed = ed || edRestore() || emptyDraft();
+  editing = true; document.body.classList.add('editing'); edSel = null;
+  $('edName').value = ed.name || ''; edView(); edSetTool(ed.nodes.length ? 'sec' : 'hub'); edRefresh();
+}
+function exitEditor() {
+  editing = false; edPending = null; document.body.classList.remove('editing');
+  if (MAP) { indexMap(); setViewBox(); } render();
+}
+async function edStart() {
+  ed.name = $('edName').value.trim() || 'Benim senaryom';
+  const g = ++gen;
+  try {
+    const st = await api('POST', '/api/custom', {draft: ed}), mp = await api('GET', '/api/map');
+    if (g !== gen) return;
+    STATE = st; MAP = mp; PREV = null; recent = []; selected = null;
+    editing = false; document.body.classList.remove('editing');
+    indexMap(); setViewBox(); legend(); syncSettings(); $('cmpOut').innerHTML = ''; render();
+    toast('Senaryon hazır. ▶ Oynat ile başlatın; ayarları ve afetleri hazır senaryolardaki gibi kullanabilirsiniz.', 'ok');
+  } catch (err) { toast('Senaryo başlatılamadı: ' + err.message, 'err'); }
+}
+$('newScen').onclick = enterEditor;
+$('edTools').addEventListener('click', e => { const b = e.target.closest('[data-et]'); if (b) edSetTool(b.dataset.et); });
+$('edRoadType').addEventListener('click', e => { const b = e.target.closest('[data-rt]'); if (!b) return; edRoadType = b.dataset.rt; $('edRoadType').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+$('edName').oninput = () => { ed.name = $('edName').value; edStore(); $('mapTitle').querySelector('b').textContent = '✏️ Düzenleme: ' + (ed.name || 'Benim senaryom'); };
+$('edProps').addEventListener('input', e => {
+  const t = e.target, n = edSel?.node && edNode(edSel.node);
+  if (t.dataset.vcap != null) { const v = ed.vehicles[Number(t.dataset.vcap)]; v.capacity = Math.max(1, Math.round(Number(t.value) || 1)); edCheck(); edStore(); return; }
+  if (!n || !t.dataset.p) return;
+  const f = t.dataset.p;
+  if (t.type === 'checkbox') n[f] = t.checked;
+  else if (t.type === 'number') n[f] = Math.max(f === 'affected' ? 1 : 0, Math.round(Number(t.value) || 0));
+  else n[f] = t.value;
+  if (n.type === 'area' && n.injured > n.affected) n.injured = n.affected;
+  drawEditor(); edCheck(); edStore();
+});
+$('edProps').addEventListener('change', e => { if (e.target.type === 'number' || e.target.type === 'text') edProps(); });
+$('edProps').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const n = edSel?.node && edNode(edSel.node), r = edSel?.road != null && ed.roads[edSel.road];
+  if (b.dataset.urg && n) n.urgency = Number(b.dataset.urg);
+  else if (b.dataset.vadd && n) ed.vehicles.push({center: n.id, service: b.dataset.vadd, capacity: b.dataset.vadd === 'logistics' ? 100 : 1});
+  else if (b.dataset.vdel != null) ed.vehicles.splice(Number(b.dataset.vdel), 1);
+  else if (b.dataset.prt && r) r.type = b.dataset.prt;
+  else if (b.dataset.pst && r) r.status = b.dataset.pst;
+  else return;
+  edRefresh();
+});
+$('edStart').onclick = edStart;
+$('edSample').onclick = () => { if (ed.nodes.length && !confirmReplace()) return; ed = sampleDraft(); edSel = null; $('edName').value = ed.name; edSetTool('sec'); edRefresh(); toast('Örnek yüklendi: istediğiniz gibi değiştirin, sonra ▶ Simülasyonu başlat.'); };
+$('edClear').onclick = () => { if (ed.nodes.length && !confirmReplace()) return; ed = emptyDraft(); edSel = null; $('edName').value = ed.name; edSetTool('hub'); edRefresh(); };
+function confirmReplace() { return edClearArmed ? (edClearArmed = false, true) : (edClearArmed = true, toast('Mevcut çizim silinecek: onaylamak için düğmeye bir kez daha basın.'), setTimeout(() => { edClearArmed = false; }, 4000), false); }
+let edClearArmed = false;
+$('edSave').onclick = () => {
+  ed.name = $('edName').value.trim() || 'Benim senaryom';
+  const a = document.createElement('a'), safe = ed.name.replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g, '_').slice(0, 40);
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(ed, null, 2)], {type: 'application/json'})); a.download = `ayros_senaryo_${safe}.json`; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast(a.download + ' indirildi.', 'ok');
+};
+$('edLoad').onclick = () => $('edFile').click();
+$('edFile').onchange = async () => {
+  const f = $('edFile').files[0]; $('edFile').value = ''; if (!f) return;
+  try { const d = JSON.parse(await f.text()); if (!d || !Array.isArray(d.nodes) || !Array.isArray(d.roads) || !Array.isArray(d.vehicles)) throw new Error('nodes, roads ve vehicles listeleri yok');
+    if (d.nodes.some(n => !edValidNode(n)) || d.roads.some(r => !d.nodes.some(n => n.id === r.a) || !d.nodes.some(n => n.id === r.b))) throw new Error('nokta veya yol kayıtları bozuk');
+    ed = d; edSel = null; $('edName').value = ed.name || ''; edSetTool('sec'); edRefresh(); toast(f.name + ' yüklendi.', 'ok'); }
+  catch (err) { toast('Dosya okunamadı: ' + err.message, 'err'); }
+};
+const edValidNode = n => n && typeof n.id === 'string' && ['hub', 'area', 'junction'].includes(n.type) && Number.isFinite(n.x) && Number.isFinite(n.y);
+$('edCancel').onclick = exitEditor;
+$('mapTitle').addEventListener('click', e => { if (e.target.closest('#editBtn')) enterEditor(); });
+
+/* ---------- Tam ekran (odak) modu ---------- */
+function setFocus(on) {
+  if (on && editing) { toast('Tam ekran, simülasyonu izlerken kullanılır. Önce senaryoyu başlatın.'); return; }
+  document.body.classList.toggle('focus', on); $('fsBtn').classList.toggle('on', on);
+  try {
+    if (on && !document.fullscreenElement && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
+  } catch {}
+  setTimeout(() => { view = {...base}; setViewBox(); drawMap(); }, 150);
+}
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && document.body.classList.contains('focus')) setFocus(false); });
+$('fsBtn').onclick = () => setFocus(!document.body.classList.contains('focus'));
+$('fsExit').onclick = () => setFocus(false);
 
 /* ---------- Bağlantılar ---------- */
 $('zin').onclick = () => zoom(1 / 1.35); $('zout').onclick = () => zoom(1.35);
@@ -1046,6 +1418,13 @@ document.addEventListener('keydown', e => {
   if ($('glossary').classList.contains('on')) { if (e.key === 'Escape') $('glossClose').click(); return; }
   if (e.ctrlKey || e.metaKey || e.altKey || ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName)) return;
   const k = e.key.toLowerCase();
+  if (editing) {
+    if (k === 'escape') { if (edPending) edPending = null; else edSel = null; edRefresh(); }
+    else if ((k === 'delete' || k === 'backspace') && edSel) { e.preventDefault(); if (edSel.node) edDeleteNode(edSel.node); else { ed.roads.splice(edSel.road, 1); edSel = null; } edRefresh(); }
+    else if ('123456'.includes(k) && k.length === 1) edSetTool(['sec', 'hub', 'area', 'junction', 'road', 'del'][Number(k) - 1]);
+    else if (k === '+' || k === '=') zoom(1 / 1.35); else if (k === '-') zoom(1.35); else if (k === '0') $('zfit').click(); else if (k === 'm') $('styleBtn').click();
+    return;
+  }
   if (k === ' ' || k === 'arrowright') { e.preventDefault(); if (!$('stepBtn').disabled && !playing) stepOnce(); }
   else if (k === 'p') $('playBtn').click();
   else if (k === 's') $('resetBtn').click();
@@ -1053,10 +1432,11 @@ document.addEventListener('keydown', e => {
   else if (k === 'y') { if (armed && hzKind === 'yangin') setArmed(false); else pickHazard('yangin'); }
   else if (k === 'n') $('namesBtn').click();
   else if (k === 'm') $('styleBtn').click();
-  else if (k === 'f') $('zfit').click();
+  else if (k === 'f') setFocus(!document.body.classList.contains('focus'));
+  else if (k === '0') $('zfit').click();
   else if (k === '+' || k === '=') zoom(1 / 1.35);
   else if (k === '-') zoom(1.35);
-  else if (k === 'escape') { setArmed(false); closePop(); selected = null; render(); }
+  else if (k === 'escape') { if (document.body.classList.contains('focus')) setFocus(false); setArmed(false); closePop(); selected = null; render(); }
 });
 window.addEventListener('resize', () => drawMap());
 

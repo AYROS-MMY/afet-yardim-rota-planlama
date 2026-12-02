@@ -62,11 +62,17 @@ Anlatılacak: Hasar kümelendiğinde az sayıda yol bile bir bölgeyi koparabili
 
 Anlatılacak: Ağ yapısı afetin etkisini belirler. Izgara şehirde yangın 16 yolu kapatır ama teslimat değişmez (çok alternatif yol); dağ köylerinde tek heyelan aracı uzun yola saptırır.
 
+## 5e. Kendi senaryonu kur (1 dk, jüri isterse)
+
+1. Senaryo listesinin üstündeki **✏️ Kendi senaryonu kur** → **Örnek yükle** (ya da boş haritaya **Depo**, **Afet noktası**, **Yol** ile 30 saniyede çizin).
+2. Jürinin söylediği bir yeri sürükleyin veya bir yolu **Kapalı** yapın; soldaki kontrol listesi depodan yolu kalmayan noktayı hemen gösterir.
+3. **▶ Simülasyonu başlat** → **F** ile tam ekran → **▶ Oynat**. Aynı motor, aynı kurallar: jürinin kendi verdiği senaryoda da çalıştığını gösterir.
+
 ## 6. Kapanış (30 sn)
 
 - A*, Dijkstra ile aynı maliyeti verir ve %33,3 daha az düğüm inceler (36 sorgunun 33'ü erişilebilir).
 - Açgözlü yöntem optimumun %80,5'inde; 900 simülasyonluk rastgele kapanma deneyinde ağ 30 yola kadar hiçbir aracı mahsur bırakmadı.
-- 227 test, bağımsız simülasyon denetimi (800 rastgele senaryo, 9 ağ) ve tek komutluk doğrulama: raporlardaki sayılar uygulamadan yeniden hesaplanıp karşılaştırılır.
+- 234 test, bağımsız simülasyon denetimi (800 rastgele senaryo, 9 ağ) ve tek komutluk doğrulama: raporlardaki sayılar uygulamadan yeniden hesaplanıp karşılaştırılır.
 - Sınırlar: sentetik veri, araç başına tek sefer, açgözlü atama (global optimum değil), sağlık/kurtarmada yalnız ekip varışı.
 
 ## Yedek plan

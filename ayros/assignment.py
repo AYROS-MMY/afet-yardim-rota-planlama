@@ -132,6 +132,11 @@ def load_dispatch(path: str | Path, graph: Graph) -> DispatchInput:
         data = json.loads(Path(path).read_text(encoding='utf-8-sig'), object_pairs_hook=_unique_fields)
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
         raise ValidationError(f'Araç senaryosu okunamadı: {error}') from error
+    return dispatch_from_dict(data, graph)
+
+
+def dispatch_from_dict(data, graph: Graph) -> DispatchInput:
+    """Bellekteki araç senaryosunu (sürüm 1 veya 2) doğrula; load_dispatch ile aynı kurallar."""
     if isinstance(data, dict) and type(data.get('schema_version')) is int and data['schema_version'] == 2:
         if set(data) != {'schema_version','vehicles','tasks'} or not isinstance(data['vehicles'],list) or not isinstance(data['tasks'],list):
             raise ValidationError('Sürüm 2 vehicles ve tasks listeleri içermelidir.')

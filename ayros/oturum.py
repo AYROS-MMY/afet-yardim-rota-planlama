@@ -8,12 +8,13 @@ olay dosyalarını `python -m ayros.simulate` ile aynı kuralla uygular:
 from dataclasses import dataclass
 from pathlib import Path
 
-from .assignment import PartialPolicy, load_dispatch
+from .assignment import PartialPolicy, dispatch_from_dict, load_dispatch
 from . import afet
 from .deprem import Earthquake, earthquake_changes
 from .model import NodeType, ValidationError
 from .routing import CostModel
-from .scenario import load_scenario
+from .scenario import load_scenario, scenario_from_dict
+from .ozel import build_custom
 from .simulate import load_events
 from .simulation import Simulation
 
@@ -41,6 +42,7 @@ EGITIM, EGITIM_FILO = 'data/egitim_kasaba.json', 'data/egitim_kasaba_filo.json'
 SEHIR, SEHIR_FILO = 'data/sehir_izgara.json', 'data/sehir_izgara_filo.json'
 DAG, DAG_FILO = 'data/dag_koyleri.json', 'data/dag_koyleri_filo.json'
 DELTA, DELTA_FILO = 'data/nehir_deltasi.json', 'data/nehir_deltasi_filo.json'
+CUSTOM = 'ozel'
 START, NEW, REPORT, LAB = 'Başlangıç', 'Farklı haritalar ve afetler', 'Bölgesel ağ (rapor senaryoları)', 'Deney ağları (küçük)'
 
 PRESETS = {
@@ -137,12 +139,20 @@ class SimulationSession:
 
     def __init__(self, preset: str = 'egitim', *, partial: bool | None = None,
                  protect_ratio: float | None = None, method: str | None = None, algorithm: str = 'astar',
-                 root: Path = ROOT):
-        if preset not in PRESETS:
-            raise ValidationError(f'Bilinmeyen senaryo: {preset}')
+                 root: Path = ROOT, custom: dict | None = None):
         self.root = Path(root)
         self.preset_key = preset
-        self.preset = PRESETS[preset]
+        self.custom = custom
+        if preset == CUSTOM:
+            if custom is None:
+                raise ValidationError('Önce “Kendi senaryonu kur” ekranında bir senaryo oluşturun.')
+            scenario_data, fleet_data = build_custom(custom)
+            self.preset = Preset(scenario_data['name'], 'Kendi kurduğunuz senaryo. Düzenlemek için “Düzenle”ye basın.',
+                                 '', '', group='Kendi senaryon')
+        elif preset not in PRESETS:
+            raise ValidationError(f'Bilinmeyen senaryo: {preset}')
+        else:
+            self.preset = PRESETS[preset]
         enabled = self.preset.partial if partial is None else partial
         ratio = (self.preset.protect_ratio if protect_ratio is None else protect_ratio) if enabled else 0.0
         self.partial = PartialPolicy(enabled, ratio)
@@ -152,8 +162,12 @@ class SimulationSession:
                 raise ValidationError('Optimal eşleştirme kısmi teslimatla birlikte kullanılamaz.')
             self.partial = PartialPolicy()
         self.algorithm = algorithm
-        self.scenario = load_scenario(self.root / self.preset.scenario)
-        fleet = load_dispatch(self.root / self.preset.fleet, self.scenario.graph)
+        if preset == CUSTOM:
+            self.scenario = scenario_from_dict(scenario_data)
+            fleet = dispatch_from_dict(fleet_data, self.scenario.graph)
+        else:
+            self.scenario = load_scenario(self.root / self.preset.scenario)
+            fleet = load_dispatch(self.root / self.preset.fleet, self.scenario.graph)
         self.fleet = fleet
         self.simulation = Simulation(self.scenario.graph, fleet, algorithm=algorithm,
                                      cost_model=CostModel(), partial=self.partial, method=self.method)

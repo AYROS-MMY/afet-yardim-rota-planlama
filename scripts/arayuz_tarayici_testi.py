@@ -9,7 +9,8 @@ deprem modu, sekmeler, yöntem karşılaştırması, sona git, bütün hazır se
 optimal/kısmi teslimat/koruma ayarları, yakınlaştırma ve sürükleme, klavye
 kısayolları, ipucu, durum indirme, 1366×768 ekran; ayrıca varsayılan eğitim
 haritası, “şu an ne oluyor” anlatımı, sözlük, yer adları, dört harita stili ve
-yangın/sel/heyelan araçları. Tarayıcı konsolunda tek bir
+yangın/sel/heyelan araçları; hızlı tıklama stres testi, tam ekran modu ve
+“Kendi senaryonu kur” editörü. Tarayıcı konsolunda tek bir
 hata bile olursa test başarısız sayılır.
 """
 
@@ -162,7 +163,7 @@ async def run(url, shots):
         await page.mouse.move(box['x'] + 300, box['y'] + 250, steps=5)
         await page.mouse.up()
         ok('Yakınlaştırma ve sürükleme görünümü değiştirir', await page.evaluate('view.w') < before)
-        await page.keyboard.press('f')
+        await page.keyboard.press('0')
         await page.keyboard.press('s')
         await page.wait_for_timeout(500)
         await page.keyboard.press(' ')
@@ -238,6 +239,102 @@ async def run(url, shots):
         ok('Yer adları gizlenebilir', 'Liman mahallesi' not in await page.evaluate("document.getElementById('map').textContent"))
         await page.click('#namesBtn')
         ok('Yer adları yeniden gösterilir', 'Liman mahallesi' in await page.evaluate("document.getElementById('map').textContent"))
+        # Hızlı tıklama stres testi: senaryo değiştir + oynat, 4× hızda, art arda
+        await page.evaluate(OPEN_GROUPS)
+        await page.click('[data-sp="4"]')
+        for _ in range(3):
+            for key in ('egitim', 'dag', 'sehir', 'delta_sel', 'egitim_yangin', 'normal'):
+                await page.click(f'.sc[data-key="{key}"]', no_wait_after=True)
+                await page.wait_for_timeout(25)
+                await page.click('#playBtn', no_wait_after=True)
+                await page.keyboard.press(' ')
+                await page.wait_for_timeout(90)
+        await page.wait_for_timeout(1500)
+        await pick(page, 'dag')
+        await page.click('#playBtn')
+        await page.wait_for_timeout(2500)
+        server = await page.evaluate("fetch('/api/state').then(r => r.json()).then(s => s.snapshot.step)")
+        client = await page.evaluate('STATE.snapshot.step')
+        ok('Hızlı senaryo değiştirip oynatınca takılmaz', client > 0 and await page.evaluate('MAP.nodes.length') == 12,
+           f'adım {client}')
+        await page.evaluate("if (playing) document.getElementById('playBtn').click()")
+        await page.wait_for_timeout(1600)
+        server = await page.evaluate("fetch('/api/state').then(r => r.json()).then(s => s.snapshot.step)")
+        ok('Ekrandaki durum sunucuyla aynı', await page.evaluate('STATE.snapshot.step') == server and
+           not await page.evaluate('busy'), server)
+        await page.click('[data-sp="1"]')
+        # Tam ekran (odak) modu
+        await page.keyboard.press('f')
+        await page.wait_for_timeout(400)
+        focus = await page.evaluate("document.body.classList.contains('focus')")
+        side = await page.is_visible('aside.side')
+        mapbox = await page.locator('#map').bounding_box()
+        ok('F tuşu tam ekran modunu açar, sol panel gizlenir, harita büyür', focus and not side and mapbox['width'] > 900,
+           int(mapbox['width']))
+        ok('Tam ekranda göstergeler, oynatma ve sağ panel durur', await page.is_visible('#kpis') and
+           await page.is_visible('#playBtn') and await page.is_visible('#pane-vehicles') or await page.is_visible('.tabs'))
+        await shot(page, '11_tam_ekran')
+        await page.keyboard.press('f')
+        await page.wait_for_timeout(300)
+        ok('F tuşu tam ekrandan çıkar', not await page.evaluate("document.body.classList.contains('focus')"))
+        # Kendi senaryonu kur
+        await page.evaluate("localStorage.removeItem('ayros_ozel'); ed = null")
+        await page.click('#newScen')
+        await page.wait_for_timeout(300)
+        ok('Editör boş haritayla açılır, başlat kilitlidir', await page.is_visible('#editor') and
+           await page.is_disabled('#edStart') and await page.evaluate('ed.nodes.length') == 0)
+        await shot(page, '12_editor_bos')
+
+        async def at(x, y):
+            return await page.evaluate(f"""(() => {{ const p = proj([{x}, {y}]), m = document.getElementById('map').getScreenCTM();
+                return [p[0] * m.a + m.e, p[1] * m.d + m.f]; }})()""")
+        await page.mouse.click(*(await at(1, 1)))                     # depo (içinde 1 lojistik aracı)
+        await page.click('[data-et="area"]')
+        await page.mouse.click(*(await at(9, 6)))                     # afet noktası
+        await page.fill('#edProps [data-p="koli"]', '80')
+        await page.click('#edProps [data-urg="5"]')
+        await page.click('[data-et="road"]')
+        for x, y in ((1, 1), (5, 3), (9, 6)):                         # depo → yeni kavşak → afet noktası
+            await page.mouse.click(*(await at(x, y)))
+        await page.keyboard.press('Escape')
+        counts = await page.evaluate('[ed.nodes.length, ed.roads.length, ed.vehicles.length]')
+        ok('Depo, afet noktası, kavşak ve yollar tıklayarak eklenir', counts == [3, 2, 1], counts)
+        ok('Kontrol listesi her şeyi onaylar', not await page.is_disabled('#edStart') and
+           'Her afet noktasına depodan yol var' in await page.inner_text('#edCheck'))
+        await page.click('[data-et="sec"]')
+        await page.mouse.click(*(await at(1, 1)))
+        await page.click('#edProps [data-vadd="logistics"]')
+        ok('Depoya araç eklenir', await page.evaluate('ed.vehicles.length') == 2)
+        start = await at(5, 3)
+        await page.mouse.move(*start)
+        await page.mouse.down()
+        await page.mouse.move(start[0] + 60, start[1] - 40, steps=6)
+        await page.mouse.up()
+        moved = await page.evaluate("ed.nodes.find(n => n.type === 'junction')")
+        ok('Nokta sürüklenerek taşınır', (moved['x'], moved['y']) != (5, 3), (moved['x'], moved['y']))
+        await shot(page, '13_editor_cizim')
+        await page.click('#edStart')
+        await page.wait_for_timeout(700)
+        ok('Kendi senaryom simülasyonda açılır', await page.evaluate("STATE.preset === 'ozel' && !editing") and
+           await page.is_visible('#editBtn'))
+        await page.click('#runBtn')
+        await page.wait_for_timeout(600)
+        ok('Kendi senaryomda 80 koli teslim edilir', await page.evaluate('STATE.snapshot.logistics.delivered') == 80)
+        await page.click('#mOptimal')
+        await page.wait_for_timeout(500)
+        ok('Kendi senaryomda yöntem değiştirilebilir', await page.evaluate("STATE.preset === 'ozel' && STATE.method === 'optimal'"))
+        await page.click('#editBtn')
+        await page.wait_for_timeout(300)
+        ok('Düzenle çizimi geri getirir', await page.evaluate('editing && ed.nodes.length') == 3)
+        await page.click('#edSample')
+        await page.click('#edSample')
+        await page.wait_for_timeout(200)
+        ok('Örnek senaryo yüklenir', await page.evaluate('ed.nodes.length') == 11)
+        await page.click('#edStart')
+        await page.wait_for_timeout(700)
+        await page.click('#runBtn')
+        await page.wait_for_timeout(600)
+        ok('Örnek senaryo sonuna kadar çalışır', await page.evaluate('!STATE.snapshot.can_advance && STATE.snapshot.logistics.delivered > 0'))
         ok('Tarayıcı konsolunda hata yok', not errors, errors[:3])
         await browser.close()
     return checks

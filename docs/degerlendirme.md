@@ -92,7 +92,9 @@ Simülasyon, kendi kodundan bağımsız bir denetçiyle sınandı (`tests/test_d
 
 **Bulunan hata:** İlk denetimde 40 senaryonun 108 adımında kalan rota en kısa değildi. Neden: bir yol değiştiğinde yalnız rotası o yoldan geçen araçlar yeniden planlanıyordu; oysa bir yol *açıldığında veya onarıldığında* o yolu kullanmayan araçlar için de daha kısa rota oluşabilir. **Düzeltme:** bir yol iyileştiğinde yoldaki bütün araçlar sıradaki kavşakta rotalarını kontrol eder ve yalnız kesin olarak daha kısa bir rota varsa değiştirir (gereksiz rota değişikliği kaydı oluşmaz). Kapanma ve hasarda davranış değişmediği için yayımlanmış bütün sonuçlar aynen korunmuştur. Düzeltmeden sonra 800 rastgele senaryoda hiçbir ihlal bulunmamıştır; hatayı yakalayan regresyon testi eklenmiştir.
 
-Ayrıca belgelerdeki komutların hepsi çalıştırılmış ve arayüz gerçek bir tarayıcıda 44 kontrollük otomatik testten geçmiştir. Denetim, aşağıdaki dört yeni haritayı da kapsayacak biçimde 9 ağa genişletilmiştir.
+Ayrıca belgelerdeki komutların hepsi çalıştırılmış ve arayüz gerçek bir tarayıcıda 60 kontrollük otomatik testten geçmiştir.
+
+**Arayüzde bulunan hata:** Senaryolar 4× hızda art arda değiştirilip oynatıldığında arayüz “Duraklat” durumunda donup kalabiliyordu (sayfa yenilenince düzeliyordu). Neden: oynatma sürerken senaryo değişince yarıda kesilen animasyon, bekleyen adımı hiç serbest bırakmıyordu; ayrıca eski senaryoya ait geç gelen bir yanıt yeni senaryonun ekranına karışabiliyordu. **Düzeltme:** istekler sırayla gönderilir, her senaryo değişikliği yeni bir kuşak başlatır ve eski kuşağın yanıtları yok sayılır, kesilen animasyon bekleyen adımı serbest bırakır. Tarayıcı testine 18 hızlı değiştir-oynat döngüsünden sonra oynatmanın ilerlediğini ve ekrandaki durumun sunucuyla aynı olduğunu doğrulayan stres testi eklendi. Denetim, aşağıdaki dört yeni haritayı da kapsayacak biçimde 9 ağa genişletilmiştir.
 
 ## 5. Farklı haritalar ve afet türleri
 

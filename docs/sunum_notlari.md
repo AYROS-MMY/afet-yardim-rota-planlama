@@ -25,10 +25,10 @@ Final kabul koşullarından biri, her ekip üyesinin kendi modülünü ve temel 
 
 ### Yusuf Öksüz — arayüz, görselleştirme, test ve doğrulama
 
-- **Yerel arayüz** (`ayros/arayuz.py`, `arayuz.html`, `oturum.py`): Sunucu yalnız bu bilgisayarda çalışır; sayfa hesap yapmaz, motorun durumunu çizer ve iki adım arasındaki hareketi canlandırır. Gruplanmış senaryolar, kullanım rehberi, terimleri örnekle açıklayan sözlük ve **?** düğmeleri, son olayı düz cümleyle anlatan “şu an ne oluyor” kutusu, yer adları, dört harita stili, deprem/yangın/sel/heyelan araçları ve grafikli karşılaştırma vardır. Arayüzün son durumu komut satırı simülasyonuyla aynıdır (test) ve `scripts/arayuz_tarayici_testi.py` gerçek tarayıcıda 44 kontrol yapar.
+- **Yerel arayüz** (`ayros/arayuz.py`, `arayuz.html`, `oturum.py`): Sunucu yalnız bu bilgisayarda çalışır; sayfa hesap yapmaz, motorun durumunu çizer ve iki adım arasındaki hareketi canlandırır. Gruplanmış senaryolar, kullanım rehberi, terimleri örnekle açıklayan sözlük ve **?** düğmeleri, son olayı düz cümleyle anlatan “şu an ne oluyor” kutusu, yer adları, dört harita stili, deprem/yangın/sel/heyelan araçları grafikli karşılaştırma, tam ekran izleme modu (F) ve kullanıcının boş haritaya kendi senaryosunu çizdiği editör (`ayros/ozel.py` taslağı hazır senaryolarla aynı doğrulamadan geçirir) vardır. Arayüzün son durumu komut satırı simülasyonuyla aynıdır (test) ve `scripts/arayuz_tarayici_testi.py` gerçek tarayıcıda 60 kontrol yapar; hızlı tıklamada donma hatası bu testle bulunup düzeltildi.
 - **Görseller** (`visualize.py`, `assignment_output.py`, `docs/*.svg`): Harita koordinatları km cinsindendir; nehir ve köprüler senaryo dosyasından gelir.
 - **Bağımsız denetim** (`tests/test_denetim.py`): Rastgele yol olaylarıyla her adımda ayrı bir Dijkstra ile kontrol. Bir hata buldu ve düzeltildi: açılan yol, onu kullanmayan araçlara da kısa rota verebilir.
-- **Testler ve doğrulama** (`tests/`, `ayros/dogrula.py`): 227 test; `dogrula` komutu veri dosyalarını, raporlardaki sayıları, arayüzü ve testleri tek seferde kontrol eder. GitHub Actions her gönderimde testleri çalıştırır.
+- **Testler ve doğrulama** (`tests/`, `ayros/dogrula.py`): 234 test; `dogrula` komutu veri dosyalarını, raporlardaki sayıları, arayüzü ve testleri tek seferde kontrol eder. GitHub Actions her gönderimde testleri çalıştırır.
 
 ## Sık sorulabilecek sorular
 
