@@ -1,4 +1,4 @@
-# Demo rehberi (yaklaşık 6 dakika)
+# Demo rehberi (yaklaşık 7 dakika)
 
 Sunumdan önce bir kez `dogrula.bat` (veya `py -3 -m ayros.dogrula --tam`) çalıştırın; sonuç satırı **"… kontrol geçti. Proje teslime hazır."** olmalıdır. Sonra `baslat.bat` ile arayüzü açın. Aşağıdaki sayılar uygulamanın verdiği sayılardır ve [rapor_sayilari.json](rapor_sayilari.json) ile otomatik olarak denetlenir.
 
@@ -35,10 +35,15 @@ Senaryo: **Tüm köprüler kapalı** → **Sona kadar**. **S02 ve V04** beklemed
 2. Senaryo: **Mikro: iki bölge aynı büyük aracı ister**. Koruma açıkken büyük araç B'ye gider, teslim **190 koli**; koruma oranını 0 yapıp Başlat: **100 koli**.
 3. Sonucu söyleyin: Bölgesel ağda teslim kısmi teslimat kapalı/açık/korumalı için **455 / 440 / 520 koli**. Kısmi teslimat ilk yardımı hızlandırır ama filoyu öndeki görevlere harcayabilir; koruma kuralının da tek bölgede 20 koliyi gereksiz yere açık bıraktığı bir karşı örnek vardır. Hiçbir kural her durumda üstün değildir.
 
+## 5b. Optimal eşleştirme (45 sn)
+
+Senaryo: **Optimal eşleştirme (12 araç)** → **Sona kadar**: **565 koli** teslim edilir (açgözlüde 455). Görev tablosunda A01, A04 ve A06'nın "Araç başka göreve verildi (optimal)" nedeniyle beklediğini gösterin: toplam daha fazla, ama küçük talepler yardım almıyor.
+
 ## 6. Kapanış (30 sn)
 
 - A*, Dijkstra ile aynı maliyeti verir ve %33,3 daha az düğüm inceler (36 sorgunun 33'ü erişilebilir).
-- 185 test ve tek komutluk doğrulama: raporlardaki sayılar uygulamadan yeniden hesaplanıp karşılaştırılır.
+- Açgözlü yöntem optimumun %80,5'inde; 900 simülasyonluk rastgele kapanma deneyinde ağ 30 yola kadar hiçbir aracı mahsur bırakmadı.
+- 196 test ve tek komutluk doğrulama: raporlardaki sayılar uygulamadan yeniden hesaplanıp karşılaştırılır.
 - Sınırlar: sentetik veri, araç başına tek sefer, açgözlü atama (global optimum değil), sağlık/kurtarmada yalnız ekip varışı.
 
 ## Yedek plan

@@ -26,5 +26,9 @@ jobs:
         run: python scripts/analyze_road_criticality.py --output output/ci
       - name: 8. hafta deneyleri
         run: python scripts/run_week8_experiments.py --output output/ci --skip-timing
+      - name: Optimal eşleştirme karşılaştırması
+        run: python scripts/compare_optimal.py --output output/ci
+      - name: Dayanıklılık deneyi (kısa)
+        run: python scripts/run_robustness.py --seeds 10 --output output/ci
       - name: Uçtan uca doğrulama
         run: python -m ayros.dogrula

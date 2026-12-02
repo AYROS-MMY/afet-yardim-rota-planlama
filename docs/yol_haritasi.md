@@ -32,7 +32,9 @@ Tamamlananlar:
 - **Raporla aynı sayılar:** `python -m ayros.dogrula` ortamı, 20 veri dosyasını, raporlarda geçen 11 sayı grubunu ([rapor_sayilari.json](rapor_sayilari.json)), arayüzü ve `--tam` ile bütün testleri kontrol eder (39/39). `dogrula.bat` aynısını çift tıklamayla yapar.
 - **Anlaşılır hata mesajları:** Eski Python sürümünde Türkçe uyarı; dolu port için açıklama ve port verilmezse sıradaki boş porta otomatik geçiş; tanınmayan veya bozuk veri dosyası için dosya adıyla tek satırlık mesaj.
 - **Demo ve sunum:** [Demo rehberi](demo.md) (6 dk, beklenen sayılarla ve yedek planla) ve [sunum notları](sunum_notlari.md) (her üyenin modülü, sık sorular). Arayüze klavye kısayolları, oynatma hızı ve durumu JSON olarak indirme eklendi.
-- 9 yeni testle toplam 185 test.
+- **İkinci atama yöntemi:** Macar yöntemiyle optimal eşleştirme (`--method optimal`, arayüzde seçilebilir). Aynı kurallarla 455 yerine 565 koli; açgözlü yöntem optimumun %80,5'inde. Bedeli: küçük talepli üç görev araçsız kalır.
+- **Dayanıklılık deneyi:** 10/30/60 rastgele yol kapanması × 100 tohum × 3 politika (900 simülasyon, eşleştirilmiş tasarım, %95 GA, işaret testi). 30 yol kapansa bile hiçbir araç mahsur kalmaz; 60 yolda koşuların %4–5'inde bekleyen araç olur. [Değerlendirme](degerlendirme.md).
+- 20 yeni testle toplam 196 test.
 
 Kalanlar: final raporu, sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
 
