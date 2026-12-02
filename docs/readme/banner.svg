@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="AYROS MMY — Afet Yardım Rota Planlama ve Simülasyon Sistemi">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1730"/>
+      <stop offset="0.55" stop-color="#132a57"/>
+      <stop offset="1" stop-color="#1d3f86"/>
+    </linearGradient>
+    <radialGradient id="fire" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#f97316" stop-opacity="0.85"/>
+      <stop offset="0.65" stop-color="#ef4444" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="river" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0.35"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="route" d="M742 262 L820 214 L905 222 L978 160 L1062 118"/>
+    <path id="route2" d="M742 262 L812 300 L930 292 L1040 250 L1150 270"/>
+  </defs>
+
+  <rect width="1280" height="360" rx="18" fill="url(#bg)"/>
+  <rect width="1280" height="360" rx="18" fill="url(#grid)"/>
+
+  <!-- harita -->
+  <g opacity="0.95">
+    <path d="M948 0 C930 80 960 140 935 200 C912 262 950 310 940 360" fill="none" stroke="url(#river)" stroke-width="46"/>
+    <path d="M948 0 C930 80 960 140 935 200 C912 262 950 310 940 360" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="10"/>
+    <g fill="none" stroke="#94a3b8" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M742 262 L820 214 L905 222 L978 160 L1062 118 L1170 96"/>
+      <path d="M742 262 L812 300 L930 292 L1040 250 L1150 270 L1240 230"/>
+      <path d="M820 214 L860 130 L978 160"/>
+      <path d="M860 130 L960 70 L1062 118"/>
+      <path d="M1040 250 L1062 118"/>
+      <path d="M1150 270 L1170 96"/>
+      <path d="M700 140 L860 130"/>
+      <path d="M700 140 L742 262"/>
+    </g>
+    <!-- köprüler -->
+    <g stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"><path d="M905 222 L978 160" stroke-opacity="0.8"/><path d="M930 292 L1040 250" stroke-opacity="0.8"/></g>
+    <!-- hasarlı ve kapalı yol -->
+    <path d="M960 70 L1062 118" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="12 7"/>
+    <path d="M1150 270 L1240 230" fill="none" stroke="#ef4444" stroke-width="5" stroke-dasharray="4 6"/>
+    <g stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"><path d="M1188 244 l12 12 M1200 244 l-12 12"/></g>
+    <!-- yangın -->
+    <circle cx="1170" cy="96" r="58" fill="url(#fire)">
+      <animate attributeName="r" values="46;64;46" dur="3.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1170" cy="96" r="78" fill="none" stroke="#fb923c" stroke-opacity="0.5" stroke-dasharray="3 6"/>
+    <!-- rota parıltısı -->
+    <use href="#route" fill="none" stroke="#60a5fa" stroke-width="5" stroke-dasharray="10 8" filter="url(#glow)">
+      <animate attributeName="stroke-dashoffset" from="72" to="0" dur="1.4s" repeatCount="indefinite"/>
+    </use>
+    <use href="#route2" fill="none" stroke="#a78bfa" stroke-width="4" stroke-dasharray="10 8" opacity="0.9">
+      <animate attributeName="stroke-dashoffset" from="72" to="0" dur="1.6s" repeatCount="indefinite"/>
+    </use>
+    <!-- depo -->
+    <rect x="726" y="246" width="32" height="32" rx="7" fill="#f8fafc"/>
+    <text x="742" y="267" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0b1730">H1</text>
+    <!-- afet noktaları -->
+    <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
+      <circle cx="1062" cy="118" r="15" fill="#fff" stroke="#ef4444" stroke-width="4"/><text x="1062" y="123" fill="#7f1d1d">5</text>
+      <circle cx="1150" cy="270" r="15" fill="#fff" stroke="#ef4444" stroke-width="4"/><text x="1150" y="275" fill="#7f1d1d">4</text>
+      <circle cx="700" cy="140" r="15" fill="#dcfce7" stroke="#22c55e" stroke-width="4"/><text x="700" y="145" fill="#14532d">3</text>
+      <circle cx="960" cy="70" r="13" fill="#fff" stroke="#ef4444" stroke-width="4"/><text x="960" y="75" fill="#7f1d1d">2</text>
+    </g>
+    <!-- hareketli araçlar -->
+    <g>
+      <circle r="10" fill="#2563eb" stroke="#fff" stroke-width="3"><animateMotion dur="5s" repeatCount="indefinite" rotate="0"><mpath href="#route"/></animateMotion></circle>
+    </g>
+    <g>
+      <circle r="9" fill="#7c3aed" stroke="#fff" stroke-width="3"><animateMotion dur="6.5s" repeatCount="indefinite" rotate="0"><mpath href="#route2"/></animateMotion></circle>
+    </g>
+  </g>
+
+  <!-- yazı -->
+  <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
+    <text x="64" y="118" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="1">AYROS <tspan fill="#60a5fa">MMY</tspan></text>
+    <text x="66" y="162" font-size="25" font-weight="600" fill="#dbeafe">Afet Yardım Rota Planlama ve Simülasyon Sistemi</text>
+    <text x="66" y="200" font-size="17" fill="#93c5fd">Dijkstra · A* · Macar yöntemi · dinamik yeniden rota · deprem / yangın / sel / heyelan</text>
+    <g font-size="14" font-weight="700">
+      <rect x="64" y="236" width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="139" y="258" text-anchor="middle" fill="#e2e8f0">234 test</text>
+      <rect x="226" y="236" width="226" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="339" y="258" text-anchor="middle" fill="#e2e8f0">yalnız standart kütüphane</text>
+      <rect x="464" y="236" width="170" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="549" y="258" text-anchor="middle" fill="#e2e8f0">18 hazır senaryo</text>
+    </g>
+    <text x="66" y="316" font-size="14" fill="#94a3b8">Fırat Üniversitesi · Bilgisayar Mühendisliği Tasarım Projesi · 2026</text>
+  </g>
+</svg>
