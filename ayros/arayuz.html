@@ -49,6 +49,10 @@ td.num{text-align:right}
 #log li.ev-route_changed,#log li.ev-route_blocked{background:#fff7ed}
 #log li.ev-delivered,#log li.ev-partially_delivered,#log li.ev-team_arrived{background:#f0fdf4}
 #log time{color:#64748b;margin-right:6px;font-variant-numeric:tabular-nums}
+#map.quake{cursor:crosshair}
+button[aria-pressed=true]{background:#b91c1c;border-color:#b91c1c;color:#fff}
+.bar{display:inline-block;height:10px;background:#2563eb;border-radius:2px;vertical-align:middle;margin-right:6px}
+tr.cur td{background:#eff6ff}
 #roadbox{padding:10px 12px;font-size:13.5px;border-top:1px solid #e2e8f0;display:none}
 #roadbox .btns{display:flex;gap:6px;margin-top:6px}
 #msg{min-height:20px;font-size:13px;margin-top:6px}
@@ -75,7 +79,13 @@ svg text{font-family:Arial,Helvetica,sans-serif}
     <label class="check">Hız <select id="speed" aria-label="Oynatma hızı"><option value="1200">Yavaş</option><option value="700" selected>Normal</option><option value="300">Hızlı</option></select></label>
     <button id="save" title="Ekrandaki durumu JSON dosyası olarak indir">Durumu indir</button>
   </div>
-  <p class="sub" style="margin-top:6px">Kısayollar: <b>Boşluk</b> veya <b>→</b> adım · <b>P</b> oynat/duraklat · <b>S</b> sıfırla · <b>Esc</b> seçimi kaldır</p>
+  <div class="controls">
+    <button id="quake" aria-pressed="false" title="Açıkken haritaya tıklanan nokta deprem merkezi olur">Deprem modu: kapalı</button>
+    <label class="check">Etki yarıçapı <select id="qradius"><option value="3">3 km</option><option value="5" selected>5 km</option><option value="8">8 km</option></select></label>
+    <label class="check">Şiddet <select id="qsev"><option value="0.5">Orta</option><option value="0.8" selected>Yüksek</option><option value="1">Çok yüksek</option></select></label>
+    <button id="compare" class="primary">Yöntemleri karşılaştır</button>
+  </div>
+  <p class="sub" style="margin-top:6px">Kısayollar: <b>D</b> deprem modu · <b>Boşluk</b> veya <b>→</b> adım · <b>P</b> oynat/duraklat · <b>S</b> sıfırla · <b>Esc</b> seçimi kaldır</p>
   <div id="desc"></div>
   <div id="msg" role="status" aria-live="polite"></div>
 </header>
@@ -113,6 +123,11 @@ svg text{font-family:Arial,Helvetica,sans-serif}
     <section class="panel"><div class="head"><h2>Araçlar</h2><button id="clearSel">Tümü</button></div><div id="vehicles" class="list"></div></section>
     <section class="panel"><div class="head"><h2>Olay kaydı</h2><label class="check"><input type="checkbox" id="verbose"> Ayrıntılı</label></div><ul id="log"></ul></section>
   </div>
+  <section class="panel" id="cmpPanel" style="grid-column:1/-1;display:none">
+    <div class="head"><h2>Yöntem karşılaştırması</h2><span class="sub" id="cmpNote"></span></div>
+    <div class="list" style="max-height:none"><table id="cmpTable"></table></div>
+    <p class="note">Her satır aynı senaryonun, aynı yol olaylarıyla (zamanlanmış, elle ve deprem) baştan sona yeniden çalıştırılmasıdır. Olaylar aynı dakikada uygulanır; o anda üzerinde araç bulunan yol değiştirilemez ve atlanır. Koli ağırlıklı teslim süresi: teslim edilen her koli için varış dakikasının ortalaması.</p>
+  </section>
   <section class="panel" style="grid-column:1/-1">
     <div class="head"><h2>Görevler</h2><span class="sub">Teslim + araçta ayrılmış + atanmamış = ihtiyaç</span></div>
     <div class="list" style="max-height:340px"><table id="tasks"></table></div>
@@ -129,7 +144,7 @@ const REASON = {no_matching_vehicle:'Uygun türde araç yok', unreachable:'Hiçb
   insufficient_capacity:'Boş araçların kapasitesi yetersiz', no_reachable_vehicle:'Boş araçtan rota yok', protected_large_vehicle:'Kalan küçük yük için büyük araç korundu',
   fleet_exhausted:'Kalan yük için boş araç kalmadı', not_selected_by_optimum:'Araç başka göreve verildi (optimal)', remaining_unreachable:'Kalan yük için erişebilen araç yok', no_route_from_current_node:'Araç bulunduğu düğümden rota bulamıyor'};
 const ROAD = {open:'açık', damaged:'hasarlı', closed:'kapalı'};
-let MAP = null, STATE = null, selected = null, selectedRoad = null, timer = null, proj = null;
+let MAP = null, STATE = null, selected = null, selectedRoad = null, timer = null, proj = null, unproj = null;
 const $ = id => document.getElementById(id);
 const fmt = v => v == null ? '–' : (Math.round(v*100)/100).toLocaleString('tr-TR');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -149,6 +164,7 @@ function buildProjection() {
   const s = Math.min(940 / Math.max(x1 - x0, 1), 580 / Math.max(y1 - y0, 1));
   const ox = 500 - (x0 + x1) / 2 * s, oy = 320 + (y0 + y1) / 2 * s;
   proj = p => [ox + p[0] * s, oy - p[1] * s];
+  unproj = p => [(p[0] - ox) / s, (oy - p[1]) / s];
 }
 const nodeById = id => MAP.nodes.find(n => n.id === id);
 function roadPoints(road, from) {
@@ -211,6 +227,10 @@ function drawMap() {
       svg.push(`<polyline points="${poly(pts)}" fill="none" stroke="${color}" stroke-width="${selected ? 5 : 2.6}" opacity="${selected ? .95 : .55}" stroke-linejoin="round" pointer-events="none"/>`);
     }
   }
+  for (const q of STATE.earthquakes || []) {
+    const [cx, cy] = proj([q.x_km, q.y_km]), r = proj([q.x_km + q.radius_km, q.y_km])[0] - cx;
+    svg.push(`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#dc2626" fill-opacity=".06" stroke="#dc2626" stroke-width="2" stroke-dasharray="8 6" pointer-events="none"/><path d="M${cx-9},${cy-9}L${cx+9},${cy+9}M${cx+9},${cy-9}L${cx-9},${cy+9}" stroke="#b91c1c" stroke-width="3.5" pointer-events="none"/>`);
+  }
   for (const n of MAP.nodes) {
     const [x, y] = proj([n.x, n.y]);
     if (n.type === 'aid_center') svg.push(`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#172033"/><text x="${x+11}" y="${y-9}" font-size="13" font-weight="bold">${esc(n.id)}</text>`);
@@ -257,7 +277,7 @@ function eventText(e) {
     case 'initialized': return `Başlangıç planı: ${e.assigned} araç görevlendirildi (${e.tasks} kayıt).`;
     case 'departed': return `${e.vehicle_id}, ${e.source} → ${e.target} (${e.road_id}) yoluna çıktı.`;
     case 'node_reached': return `${e.vehicle_id}, ${e.node} düğümüne ulaştı.`;
-    case 'roads_changed': return 'Yol olayı: ' + Object.entries(e.changes).map(([k, v]) => `${k} ${ROAD[v]}`).join(', ') + '.';
+    case 'roads_changed': if (Object.keys(e.changes).length > 6) { const c = Object.values(e.changes); return `Yol olayı: ${c.filter(v => v === 'closed').length} yol kapandı, ${c.filter(v => v === 'damaged').length} yol hasarlandı.`; } return 'Yol olayı: ' + Object.entries(e.changes).map(([k, v]) => `${k} ${ROAD[v]}`).join(', ') + '.';
     case 'route_changed': return `${e.vehicle_id}, ${e.node} düğümünden yeni rota: ${e.new_path.join(' → ')} (kalan ${fmt(e.remaining_time_min)} dk).`;
     case 'route_blocked': return `${e.vehicle_id}, ${e.node} düğümünde bekliyor: alternatif rota yok.`;
     case 'delivered': return `${e.vehicle_id}, ${e.task_id} için ${e.quantity} ${e.unit} teslim etti; görev tamamlandı.`;
@@ -296,7 +316,7 @@ async function reset() {
   const method = $('method').value, partial = method === 'optimal' ? false : $('partial').checked;
   if (method === 'optimal' && $('partial').checked) { $('partial').checked = false; message('Optimal eşleştirme kısmi teslimatla birlikte kullanılamaz; kısmi teslimat kapatıldı.'); }
   STATE = await api('POST', '/api/reset', {preset, method, partial, protect_ratio: Number($('ratio').value) || 0});
-  MAP = await api('GET', '/api/map'); buildProjection(); selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; render();
+  MAP = await api('GET', '/api/map'); buildProjection(); selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; $('cmpPanel').style.display = 'none'; setQuake(false); render();
 }
 
 $('preset').addEventListener('change', () => {
@@ -324,12 +344,35 @@ document.addEventListener('keydown', e => {
   if ((k === ' ' || k === 'arrowright') && !$('step').disabled) { e.preventDefault(); $('step').click(); }
   else if (k === 'p' && !$('play').disabled) $('play').click();
   else if (k === 's') $('reset').click();
+  else if (k === 'd') $('quake').click();
   else if (k === 'escape') { selected = null; selectedRoad = null; $('roadbox').style.display = 'none'; render(); }
 });
 $('verbose').onchange = drawLog;
+$('compare').onclick = async () => {
+  $('compare').disabled = true; $('compare').textContent = 'Hesaplanıyor…';
+  try {
+    const r = await api('POST', '/api/compare'), best = Math.max(...r.rows.map(x => x.delivered));
+    $('cmpNote').textContent = `${STATE.title} · ${r.events} yol olayı aynen uygulandı`;
+    $('cmpTable').innerHTML = '<thead><tr><th>Yöntem</th><th>Teslim edilen koli</th><th>Araçta kalan</th><th>Atanmamış</th><th>Ekip varışı</th><th>Bekleyen araç</th><th>Koli ağırlıklı teslim süresi</th><th>Son teslim</th><th>Toplam yol</th></tr></thead><tbody>' +
+      r.rows.map(x => `<tr class="${x.current ? 'cur' : ''}"><td><b>${esc(x.label)}</b>${x.current ? ' (ekrandaki)' : ''}</td><td><span class="bar" style="width:${Math.round(120 * x.delivered / Math.max(best, 1))}px;background:${x.delivered === best ? '#15803d' : '#2563eb'}"></span>${x.delivered}/${x.requested}</td><td class="num">${x.on_vehicle}</td><td class="num">${x.unassigned}</td><td class="num">${x.teams}/${x.teams_total}</td><td class="num">${x.blocked}</td><td class="num">${fmt(x.mean_delivery_min)} dk</td><td class="num">${fmt(x.last_delivery_min)} dk</td><td class="num">${fmt(x.distance_km)} km</td></tr>`).join('') + '</tbody>';
+    $('cmpPanel').style.display = 'block'; $('cmpPanel').scrollIntoView({behavior: 'smooth', block: 'start'});
+  } catch (err) { message(err.message, true); }
+  $('compare').disabled = false; $('compare').textContent = 'Yöntemleri karşılaştır';
+};
 $('clearSel').onclick = () => { selected = null; render(); };
 $('vehicles').addEventListener('click', e => { const d = e.target.closest('[data-vid]'); if (d) { selected = selected === d.dataset.vid ? null : d.dataset.vid; render(); } });
+let quakeMode = false;
+function setQuake(on) { quakeMode = on; $('quake').setAttribute('aria-pressed', on); $('quake').textContent = 'Deprem modu: ' + (on ? 'açık — haritaya tıklayın' : 'kapalı'); $('map').classList.toggle('quake', on); }
+$('quake').onclick = () => setQuake(!quakeMode);
 $('map').addEventListener('click', e => {
+  if (quakeMode) {
+    const svgEl = $('map'), pt = svgEl.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svgEl.getScreenCTM().inverse()), km = unproj([p.x, p.y]);
+    const body = {x_km: Math.round(km[0] * 100) / 100, y_km: Math.round(km[1] * 100) / 100, radius_km: Number($('qradius').value), severity: Number($('qsev').value)};
+    act(async () => { const s = await api('POST', '/api/earthquake', body); const q = s.earthquakes[s.earthquakes.length - 1];
+      message(`Deprem (${fmt(q.x_km)}, ${fmt(q.y_km)} km): ${q.closed} yol kapandı, ${q.damaged} yol hasarlandı${q.protected_roads ? `; üzerinde araç olan ${q.protected_roads} yol korundu` : ''}. Etkilenen araçlar sonraki düğümde yeniden rota hesaplar.`); return s; });
+    setQuake(false); return;
+  }
   const g = e.target.closest('[data-vehicle]');
   if (g) { selected = selected === g.dataset.vehicle ? null : g.dataset.vehicle; return render(); }
   const r = e.target.closest('[data-road]'); if (!r) return;

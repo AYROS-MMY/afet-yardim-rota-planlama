@@ -12,6 +12,8 @@ durumu çizer. Uç noktalar:
   POST /api/step         bir varış adımı
   POST /api/run          sona kadar ilerlet
   POST /api/roads        {"changes": {"R178": "closed"}}
+  POST /api/earthquake   {"x_km": 18, "y_km": 8, "radius_km": 5, "severity": 0.8}
+  POST /api/compare      aynı yol olaylarıyla dört atama politikasının sonuçları
 """
 
 import argparse
@@ -71,6 +73,18 @@ class App:
                         raise ValidationError('changes boş olmayan bir nesne olmalıdır.')
                     self.session.change_roads(changes)
                     return 200, self.session.state()
+                if method == 'POST' and path == '/api/earthquake':
+                    try:
+                        args = {k: body[k] for k in ('x_km', 'y_km')}
+                    except KeyError:
+                        raise ValidationError('Deprem için x_km ve y_km gerekir.') from None
+                    for key in ('radius_km', 'severity'):
+                        if key in body:
+                            args[key] = body[key]
+                    self.session.apply_earthquake(**args)
+                    return 200, self.session.state()
+                if method == 'POST' and path == '/api/compare':
+                    return 200, {'rows': self.session.compare(), 'events': len(self.session.history)}
                 return 404, {'error': 'Bulunamadı'}
             except ValidationError as error:
                 return 400, {'error': str(error)}
