@@ -17,43 +17,28 @@
 </p>
 
 <p align="center">
-  <a href="#-30-saniyede-başla">🚀 Başla</a> ·
-  <a href="#-neler-yapabilirsin">✨ Özellikler</a> ·
-  <a href="#-nasıl-çalışır">🧠 Nasıl çalışır</a> ·
-  <a href="#-sonuçlar">📊 Sonuçlar</a> ·
-  <a href="#-doğruluk">✅ Doğruluk</a> ·
-  <a href="#-komut-satırı">⌨️ Komut satırı</a> ·
-  <a href="#-proje-yolculuğu">🗓️ Yolculuk</a> ·
-  <a href="#-ekip">👥 Ekip</a>
+  <a href="#-30-saniyede-başla">Başla</a> ·
+  <a href="#-neler-yapabilirsin">Özellikler</a> ·
+  <a href="#-nasıl-çalışır">Nasıl çalışır</a> ·
+  <a href="#-sonuçlar">Sonuçlar</a> ·
+  <a href="#-doğruluk">Doğruluk</a> ·
+  <a href="#-sık-sorulan-sorular">SSS</a> ·
+  <a href="#-proje-yolculuğu">Yolculuk</a> ·
+  <a href="#-ekip">Ekip</a>
 </p>
 
 <p align="center">
   <img src="docs/readme/demo.gif" alt="Yeşilköy'de çarşıda çıkan yangın büyürken araçların yeniden rota alması" width="92%">
-  <br><sub>Yeşilköy’de çarşıda yangın çıkar ve her adımda büyür; kapanan yolların çevresinden araçlar yeni rota alır, ortada kalan sağlık aracı mahsur kalır.</sub>
+  <br><sub>Tam ekran (F) → oynat → <kbd>Y</kbd> ile haritaya tıklayıp yangın başlat → yangın büyür, kapanan yolların çevresinden araçlar ilerler → “Karşılaştır” aynı afette dört yöntemi yan yana koyar.</sub>
 </p>
 
 ---
 
 ## 🎯 Bir bakışta
 
-<table>
-<tr>
-<td align="center" width="25%"><h2>565</h2><sub>koli — optimal eşleştirme<br>(açgözlü: 455, <b>+%24</b>)</sub></td>
-<td align="center" width="25%"><h2>+110,5</h2><sub>koli — 60 yol kapalıyken<br>100 tohumun 100’ünde, p &lt; 0,001</sub></td>
-<td align="center" width="25%"><h2>%33</h2><sub>A* ile daha az düğüm<br>(Dijkstra ile aynı maliyet)</sub></td>
-<td align="center" width="25%"><h2>800</h2><sub>rastgele senaryoda bağımsız denetim<br>düzeltme sonrası <b>0 ihlal</b></sub></td>
-</tr>
-</table>
+<p align="center"><img src="docs/readme/ozet.svg" alt="565 koli (optimal) · +110,5 koli fark (60 yol kapalı) · A* ile %33 daha az düğüm · 800 senaryoda 0 ihlal" width="100%"></p>
 
-| | |
-|---|---|
-| 🗺️ **Modelleme** | Yolları *açık / hasarlı (×2 süre) / kapalı* olabilen ağırlıklı çizge · 9 farklı ağ (6–180 düğüm) |
-| 🧭 **Rota** | Dijkstra ve tutarlı sezgiselli A*, proje kodunda; erişilemeyen hedef dürüstçe raporlanır |
-| 🚨 **Öncelik** | Aciliyet, yaralı ve afetzededen açıklanabilir 0–100 ihtiyaç puanı |
-| 🚚 **Atama** | *Önce en acil* (açgözlü) · *En çok yardım* (Macar yöntemiyle optimal) · *Yükü böl* + *Büyük aracı sakla* |
-| ⏱️ **Simülasyon** | Düğüm adımlı ilerleme, yol olayında sıradaki kavşakta yeniden rota, yol kalmazsa mahsur kalma |
-| 🔥 **Afetler** | Deprem (kümelenmiş hasar) · yangın (büyür) · sel (su seviyesi) · heyelan |
-| 🖥️ **Arayüz** | Animasyonlu harita, “şu an ne oluyor” anlatımı, sözlük, 4 yöntemi yan yana karşılaştırma, kendi senaryonu kur, tam ekran |
+Bölge, yolları *açık / hasarlı (×2 süre) / kapalı* olabilen ağırlıklı bir çizgedir. Rotalar **Dijkstra** ve **A\*** ile, afet noktalarının önceliği açıklanabilir bir **0–100 ihtiyaç puanıyla** hesaplanır. Görevler araçlara iki yöntemle atanır: *önce en acil* (açgözlü) ve **Macar yöntemiyle** kesin çözülen *en çok yardım* (optimal). İstenirse yük araçlara bölünür. Simülasyon araçları adım adım ilerletir; **deprem, yangın, sel ve heyelan** yolları kapattıkça etkilenen araçlar sıradaki kavşakta yeni rota alır. Her şey yalnız Python standart kütüphanesiyle çalışır.
 
 ---
 
@@ -68,14 +53,14 @@ cd afet-yardim-rota-planlama
 
 | Ne yapmak istiyorsun? | Windows (çift tıkla) | Komut satırı |
 |---|---|---|
-| 🖥️ Simülasyon arayüzünü aç | **`baslat.bat`** | `py -3 -m ayros.arayuz` |
-| ✅ Her şeyi tek seferde doğrula | **`dogrula.bat`** | `py -3 -m ayros.dogrula --tam` |
-| 🧪 Testleri çalıştır | — | `py -3 -m unittest discover -s tests` |
+| Simülasyon arayüzünü aç | **`baslat.bat`** | `py -3 -m ayros.arayuz` |
+| Her şeyi tek seferde doğrula | **`dogrula.bat`** | `py -3 -m ayros.dogrula --tam` |
+| Testleri çalıştır | — | `py -3 -m unittest discover -s tests` |
 
 Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş port kullanılır). İlk açılışta kısa bir rehber gösterilir ve yer adları yazılı **Yeşilköy** eğitim kasabası yüklenir. **▶ Oynat**’a basman yeterli.
 
 <details>
-<summary><b>macOS / Linux, eski Python, sık karşılaşılan sorunlar</b></summary>
+<summary><b>macOS / Linux ve Python sürümü</b></summary>
 
 - macOS/Linux’ta `py -3` yerine `python3` yazın.
 - `py` komutu yoksa `python` deneyin. *“No suitable Python runtime found”* istenen sürümün kurulu olmadığını gösterir; `py -0` kurulu sürümleri listeler.
@@ -93,24 +78,24 @@ Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş por
 <tr>
 <td width="50%" valign="top">
 <img src="docs/arayuz_yangin.png" alt="Yeşilköy'de yangın">
-<b>🔥 Afet çıkar, planın nasıl değiştiğini izle</b><br>
+<b>Afet çıkar, planın nasıl değiştiğini izle</b><br>
 <sub>Haritaya tıklayarak deprem, yangın ya da heyelan başlat; sel için su seviyesini seç. Yangın her adımda büyür, kapanan yollardaki araçlar sıradaki kavşakta yeni rota alır. Üstteki kutu olanı düz bir cümleyle anlatır.</sub>
 </td>
 <td width="50%" valign="top">
 <img src="docs/arayuz_sel.png" alt="Nehir deltasında taşkın ve karşılaştırma">
-<b>⚖️ Dört yöntemi aynı afette yarıştır</b><br>
+<b>Dört yöntemi aynı afette yarıştır</b><br>
 <sub>“Karşılaştır” sekmesi ekrandaki senaryoyu aynı afetlerle, aynı dakikalarda dört yöntemle baştan sona çalıştırır: hangisi daha çok, hangisi daha hızlı yardım ulaştırıyor, kaç araç mahsur kalıyor?</sub>
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 <img src="docs/arayuz_editor.png" alt="Kendi senaryonu kur editörü">
-<b>✏️ Kendi senaryonu kur</b><br>
+<b>Kendi senaryonu kur</b><br>
 <sub>Boş 12 × 8 km haritaya depo, afet noktası, kavşak ve yol yerleştir; depolara araç koy, noktaları sürükle. Kontrol listesi eksikleri anında söyler. Çizimin tarayıcıda saklanır, JSON olarak kaydedilip paylaşılabilir.</sub>
 </td>
 <td width="50%" valign="top">
 <img src="docs/arayuz_tam_ekran.png" alt="Tam ekran izleme modu">
-<b>⛶ Tam ekranda izle</b><br>
+<b>Tam ekranda izle</b><br>
 <sub><kbd>F</kbd> tuşu ayar panelini gizler, haritayı büyütür; göstergeler, anlatım kutusu ve araç paneli yerinde kalır. Sunum ve demo için ideal.</sub>
 </td>
 </tr>
@@ -120,15 +105,15 @@ Tarayıcıda `http://127.0.0.1:8765/` açılır (port doluysa sıradaki boş por
 
 | Ekranda | Ne demek? |
 |---|---|
-| 🚨 **Önce en acil** (açgözlü) | En acil göreve, ona ulaşabilen en yakın uygun araç gider. Her karar tek cümleyle açıklanır. |
-| 🧮 **En çok yardım** (optimal) | Bütün araç–görev eşleşmeleri birlikte hesaplanır; toplam *aciliyet × koli* en büyük olur. |
-| ✂️ **Yükü böl** (kısmi teslimat) | Bir aracın kapasitesi yetmezse ihtiyaç birden çok araca bölünür. |
-| 🛡️ **Büyük aracı sakla** | *“%50: 100 koliluk araç, 50 koliden az kalan yük için yola çıkmaz; başka bir nokta için saklanır.”* |
+| **Önce en acil** (açgözlü) | En acil göreve, ona ulaşabilen en yakın uygun araç gider. Her karar tek cümleyle açıklanır. |
+| **En çok yardım** (optimal) | Bütün araç–görev eşleşmeleri birlikte hesaplanır; toplam *aciliyet × koli* en büyük olur. |
+| **Yükü böl** (kısmi teslimat) | Bir aracın kapasitesi yetmezse ihtiyaç birden çok araca bölünür. |
+| **Büyük aracı sakla** | *“%50: 100 koliluk araç, 50 koliden az kalan yük için yola çıkmaz; başka bir nokta için saklanır.”* |
 
-Her ayarın yanındaki **?** düğmesi 14 terimlik **📖 Sözlük**’ü açar.
+Her ayarın yanındaki **?** düğmesi 14 terimlik **Sözlük**’ü açar.
 
 <details>
-<summary><b>🗺️ 18 hazır senaryo</b></summary>
+<summary><b>18 hazır senaryo</b></summary>
 
 | Grup | Senaryolar |
 |---|---|
@@ -141,7 +126,7 @@ Her ayarın yanındaki **?** düğmesi 14 terimlik **📖 Sözlük**’ü açar.
 </details>
 
 <details>
-<summary><b>⌨️ Klavye kısayolları</b></summary>
+<summary><b>Klavye kısayolları</b></summary>
 
 | Tuş | İşlev | Tuş | İşlev |
 |---|---|---|---|
@@ -160,23 +145,23 @@ Her ayarın yanındaki **?** düğmesi 14 terimlik **📖 Sözlük**’ü açar.
 
 ```mermaid
 flowchart LR
-    A[📄 Senaryo JSON<br/>veya editör taslağı] --> B[🔎 Doğrulama<br/>ağırlıklı çizge]
-    B --> C[🚨 İhtiyaç puanı<br/>0–100]
-    C --> D[🚚 Araç atama<br/>açgözlü · optimal · kısmi]
-    D --> E[🧭 Rota<br/>Dijkstra / A*]
-    E --> F[⏱️ Simülasyon adımı]
-    F --> G{🔥 Olay / afet?}
-    G -- evet --> H[↻ Sıradaki kavşakta<br/>yeniden rota]
+    A[Senaryo JSON<br/>veya editör taslağı] --> B[Doğrulama<br/>ağırlıklı çizge]
+    B --> C[İhtiyaç puanı<br/>0–100]
+    C --> D[Araç atama<br/>açgözlü · optimal · kısmi]
+    D --> E[Rota<br/>Dijkstra / A*]
+    E --> F[Simülasyon adımı]
+    F --> G{Olay / afet?}
+    G -- evet --> H[Sıradaki kavşakta<br/>yeniden rota]
     H --> F
     G -- hayır --> I{Araç yolda mı?}
     I -- evet --> F
-    I -- hayır --> J[📊 Sonuç, olay günlüğü,<br/>karşılaştırma]
+    I -- hayır --> J[Sonuç, olay günlüğü,<br/>karşılaştırma]
 ```
 
 <p align="center"><img src="docs/readme/mimari.png" alt="Sistem mimarisi" width="95%"></p>
 
 <details>
-<summary><b>🧭 Rota: Dijkstra ve A*</b></summary>
+<summary><b>Rota: Dijkstra ve A*</b></summary>
 
 Yol maliyeti **dakikadır**: açık yolda temel süre, hasarlı yolda temel süre × hasar katsayısı (varsayılan **2**). Kapalı yollar veride tutulur ama aramaya girmez. Mesafe ayrı raporlanır.
 
@@ -187,7 +172,7 @@ Dijkstra birikmiş süreye (`g`), A* ise `f = g + h` değerine göre öncelik ve
 </details>
 
 <details>
-<summary><b>🚨 İhtiyaç puanı</b></summary>
+<summary><b>İhtiyaç puanı</b></summary>
 
 `P = 100 × [0,50 × aciliyet/5 + 0,30 × min(yaralı/100, 1) + 0,20 × min(afetzede/500, 1)]`
 
@@ -196,7 +181,7 @@ Sabit referanslar sayesinde yeni bir nokta eklemek diğerlerinin puanını deği
 </details>
 
 <details>
-<summary><b>🚚 Atama: açgözlü, optimal ve kısmi teslimat</b></summary>
+<summary><b>Atama: açgözlü, optimal ve kısmi teslimat</b></summary>
 
 - **Açgözlü:** görevler *aciliyet → bölge puanı → kimlik* sırasıyla ele alınır; tür, kapasite, müsaitlik ve erişim koşullarını sağlayan **en yakın** araç seçilir. Atanamayan görevin nedeni yazılır.
 - **Optimal:** aynı kurallar (araç başına tek görev, bölünmez talep) korunur; her hizmet türü için *aciliyet × talep* toplamını en büyük, eşitlikte toplam süreyi en küçük yapan atama **Macar yöntemiyle** O(n³) sürede kesin bulunur ([`ayros/macar.py`](ayros/macar.py); 250 rastgele matriste kaba kuvvetle aynı sonuç).
@@ -207,7 +192,7 @@ Ayrıntı: [araç atama](docs/arac_atama.md) · [kısmi teslimat](docs/hafta8.md
 </details>
 
 <details>
-<summary><b>⏱️ Dinamik simülasyon</b></summary>
+<summary><b>Dinamik simülasyon</b></summary>
 
 <p align="center"><img src="docs/readme/dongu.png" alt="Simülasyon döngüsü" width="90%"></p>
 
@@ -216,14 +201,14 @@ Her adımda yoldaki araçlardan sıradaki kavşağa **en erken** varacak olan il
 </details>
 
 <details>
-<summary><b>🔥 Afet modelleri</b></summary>
+<summary><b>Afet modelleri</b></summary>
 
 | Afet | Kural (modelleme varsayımı) |
 |---|---|
-| ⚡ **Deprem** | Yakınlık `t = 1 − uzaklık / yarıçap`; kapanma olasılığı `şiddet × t²` (köprülerde ×1,5), hasar olasılığı `1,5 × şiddet × t`. Tohumla belirlenir. |
-| 🔥 **Yangın** | Bir noktada başlar, yarıçapı her dakika büyür (üst sınırlı); iç %70’teki yollar kapanır, kenarı hasarlanır. Her adımda yeniden uygulanır. |
-| 🌊 **Sel** | Nehre uzaklığa göre: `0,15 + 0,45·s` km’ye kadar kapalı, `0,35 + 1,1·s` km’ye kadar hasarlı (`s`: su seviyesi). Köprüler `s ≥ 0,7`’de kapanır, `s ≥ 0,4`’te hasarlanır. |
-| ⛰️ **Heyelan** | Seçilen noktanın yarıçapı içindeki bütün yollar hemen kapanır. |
+| **Deprem** | Yakınlık `t = 1 − uzaklık / yarıçap`; kapanma olasılığı `şiddet × t²` (köprülerde ×1,5), hasar olasılığı `1,5 × şiddet × t`. Tohumla belirlenir. |
+| **Yangın** | Bir noktada başlar, yarıçapı her dakika büyür (üst sınırlı); iç %70’teki yollar kapanır, kenarı hasarlanır. Her adımda yeniden uygulanır. |
+| **Sel** | Nehre uzaklığa göre: `0,15 + 0,45·s` km’ye kadar kapalı, `0,35 + 1,1·s` km’ye kadar hasarlı (`s`: su seviyesi). Köprüler `s ≥ 0,7`’de kapanır, `s ≥ 0,4`’te hasarlanır. |
+| **Heyelan** | Seçilen noktanın yarıçapı içindeki bütün yollar hemen kapanır. |
 
 Hepsi yalnız **kötüleştirir**, üzerinde araç olan yolu değiştirmez ve belirlenimcidir. Fiziksel bir yayılma, hidroloji veya sismik model değildir.
 
@@ -260,7 +245,7 @@ Aynı kurallarla optimal eşleştirme 12 araçla **455 yerine 565**, 9 araçla *
 Optimal eşleştirme hiçbir haritada açgözlüden kötü değil; en büyük fark az araçlı **dağ köylerinde** (+90 koli, %53). Izgara şehirde büyüyen yangın 16 yolu kapatır ama teslimat değişmez; kasabada tek kavşağın çıkışları kapanınca araç mahsur kalır. Dikkat: **yükü bölmek afette riski artırabilir**: yangında bölünmüş görevler aynı bölgeye daha çok araç gönderir (300 → 120 koli).
 
 <details>
-<summary><b>📋 Tablolar: optimal karşılaştırma, dayanıklılık, deprem ve haritalar</b></summary>
+<summary><b>Tablolar: optimal karşılaştırma, dayanıklılık, deprem ve haritalar</b></summary>
 
 **Açgözlü ve optimal atama (bölgesel ağ)**
 
@@ -308,7 +293,7 @@ Optimal eşleştirme hiçbir haritada açgözlüden kötü değil; en büyük fa
 </details>
 
 <details>
-<summary><b>🧪 Önceki haftaların öne çıkan sonuçları</b></summary>
+<summary><b>Önceki haftaların öne çıkan sonuçları</b></summary>
 
 | Konu | Sonuç |
 |---|---|
@@ -328,10 +313,10 @@ Bir simülasyonun “çalışması” yetmez, **doğru** çalıştığı göster
 
 | Katman | Ne yapıyor? |
 |---|---|
-| 🧪 **234 birim testi** | Sonuçları bağımsız hesaplarla karşılaştırır: A* 240 sorguda Bellman–Ford ile, ihtiyaç puanı 300 örnekte rasyonel hesapla, Macar yöntemi 250 matriste kaba kuvvetle. Yayımlanan deney kayıtları bayt düzeyinde yeniden üretilir. |
-| 🔍 **Bağımsız denetçi** | 9 ağda, 4 politikada, rastgele yol olaylarıyla **800 senaryo**; her adımda ayrı bir Dijkstra ile kalan rotanın en kısa olduğu, “yol yok” diyen aracın gerçekten yolsuz olduğu, miktarın korunduğu ve kapalı yola girilmediği kontrol edilir. |
-| 🌐 **Tarayıcı testi** | Playwright ile gerçek Chromium’da **60 kontrol**: düğmeler, 18 senaryo, afetler, sözlük, harita stilleri, editör, tam ekran, hızlı tıklama stres testi, 1366×768 ekran, konsol hatası. |
-| 📐 **Rapor sayıları** | `ayros.dogrula` raporlarda geçen her sayıyı uygulamadan yeniden hesaplar ([`rapor_sayilari.json`](docs/rapor_sayilari.json)); **49/49** kontrol. |
+| **234 birim testi** | Sonuçları bağımsız hesaplarla karşılaştırır: A* 240 sorguda Bellman–Ford ile, ihtiyaç puanı 300 örnekte rasyonel hesapla, Macar yöntemi 250 matriste kaba kuvvetle. Yayımlanan deney kayıtları bayt düzeyinde yeniden üretilir. |
+| **Bağımsız denetçi** | 9 ağda, 4 politikada, rastgele yol olaylarıyla **800 senaryo**; her adımda ayrı bir Dijkstra ile kalan rotanın en kısa olduğu, “yol yok” diyen aracın gerçekten yolsuz olduğu, miktarın korunduğu ve kapalı yola girilmediği kontrol edilir. |
+| **Tarayıcı testi** | Playwright ile gerçek Chromium’da **60 kontrol**: düğmeler, 18 senaryo, afetler, sözlük, harita stilleri, editör, tam ekran, hızlı tıklama stres testi, 1366×768 ekran, konsol hatası. |
+| **Rapor sayıları** | `ayros.dogrula` raporlarda geçen her sayıyı uygulamadan yeniden hesaplar ([`rapor_sayilari.json`](docs/rapor_sayilari.json)); **49/49** kontrol. |
 
 Hepsi her gönderimde [GitHub Actions](.github/workflows/testler.yml) ile **Windows + Linux**, **Python 3.11 + 3.13** üzerinde çalışır.
 
@@ -377,7 +362,7 @@ py -3 scripts/run_robustness.py                                                #
 ```
 
 <details>
-<summary><b>🧭 Rota ve algoritma karşılaştırması</b></summary>
+<summary><b>Rota ve algoritma karşılaştırması</b></summary>
 
 ```powershell
 py -3 -m ayros --start H0 --target A5 --algorithm dijkstra
@@ -406,7 +391,7 @@ H0 → A11 örneğinde iki algoritma da **53,575 dk** bulur; Dijkstra **129**, A
 </details>
 
 <details>
-<summary><b>🚨 İhtiyaç öncelikleri</b></summary>
+<summary><b>İhtiyaç öncelikleri</b></summary>
 
 ```powershell
 py -3 -m ayros data/bolgesel_ag.json --start H0 --prioritize --priority-svg output/oncelik.svg --priority-json output/oncelik.json
@@ -421,7 +406,7 @@ Deney iki ağda üç politika, her merkez, iki hasar katsayısı ve iki algoritm
 </details>
 
 <details>
-<summary><b>🚚 Araç atama</b></summary>
+<summary><b>Araç atama</b></summary>
 
 ```powershell
 py -3 -m ayros.dispatch --json output/atama.json --svg output/atama.svg --html output/araclar.html
@@ -437,7 +422,7 @@ py -3 scripts/compare_optimal.py
 </details>
 
 <details>
-<summary><b>⏱️ Simülasyon, köprü olayları ve yol kritikliği</b></summary>
+<summary><b>Simülasyon, köprü olayları ve yol kritikliği</b></summary>
 
 ```powershell
 py -3 scripts/run_simulation_examples.py                # küçük ağ: normal / kapanma / izolasyon
@@ -456,7 +441,7 @@ Küçük örnekte normal teslimat **4 dk**, kapanan yola alternatif rotayla **8 
 </details>
 
 <details>
-<summary><b>🔥 Deprem ve dayanıklılık deneyleri, harita üretimi</b></summary>
+<summary><b>Deprem ve dayanıklılık deneyleri, harita üretimi</b></summary>
 
 ```powershell
 py -3 scripts/run_robustness.py      # ~1–2 dk, docs/deneyler/dayaniklilik_sonuclar.json
@@ -467,7 +452,7 @@ py -3 scripts/harita_uret.py         # dört yeni harita ve filoları
 </details>
 
 <details>
-<summary><b>🌐 Yerel arayüz uç noktaları (HTTP API)</b></summary>
+<summary><b>Yerel arayüz uç noktaları (HTTP API)</b></summary>
 
 | Yöntem | Yol | Açıklama |
 |---|---|---|
@@ -482,7 +467,7 @@ py -3 scripts/harita_uret.py         # dört yeni harita ve filoları
 </details>
 
 <details>
-<summary><b>🗂️ Senaryo verisi ve yol modeli</b></summary>
+<summary><b>Senaryo verisi ve yol modeli</b></summary>
 
 Yol ağı çift yönlü ağırlıklı bir çizgedir. Düğümler **yardım merkezi**, **kavşak** veya **afet noktasıdır**; yollar mesafe (km), temel süre (dk), tür (ana yol, ara yol, sokak, köprü) ve durum (açık, hasarlı, kapalı) taşır. İsteğe bağlı `via` koordinatları yol geometrisini çizer. Koordinatlar yerel düzlemdedir; ağlar, hızlar ve hasar katsayısı sentetiktir.
 
@@ -501,11 +486,68 @@ Kendi JSON senaryonuz: `py -3 -m ayros data/hafta3_ornek.json --start S --target
 
 ---
 
+## ❓ Sık sorulan sorular
+
+<details>
+<summary><b>Optimal yöntem daha çok yük taşıyorsa neden varsayılan değil?</b></summary>
+
+Optimal eşleştirme toplam taşınan yükte daha iyidir (565 / 455 koli), ama bedeli vardır: bölgesel ağda küçük talepli A01, A04 ve A06 hiç araç almaz (hakkaniyet ödünleşimi). Ayrıca bir aracın neden başka göreve verildiği tek görevin içinden açıklanamaz. *Önce en acil* yöntemi her kararı tek cümleyle açıklar ve aciliyet sırasını korur. İkisi de arayüzde seçilebilir; hangisinin tercih edileceği bir değer yargısıdır ve sistem bu farkı sayılarla görünür kılar.
+
+</details>
+
+<details>
+<summary><b>Optimal yöntem neden “Yükü böl” ile birlikte kullanılamıyor?</b></summary>
+
+Macar yöntemi her aracı en fazla bir göreve, her görevi en fazla bir araca eşleştirir; yani talebi bölünmez kabul eder. Yükü bölmek bir görevin birden çok araca gitmesi demektir ve bu, problemi eşleştirmeden farklı (bölünmüş teslimatlı rotalama) bir probleme dönüştürür. Arayüz bu yüzden optimal seçilince “Yükü böl”ü kapatır.
+
+</details>
+
+<details>
+<summary><b>A* daha az düğüm inceliyorsa neden daha hızlı değil?</b></summary>
+
+180 düğümlü ağda A* %33 daha az düğüm inceler, ama her düğümde sezgisel hesabı (kuş uçuşu mesafe) ve başlangıçta güvenli ölçek hesabı yapar. Bu ölçekte bu ek iş, kazanılan düğümlerden pahalıya gelir (medyan 0,41 ms Dijkstra, 0,50 ms A*). Binlerce düğümlü ağlarda fark A* lehine döner. Raporlarda bu yüzden süre yerine kesin olan düğüm sayısı da verilir.
+
+</details>
+
+<details>
+<summary><b>Afet modelleri gerçekçi mi? Gerçek bir haritayla çalışır mı?</b></summary>
+
+Afet modelleri fiziksel değildir; hasarın *biçimini* (kümelenmiş, büyüyen, nehir boyu, noktasal) temsil eden kurallardır. Amaç yöntemlerin farklı hasar biçimlerinde nasıl davrandığını karşılaştırmaktır. Sistem herhangi bir yol ağıyla çalışır: aynı JSON biçiminde bir ağ (ör. OpenStreetMap’ten dönüştürülmüş) verilebilir ya da arayüzdeki editörle çizilebilir. Gerçek veriyle kalibrasyon gelecek çalışmadır.
+
+</details>
+
+<details>
+<summary><b>Arayüz açılmıyor ya da tarayıcı kendiliğinden açılmadı</b></summary>
+
+- Terminalde yazan adresi (`http://127.0.0.1:8765/` veya sıradaki port) tarayıcıya elle yapıştırın.
+- 8765–8774 portlarının hepsi doluysa başka bir port verin: `py -3 -m ayros.arayuz --port 9000`.
+- Tarayıcının otomatik açılmasını istemiyorsanız: `--no-browser`.
+- `py` bulunamadı hatasında `python` deneyin; Python 3.11+ kurulu olmalı (`py -0` kurulu sürümleri listeler).
+- Sayfa beklenmedik bir durumda kalırsa **⟲ Baştan** ya da sayfayı yenilemek (F5) yeterlidir; motor sunucuda çalıştığı için hiçbir şey kaybolmaz.
+
+</details>
+
+<details>
+<summary><b>Kendi çizdiğim senaryoyu nasıl saklarım veya paylaşırım?</b></summary>
+
+Editördeki çizim tarayıcıda otomatik saklanır. **⬇ Dosyaya kaydet** ile JSON olarak indirip başka bir bilgisayarda **⬆ Dosyadan yükle** ile açabilirsiniz. Aynı dosya `POST /api/custom` ile de çalıştırılabilir.
+
+</details>
+
+<details>
+<summary><b>Sonuçları nasıl yeniden üretirim?</b></summary>
+
+`py -3 -m ayros.dogrula --tam` raporlarda geçen bütün sayıları uygulamadan yeniden hesaplar ve testleri çalıştırır. Deneylerin kendisi `scripts/` altındaki betiklerle tekrar üretilir (Komut satırı bölümü); rastgele deneyler tohumla sabitlendiği için aynı sonuçları verir.
+
+</details>
+
+---
+
 ## 📁 Proje yapısı
 
 ```text
 afet-yardim-rota-planlama/
-├── ayros/                  # 🐍 uygulama (yalnız standart kütüphane)
+├── ayros/                  # uygulama (yalnız standart kütüphane)
 │   ├── model.py, scenario.py     çizge ve senaryo doğrulama
 │   ├── routing.py                Dijkstra ve A*
 │   ├── priority.py               ihtiyaç puanı
@@ -516,12 +558,12 @@ afet-yardim-rota-planlama/
 │   ├── arayuz.html               tarayıcı arayüzü (tek dosya)
 │   ├── ozel.py                   kullanıcının çizdiği senaryo
 │   └── dogrula.py                uçtan uca doğrulama
-├── data/                   # 🗺️ senaryolar, filolar, olaylar (29 dosya)
-├── scripts/                # 🔬 deney ve üretim betikleri
-├── tests/                  # 🧪 234 test
-├── docs/                   # 📚 belgeler, görseller, deney kayıtları, final raporu
+├── data/                   # senaryolar, filolar, olaylar (29 dosya)
+├── scripts/                # deney ve üretim betikleri
+├── tests/                  # 234 test
+├── docs/                   # belgeler, görseller, deney kayıtları, final raporu
 ├── baslat.bat · dogrula.bat
-└── .github/workflows/      # ⚙️ CI: Windows + Linux, Python 3.11 + 3.13
+└── .github/workflows/      # CI: Windows + Linux, Python 3.11 + 3.13
 ```
 
 ---
@@ -554,17 +596,17 @@ Her hafta ayrı bir dalda geliştirildi, testlerden geçtikten sonra `main`’e 
 
 ---
 
-## 📚 Belgeler
+## Belgeler
 
 | Belge | İçerik |
 |---|---|
-| 📄 [Final raporu](docs/final/AYROS_MMY_Final_Proje_Raporu.pdf) | Projenin tamamı: yöntem, deneyler, sonuçlar, proje yönetimi |
-| 📊 [Değerlendirme](docs/degerlendirme.md) | Optimal atama, dayanıklılık, deprem, denetim, haritalar ve afetler |
-| ⏱️ [Simülasyon kılavuzu](docs/simulasyon.md) | Olay kuralları, köprü deneyleri, yol kritikliği |
-| ✂️ [Kısmi teslimat](docs/hafta8.md) | Kurallar, karşı örnekler, deney tablosu |
-| 🚚 [Araç atama](docs/arac_atama.md) · 🚨 [Önceliklendirme](docs/onceliklendirme.md) | Yöntemler ve şemalar |
-| 🎬 [Demo rehberi](docs/demo.md) · 🎤 [Sunum notları](docs/sunum_notlari.md) | 10 dakikalık demo akışı, olası sorular |
-| 🗺️ [Yol haritası](docs/yol_haritasi.md) · 🔬 [Deney kayıtları](docs/deneyler/) | Haftalık kabul ölçütleri, yeniden üretilebilir sonuçlar |
+| [Final raporu](docs/final/AYROS_MMY_Final_Proje_Raporu.pdf) | Projenin tamamı: yöntem, deneyler, sonuçlar, proje yönetimi |
+| [Değerlendirme](docs/degerlendirme.md) | Optimal atama, dayanıklılık, deprem, denetim, haritalar ve afetler |
+| [Simülasyon kılavuzu](docs/simulasyon.md) | Olay kuralları, köprü deneyleri, yol kritikliği |
+| [Kısmi teslimat](docs/hafta8.md) | Kurallar, karşı örnekler, deney tablosu |
+| [Araç atama](docs/arac_atama.md) · [Önceliklendirme](docs/onceliklendirme.md) | Yöntemler ve şemalar |
+| [Demo rehberi](docs/demo.md) · [Sunum notları](docs/sunum_notlari.md) | 10 dakikalık demo akışı, olası sorular |
+| [Yol haritası](docs/yol_haritasi.md) · [Deney kayıtları](docs/deneyler/) | Haftalık kabul ölçütleri, yeniden üretilebilir sonuçlar |
 
 ---
 
@@ -581,9 +623,9 @@ Her hafta ayrı bir dalda geliştirildi, testlerden geçtikten sonra `main`’e 
 
 <table>
 <tr>
-<td align="center" width="33%"><b>Muhammet Altınoluk</b><br><sub>235260022</sub><br><br>🧭 Algoritmalar<br><sub>Dijkstra, A*, araç atama, dinamik simülasyon, kısmi teslimat, Macar yöntemi</sub><br><a href="https://github.com/Altinolukk">@Altinolukk</a></td>
-<td align="center" width="33%"><b>Mert Aydın</b><br><sub>235260052</sub><br><br>🗺️ Veri, senaryo ve deneyler<br><sub>Çizge modeli, yol ağları, önceliklendirme, dayanıklılık ve deprem deneyleri, haritalar ve afetler</sub><br><a href="https://github.com/Merd0">@Merd0</a></td>
-<td align="center" width="33%"><b>Yusuf Öksüz</b><br><sub>235260058</sub><br><br>🖥️ Arayüz, doğrulama ve belgeler<br><sub>Görselleştirme, tarayıcı arayüzü ve editör, doğrulama komutu, testler, raporlar</sub></td>
+<td align="center" width="33%"><b>Muhammet Altınoluk</b><br><sub>235260022</sub><br><br><b>Algoritmalar</b><br><sub>Dijkstra, A*, araç atama, dinamik simülasyon, kısmi teslimat, Macar yöntemi</sub><br><a href="https://github.com/Altinolukk">@Altinolukk</a></td>
+<td align="center" width="33%"><b>Mert Aydın</b><br><sub>235260052</sub><br><br><b>Veri, senaryo ve deneyler</b><br><sub>Çizge modeli, yol ağları, önceliklendirme, dayanıklılık ve deprem deneyleri, haritalar ve afetler</sub><br><a href="https://github.com/Merd0">@Merd0</a></td>
+<td align="center" width="33%"><b>Yusuf Öksüz</b><br><sub>235260058</sub><br><br><b>Arayüz, doğrulama ve belgeler</b><br><sub>Görselleştirme, tarayıcı arayüzü ve editör, doğrulama komutu, testler, raporlar</sub></td>
 </tr>
 </table>
 
@@ -593,7 +635,7 @@ Her hafta ayrı bir dalda geliştirildi, testlerden geçtikten sonra `main`’e 
 </p>
 
 <details>
-<summary><b>📖 Kaynaklar</b></summary>
+<summary><b>Kaynaklar</b></summary>
 
 - Dijkstra, E. W. (1959). A note on two problems in connexion with graphs. *Numerische Mathematik*, 1, 269–271.
 - Hart, P. E., Nilsson, N. J., & Raphael, B. (1968). A formal basis for the heuristic determination of minimum cost paths. *IEEE Trans. SSC*, 4(2), 100–107.

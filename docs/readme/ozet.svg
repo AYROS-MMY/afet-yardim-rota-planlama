@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="170" viewBox="0 0 1280 170" role="img" aria-label="Bir bakışta: 565 koli, +110,5 koli, %33 daha az düğüm, 800 senaryoda 0 ihlal">
+<style>text{font-family:"Segoe UI",Helvetica,Arial,sans-serif}</style>
+<rect x="20.0" y="10" width="295.0" height="150" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="20.0" y="10" width="8" height="150" rx="4" fill="#2563eb"/>
+<text x="50.0" y="78" font-size="46" font-weight="800" fill="#2563eb">565</text>
+<text x="50.0" y="112" font-size="17" font-weight="600" fill="#1f2937">koli — optimal eşleştirme</text>
+<text x="50.0" y="138" font-size="15" fill="#64748b">açgözlü yöntem: 455 (+%24)</text>
+<rect x="335.0" y="10" width="295.0" height="150" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="335.0" y="10" width="8" height="150" rx="4" fill="#0f766e"/>
+<text x="365.0" y="78" font-size="46" font-weight="800" fill="#0f766e">+110,5</text>
+<text x="365.0" y="112" font-size="17" font-weight="600" fill="#1f2937">koli fark — 60 yol kapalıyken</text>
+<text x="365.0" y="138" font-size="15" fill="#64748b">100 tohumun 100’ünde, p &lt; 0,001</text>
+<rect x="650.0" y="10" width="295.0" height="150" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="650.0" y="10" width="8" height="150" rx="4" fill="#7c3aed"/>
+<text x="680.0" y="78" font-size="46" font-weight="800" fill="#7c3aed">%33</text>
+<text x="680.0" y="112" font-size="17" font-weight="600" fill="#1f2937">daha az düğüm — A*</text>
+<text x="680.0" y="138" font-size="15" fill="#64748b">Dijkstra ile aynı maliyet</text>
+<rect x="965.0" y="10" width="295.0" height="150" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
+<rect x="965.0" y="10" width="8" height="150" rx="4" fill="#d97706"/>
+<text x="995.0" y="78" font-size="46" font-weight="800" fill="#d97706">0 ihlal</text>
+<text x="995.0" y="112" font-size="17" font-weight="600" fill="#1f2937">800 rastgele senaryoda</text>
+<text x="995.0" y="138" font-size="15" fill="#64748b">bağımsız denetim, 9 ağ</text>
+</svg>
