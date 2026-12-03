@@ -82,7 +82,7 @@ Rastgele kapanmalar ağın her yerine eşit dağılır; gerçek bir depremde has
 
 **Yorum.**
 
-- **Kümelenme etkisi:** Şiddetli bir deprem ortalama yalnız 21 yolu kapatır, ama depremlerin %16'sında en az bir afet noktasını bütünüyle koparır ve %10–14'ünde araçlar yolda bekler. Rastgele kapanmada aynı aksama için 60 yol gerekmişti (%4–5). Yani hasarın *nerede* olduğu, *kaç yol* olduğundan daha belirleyicidir; değerlendirme yalnız rastgele kapanmayla yapılsaydı risk olduğundan düşük görünürdü.
+- **Kümelenme etkisi:** Şiddetli bir deprem ortalama yalnız 21 yolu kapatır, ama depremlerin %16'sında en az bir afet noktasını bütünüyle koparır ve %10–14'ünde araçlar yolda bekler. Rastgele kapanmada ise 30 yol kapanınca hiçbir koşuda, 60 yol kapanınca koşuların yalnız %4–5'inde araç mahsur kalmıştı (aynı ölçüt: mahsur araçlı koşu oranı). Bu ağda hasarın *nerede* olduğu, *kaç yol* olduğundan daha belirleyici görünmektedir; değerlendirme yalnız rastgele kapanmayla yapılsaydı risk olduğundan düşük görünürdü. Hedef izolasyonu (%16) ise ayrı bir ölçüttür ve rastgele kapanma deneyinde ölçülmemiştir.
 - **En sık kopan hedefler** A10 (5 deprem), A01 (3) ve A05 (2): girişleri birbirine yakın, alternatif yolu az noktalar. Bu noktalar için yedek giriş yolu veya önceden konuşlandırılmış malzeme önerilebilir.
 - **Politikalar:** Sıralama korunur; optimal eşleştirme açgözlüden +106 koli (100 depremin 100'ünde, p < 0,001), kısmi teslimat + koruma +65 koli fazla teslim eder. Optimal yöntem daha çok yük taşıdığı için hasarda araçta kalan yükü de en yüksektir (10,8 koli); kısmi teslimat en erken teslimatı korur (ort. 20,3 dk).
 
@@ -123,7 +123,7 @@ Gözlemler:
 
 - **Optimal eşleştirme hiçbir haritada açgözlüden kötü değildir**; en büyük fark az araçlı dağ ağındadır (+90 koli, %53 artış). Küçük kasabada iki yöntem aynı sonucu verir: araç sayısı yeterli olduğunda sıralama fark yaratmaz.
 - **Ağ yapısı afetin etkisini belirler.** Izgara şehirde çok alternatif yol olduğu için büyüyen yangın 16 yolu kapattığı hâlde teslim edilen koli değişmez, yalnız ortalama teslim süresi uzar (14,7 → 16,6 dk). Kasabada yangın tek bir kavşağın çevresindeki bütün çıkışları kapattığında araç mahsur kalır.
-- **Yükü bölmek afette riski artırabilir:** yangın senaryosunda bölünmüş görevlerde aynı bölgeye daha çok araç gider ve yangın alanında iki araç birden mahsur kalır (300 → 120 koli). Bu, 8. haftadaki "hiçbir kural her durumda üstün değildir" bulgusunu destekler.
+- **Yükü bölmek afette riski artırabilir:** aynı yangın altında *Yükü böl* açgözlüden az taşır (120'ye karşı 300 koli), çünkü bölünmüş görevlerde aynı bölgeye daha çok araç gider ve yangın alanında iki araç birden mahsur kalır. Yangın, *Yükü böl*'ün kendi teslimini de 220'den 120 koliye düşürür. Bu, 8. haftadaki "hiçbir kural her durumda üstün değildir" bulgusunu destekler.
 - **Taşkın teslimatı geciktirir ama koparmaz:** %80 seviyede bütün köprüler kapandığı hâlde araçlar sudan uzak yollardan dolaşır; açgözlü yöntemde koli başına ortalama süre 6,9 → 10,7 dk olur.
 
 Bu sonuçlar tek bir çalıştırmadır (afetler belirlenimci olduğu için tekrarlandığında aynıdır); istatistiksel genelleme için 2. ve 3. bölümdeki çok tohumlu deneylere bakılmalıdır.

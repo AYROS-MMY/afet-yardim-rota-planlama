@@ -39,8 +39,8 @@
       <path d="M860 130 L960 70 L1062 118"/>
       <path d="M1040 250 L1062 118"/>
       <path d="M1150 270 L1170 96"/>
-      <path d="M700 140 L860 130"/>
-      <path d="M700 140 L742 262"/>
+      <path d="M752 112 L860 130"/>
+      <path d="M752 112 L742 262"/>
     </g>
     <!-- köprüler -->
     <g stroke="#e2e8f0" stroke-width="8" stroke-linecap="round"><path d="M905 222 L978 160" stroke-opacity="0.8"/><path d="M930 292 L1040 250" stroke-opacity="0.8"/></g>
@@ -67,7 +67,7 @@
     <g font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">
       <circle cx="1062" cy="118" r="15" fill="#fff" stroke="#ef4444" stroke-width="4"/><text x="1062" y="123" fill="#7f1d1d">5</text>
       <circle cx="1150" cy="270" r="15" fill="#fff" stroke="#ef4444" stroke-width="4"/><text x="1150" y="275" fill="#7f1d1d">4</text>
-      <circle cx="700" cy="140" r="15" fill="#dcfce7" stroke="#22c55e" stroke-width="4"/><text x="700" y="145" fill="#14532d">3</text>
+      <circle cx="752" cy="112" r="15" fill="#dcfce7" stroke="#22c55e" stroke-width="4"/><text x="752" y="117" fill="#14532d">3</text>
       <circle cx="960" cy="70" r="13" fill="#fff" stroke="#ef4444" stroke-width="4"/><text x="960" y="75" fill="#7f1d1d">2</text>
     </g>
     <!-- hareketli araçlar -->
@@ -82,16 +82,16 @@
   <!-- yazı -->
   <g font-family="Segoe UI, Helvetica, Arial, sans-serif">
     <text x="64" y="118" font-size="72" font-weight="800" fill="#ffffff" letter-spacing="1">AYROS <tspan fill="#60a5fa">MMY</tspan></text>
-    <text x="66" y="162" font-size="25" font-weight="600" fill="#dbeafe">Afet Yardım Rota Planlama ve Simülasyon Sistemi</text>
-    <text x="66" y="200" font-size="17" fill="#93c5fd">Dijkstra · A* · Macar yöntemi · dinamik yeniden rota · deprem / yangın / sel / heyelan</text>
-    <g font-size="14" font-weight="700">
+    <text x="66" y="164" font-size="26" font-weight="600" fill="#dbeafe">Afet Yardım Rota Planlama ve Simülasyon Sistemi</text>
+    <text x="66" y="204" font-size="20" fill="#93c5fd">Dijkstra · A* · Macar yöntemi · deprem / yangın / sel / heyelan</text>
+    <g font-size="17" font-weight="700">
       <rect x="64" y="236" width="150" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
       <text x="139" y="258" text-anchor="middle" fill="#e2e8f0">234 test</text>
-      <rect x="226" y="236" width="226" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
-      <text x="339" y="258" text-anchor="middle" fill="#e2e8f0">yalnız standart kütüphane</text>
-      <rect x="464" y="236" width="170" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
-      <text x="549" y="258" text-anchor="middle" fill="#e2e8f0">18 hazır senaryo</text>
+      <rect x="226" y="236" width="250" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="351" y="258" text-anchor="middle" fill="#e2e8f0">yalnız standart kütüphane</text>
+      <rect x="488" y="236" width="176" height="34" rx="17" fill="#ffffff" fill-opacity="0.1" stroke="#ffffff" stroke-opacity="0.25"/>
+      <text x="576" y="258" text-anchor="middle" fill="#e2e8f0">18 hazır senaryo</text>
     </g>
-    <text x="66" y="316" font-size="14" fill="#94a3b8">Fırat Üniversitesi · Bilgisayar Mühendisliği Tasarım Projesi · 2026</text>
+    <text x="66" y="318" font-size="17" fill="#94a3b8">Fırat Üniversitesi · Bilgisayar Mühendisliği Tasarım Projesi · 2026</text>
   </g>
 </svg>

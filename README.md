@@ -5,10 +5,8 @@
 <p align="center">
   <a href="https://github.com/AYROS-MMY/afet-yardim-rota-planlama/actions/workflows/testler.yml"><img src="https://github.com/AYROS-MMY/afet-yardim-rota-planlama/actions/workflows/testler.yml/badge.svg" alt="Testler"></a>
   <img src="https://img.shields.io/badge/Python-3.11%20%7C%203.13-3776AB?logo=python&logoColor=white" alt="Python 3.11 | 3.13">
-  <img src="https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok%20(stdlib)-16a34a" alt="Bağımlılık yok">
-  <img src="https://img.shields.io/badge/birim%20testi-234-2563eb" alt="234 birim testi">
-  <img src="https://img.shields.io/badge/taray%C4%B1c%C4%B1%20testi-60%20kontrol-7c3aed" alt="Tarayıcı testi 60 kontrol">
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20%7C%20macOS-475569" alt="Platform">
+  <img src="https://img.shields.io/badge/test-234%20birim%20%2B%2060%20taray%C4%B1c%C4%B1-2563eb" alt="234 birim testi ve 60 tarayıcı kontrolü">
+  <img src="https://img.shields.io/badge/ba%C4%9F%C4%B1ml%C4%B1l%C4%B1k-yok-16a34a" alt="Bağımlılık yok">
 </p>
 
 <p align="center">
@@ -24,8 +22,15 @@
   <a href="#-doğruluk">Doğruluk</a> ·
   <a href="#-sık-sorulan-sorular">SSS</a> ·
   <a href="#-proje-yolculuğu">Yolculuk</a> ·
+  <a href="docs/final/AYROS_MMY_Final_Proje_Raporu.pdf"><b>Final raporu (PDF)</b></a> ·
   <a href="#-ekip">Ekip</a>
 </p>
+
+```bash
+git clone https://github.com/AYROS-MMY/afet-yardim-rota-planlama.git
+cd afet-yardim-rota-planlama
+py -3 -m ayros.arayuz          # Windows: baslat.bat'a çift tıkla · macOS/Linux: python3 -m ayros.arayuz
+```
 
 <p align="center">
   <img src="docs/readme/demo.gif" alt="Yeşilköy'de çarşıda çıkan yangın büyürken araçların yeniden rota alması" width="92%">
@@ -158,7 +163,12 @@ flowchart LR
     I -- hayır --> J[Sonuç, olay günlüğü,<br/>karşılaştırma]
 ```
 
+<details>
+<summary><b>Katman katman sistem mimarisi</b></summary>
+
 <p align="center"><img src="docs/readme/mimari.png" alt="Sistem mimarisi" width="95%"></p>
+
+</details>
 
 <details>
 <summary><b>Rota: Dijkstra ve A*</b></summary>
@@ -176,7 +186,10 @@ Dijkstra birikmiş süreye (`g`), A* ise `f = g + h` değerine göre öncelik ve
 
 `P = 100 × [0,50 × aciliyet/5 + 0,30 × min(yaralı/100, 1) + 0,20 × min(afetzede/500, 1)]`
 
-Sabit referanslar sayesinde yeni bir nokta eklemek diğerlerinin puanını değiştirmez; referans üstünde katkı doyar. Eşitlikte aciliyet, yaralı, afetzede ve kimlik sırası kullanılır. Ağırlıklar eğitim amaçlı başlangıç varsayımlarıdır; tıbbi triyaj standardı değildir. Bölgesel ağda ilk üç: **A08 63,24 · A03 61,94 · A11 61,58**. Ayrıntı: [önceliklendirme yöntemi](docs/onceliklendirme.md).
+Sabit referanslar sayesinde yeni bir nokta eklemek diğerlerinin puanını değiştirmez; referans üstünde katkı doyar.
+
+> **Örnek, A12:** Bölgeye hiçbir merkezden yol yoktur, ama ihtiyaç puanı silinmez: **31,76/100** (aciliyet 20,00 + yaralı 1,80 + afetzede 9,96) olarak kalır ve yanında ayrıca **ULAŞILAMIYOR** yazılır. Böylece “ihtiyaç yok” ile “ihtiyaç var ama ulaşılamıyor” birbirine karışmaz.
+ Eşitlikte aciliyet, yaralı, afetzede ve kimlik sırası kullanılır. Ağırlıklar eğitim amaçlı başlangıç varsayımlarıdır; tıbbi triyaj standardı değildir. Bölgesel ağda ilk üç: **A08 63,24 · A03 61,94 · A11 61,58**. Ayrıntı: [önceliklendirme yöntemi](docs/onceliklendirme.md).
 
 </details>
 
@@ -236,13 +249,13 @@ Aynı kurallarla optimal eşleştirme 12 araçla **455 yerine 565**, 9 araçla *
 
 <p align="center"><img src="docs/deprem.svg" alt="Deprem deneyi" width="95%"></p>
 
-Şiddetli bir deprem ortalama yalnız **21 yol** kapatır ama depremlerin **%16’sında** en az bir afet noktasını tamamen koparır; rastgele kapanmada benzer aksama için **60 yol** gerekir. En sık kopan hedefler girişleri birbirine yakın A10, A01 ve A05: yedek giriş yolu veya önceden konuşlandırılmış malzeme için adaylar.
+Şiddetli bir deprem ortalama yalnız **21 yol** kapatır, ama depremlerin **%16’sında** en az bir afet noktasını tamamen koparır ve **%10–14’ünde** araç mahsur kalır. Rastgele kapanmada ise 30 yol kapanınca hiç, **60 yol** kapanınca koşuların yalnız **%4–5’inde** araç mahsur kalmıştı. Bu ağda ve bu ölçütle, hasarın *nerede* olduğu *kaç yol* olduğundan daha belirleyici görünüyor. En sık kopan hedefler girişleri birbirine yakın A10, A01 ve A05: yedek giriş yolu veya önceden konuşlandırılmış malzeme için adaylar.
 
 ### 4 · Ağın yapısı afetin etkisini belirliyor
 
 <p align="center"><img src="docs/readme/haritalar.png" alt="Haritalar ve afetler" width="95%"></p>
 
-Optimal eşleştirme hiçbir haritada açgözlüden kötü değil; en büyük fark az araçlı **dağ köylerinde** (+90 koli, %53). Izgara şehirde büyüyen yangın 16 yolu kapatır ama teslimat değişmez; kasabada tek kavşağın çıkışları kapanınca araç mahsur kalır. Dikkat: **yükü bölmek afette riski artırabilir**: yangında bölünmüş görevler aynı bölgeye daha çok araç gönderir (300 → 120 koli).
+Optimal eşleştirme hiçbir haritada açgözlüden kötü değil; en büyük fark az araçlı **dağ köylerinde** (+90 koli, %53). Izgara şehirde büyüyen yangın 16 yolu kapatır ama teslimat değişmez; kasabada tek kavşağın çıkışları kapanınca araç mahsur kalır. Dikkat: **yükü bölmek afette riski artırabilir.** Yeşilköy yangınında *Yükü böl* aynı yangın altında açgözlüden az taşır (120’ye karşı 300 koli), çünkü bölünmüş görevler aynı bölgeye daha çok araç gönderir ve iki araç birden mahsur kalır. Yangın, *Yükü böl*’ün kendi teslimini de 220’den 120 koliye düşürür.
 
 <details>
 <summary><b>Tablolar: optimal karşılaştırma, dayanıklılık, deprem ve haritalar</b></summary>
@@ -297,11 +310,11 @@ Optimal eşleştirme hiçbir haritada açgözlüden kötü değil; en büyük fa
 
 | Konu | Sonuç |
 |---|---|
-| **A* ve Dijkstra** (bölgesel ağ, 36 sorgu) | 33 erişilebilir sorgunun hepsinde aynı maliyet; A* ortalama **62,3**, Dijkstra **93,5** düğüm (%33,3 az). Bu ölçekte A* daha hızlı değil (medyan 0,41 / 0,50 ms). |
+| **A* ve Dijkstra** | Bölgesel ağda (8. hafta, 36 sorgu) 33 erişilebilir sorgunun hepsinde aynı maliyet; A* ortalama **62,3**, Dijkstra **93,5** düğüm (**%33,3** az). 4. haftanın 40 düğümlü ağ deneyinde azalma yaklaşık **%29**. Bu ölçekte A* daha hızlı değil (medyan 0,41 / 0,50 ms). |
 | **Araç atama** (12 araç) | 16 görevin 11’i atanır, 930 kolinin 455’i planlanır; A11’in 200 kolisi için uygun araç (V05) müsait değil, A12 erişilemez. |
 | **Köprü kapanması** | R178 kapanınca yalnız S02 yeni rota alır: varış **53,58 → 67,79 dk**. Üç köprü birlikte kapanınca S02 ve V04 mahsur: **405 koli** teslim, 50 koli araçta. |
 | **Yol kritikliği** (85 yol tek tek) | En kritik yol köprü değil, H0’ın çıkış yolu **R079** (23,15 dk toplam gecikme, 4 araç). |
-| **Kısmi teslimat** | İlk yardım **32,6 → 20,0 dk**; ama teslim 455 → 440. Koruma %50 ile **520 koli**. |
+| **Kısmi teslimat** | Yardım alan görevlerde ortalama ilk yardım **32,6 → 20,0 dk** öne gelir; ama yardım alan lojistik görev **7 → 4**’e, teslim **455 → 440** koliye düşer (daha erken yardım ↔ daha geniş kapsama). Koruma %50 ile **520 koli**. |
 
 </details>
 
@@ -316,9 +329,9 @@ Bir simülasyonun “çalışması” yetmez, **doğru** çalıştığı göster
 | **234 birim testi** | Sonuçları bağımsız hesaplarla karşılaştırır: A* 240 sorguda Bellman–Ford ile, ihtiyaç puanı 300 örnekte rasyonel hesapla, Macar yöntemi 250 matriste kaba kuvvetle. Yayımlanan deney kayıtları bayt düzeyinde yeniden üretilir. |
 | **Bağımsız denetçi** | 9 ağda, 4 politikada, rastgele yol olaylarıyla **800 senaryo**; her adımda ayrı bir Dijkstra ile kalan rotanın en kısa olduğu, “yol yok” diyen aracın gerçekten yolsuz olduğu, miktarın korunduğu ve kapalı yola girilmediği kontrol edilir. |
 | **Tarayıcı testi** | Playwright ile gerçek Chromium’da **60 kontrol**: düğmeler, 18 senaryo, afetler, sözlük, harita stilleri, editör, tam ekran, hızlı tıklama stres testi, 1366×768 ekran, konsol hatası. |
-| **Rapor sayıları** | `ayros.dogrula` raporlarda geçen her sayıyı uygulamadan yeniden hesaplar ([`rapor_sayilari.json`](docs/rapor_sayilari.json)); **49/49** kontrol. |
+| **Rapor sayıları** | `ayros.dogrula`, raporlarda geçen 12 sayı grubunu ([`rapor_sayilari.json`](docs/rapor_sayilari.json)) uygulamadan yeniden hesaplar; ortam, veri dosyaları ve arayüzle birlikte **48/48** kontrol, `--tam` ile testler dahil **49/49**. |
 
-Hepsi her gönderimde [GitHub Actions](.github/workflows/testler.yml) ile **Windows + Linux**, **Python 3.11 + 3.13** üzerinde çalışır.
+Her gönderimde [GitHub Actions](.github/workflows/testler.yml) **Windows + Linux**, **Python 3.11 + 3.13** üzerinde birim testlerini, deney betiklerinin kısa sürümlerini (7. ve 8. hafta, optimal, 10 tohumlu dayanıklılık, 10 depremlik deprem) ve `ayros.dogrula`’yı çalıştırır. 60 kontrollük tarayıcı testi Playwright gerektirdiği için ayrı çalıştırılır.
 
 > [!IMPORTANT]
 > **Denetçinin bulduğu gerçek hata:** İlk denetimde 40 senaryonun 108 adımında kalan rota en kısa değildi. Bir yol *açıldığında* yalnız o yoldan geçen araçlar yeniden planlanıyordu; oysa açılan yol başka araçlara da kısa yol verebilir. Düzeltildi; 800 senaryoda **0 ihlal**, yayımlanan sonuçların hiçbiri değişmedi. Arayüzde hızlı senaryo değişiminde oluşan donma da tarayıcı stres testiyle yakalanıp düzeltildi.
@@ -505,7 +518,7 @@ Macar yöntemi her aracı en fazla bir göreve, her görevi en fazla bir araca e
 <details>
 <summary><b>A* daha az düğüm inceliyorsa neden daha hızlı değil?</b></summary>
 
-180 düğümlü ağda A* %33 daha az düğüm inceler, ama her düğümde sezgisel hesabı (kuş uçuşu mesafe) ve başlangıçta güvenli ölçek hesabı yapar. Bu ölçekte bu ek iş, kazanılan düğümlerden pahalıya gelir (medyan 0,41 ms Dijkstra, 0,50 ms A*). Binlerce düğümlü ağlarda fark A* lehine döner. Raporlarda bu yüzden süre yerine kesin olan düğüm sayısı da verilir.
+180 düğümlü ağda A* %33 daha az düğüm inceler, ama her düğümde sezgisel hesabı (kuş uçuşu mesafe) ve başlangıçta güvenli ölçek hesabı yapar. Bu ölçekte bu ek iş, kazanılan düğümlerden pahalıya gelir (medyan 0,41 ms Dijkstra, 0,50 ms A*). Çok daha büyük ağlarda sonucun değişip değişmediğini bu projede ölçmedik. Süre makineye bağlı olduğu için raporlarda kesin olan düğüm sayısı da verilir.
 
 </details>
 
@@ -568,13 +581,14 @@ afet-yardim-rota-planlama/
 
 ---
 
-## 🗓️ Proje yolculuğu
+## 📅 Proje yolculuğu
 
 Her hafta ayrı bir dalda geliştirildi, testlerden geçtikten sonra `main`’e birleştirildi.
 
 | Hafta | Dal | Ne eklendi? |
 |:---:|---|---|
-| 2 | [`hafta-2-veri-modeli`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-2-veri-modeli) | Çizge modeli, JSON senaryo şeması ve doğrulama |
+| 1 | [ilk kapsam belgesi](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/blob/60558a8/README.md) | Problem tanımı ve proje kapsamı: hedefler, Dijkstra/A* seçimi, iş paketleri ve görev dağılımı |
+| 2 | [`hafta-2-veri-modeli`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-2-veri-modeli) | Çizge modeli, 10 düğüm / 14 yolluk ilk JSON senaryosu ve veri doğrulama ([veri sözlüğü](docs/hafta2.md#veri-sözlüğü)) |
 | 3 | [`hafta-3-dijkstra`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-3-dijkstra) | Dijkstra, hasar maliyeti, düzensiz yol ağı ve köprüler, SVG |
 | 4 | [`hafta-4-astar`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-4-astar) | A*, 180 düğümlü bölgesel ağ, yan yana arama görselleştirmesi |
 | 5 | [`hafta-5-onceliklendirme`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-5-onceliklendirme) | Açıklanabilir ihtiyaç puanı ve erişim raporu |
@@ -583,6 +597,7 @@ Her hafta ayrı bir dalda geliştirildi, testlerden geçtikten sonra `main`’e 
 | 8 | [`hafta-8-kismi-teslimat`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-8-kismi-teslimat) | Kısmi teslimat, büyük araç koruması, yerel tarayıcı arayüzü |
 | 9 | [`hafta-9-final-degerlendirme`](https://github.com/AYROS-MMY/afet-yardim-rota-planlama/tree/hafta-9-final-degerlendirme) | Optimal atama, dayanıklılık ve deprem deneyleri, bağımsız denetim, yeni arayüz, 4 harita ve 3 afet, editör, final raporu |
 
+- [x] Problem tanımı ve proje kapsamı
 - [x] Çizge modeli ve senaryo doğrulama
 - [x] Dijkstra, A* ve algoritma karşılaştırması
 - [x] Açıklanabilir ihtiyaç puanı

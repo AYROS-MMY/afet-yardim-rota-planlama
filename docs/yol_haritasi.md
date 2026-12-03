@@ -42,7 +42,7 @@ Tamamlananlar:
 - **Daha anlaşılır arayüz:** Ayarlar düz dille (“Önce en acil”, “En çok yardım”, “Yükü böl”, “Büyük aracı sakla” + örnek), her terimde **?** ve sözlük, “şu an ne oluyor” anlatım kutusu, gruplanmış senaryolar, dört harita stili. Tarayıcı testi 44 kontrole çıktı; 17 yeni testle toplam 227 test.
 - **Kendi senaryonu kur ve tam ekran:** Boş haritaya depo, afet noktası, kavşak, yol ve araç yerleştirilen editör (kontrol listesi, JSON kaydet/yükle); F ile harita odaklı tam ekran. Hızlı senaryo değiştirip oynatınca donma hatası düzeltildi (stres testi). 7 yeni testle 234 test, tarayıcı testi 60 kontrol.
 
-Kalanlar: final raporu, sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
+Final raporu tamamlandı ([PDF](final/AYROS_MMY_Final_Proje_Raporu.pdf)). Kalanlar: sunum provası ve temiz bir bilgisayarda `baslat.bat` denemesi.
 
 ## Kapsam sınırı ve riskler
 

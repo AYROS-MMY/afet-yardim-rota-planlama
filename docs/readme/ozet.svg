@@ -14,7 +14,7 @@
 <rect x="650.0" y="10" width="8" height="150" rx="4" fill="#7c3aed"/>
 <text x="680.0" y="78" font-size="46" font-weight="800" fill="#7c3aed">%33</text>
 <text x="680.0" y="112" font-size="17" font-weight="600" fill="#1f2937">daha az düğüm — A*</text>
-<text x="680.0" y="138" font-size="15" fill="#64748b">Dijkstra ile aynı maliyet</text>
+<text x="680.0" y="138" font-size="15" fill="#64748b">bölgesel ağ, 36 sorgu · aynı maliyet</text>
 <rect x="965.0" y="10" width="295.0" height="150" rx="16" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
 <rect x="965.0" y="10" width="8" height="150" rx="4" fill="#d97706"/>
 <text x="995.0" y="78" font-size="46" font-weight="800" fill="#d97706">0 ihlal</text>
